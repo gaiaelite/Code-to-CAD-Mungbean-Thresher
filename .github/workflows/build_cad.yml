@@ -1,0 +1,30 @@
+name: Build GE-M300 CAD Artifacts
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build-step-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CadQuery
+        run: pip install cadquery
+      - name: Compile GE-M300 Master Assembly & Sub-Assemblies
+        env:
+          PYTHONPATH: .
+        run: |
+          python parts/sub_a_chassis.py
+          python parts/sub_b_drum_concave.py
+          python parts/sub_c_oscillating.py
+          python parts/sub_d_cyclone.py
+          python assemblies/ge_m300_full.py
+      - name: Upload Fabrication STEP Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: GE-M300-Fabrication-STEP
+          path: exports/*.step

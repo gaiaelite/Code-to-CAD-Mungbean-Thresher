@@ -1,0 +1,113 @@
+import math
+import cadquery as cq
+import config as cfg
+
+
+def build_drum_assembly():
+    r_out = cfg.CYL_DIA / 2.0
+    r_in = r_out - cfg.CYL_WALL
+
+    cyl_shell = (
+        cq.Workplane("YZ")
+        .circle(r_out)
+        .circle(r_in)
+        .extrude(cfg.CYL_LEN)
+        .translate((cfg.CYL_START_X, cfg.W / 2.0, cfg.CYL_CENTER_Z))
+    )
+
+    # Top square passage
+    chute_height = cfg.TOP_SURFACE_Z - cfg.CYL_CENTER_Z
+    chute_outer = (
+        cq.Workplane("XY")
+        .box(cfg.CHUTE_W, cfg.CHUTE_W, chute_height)
+        .translate((cfg.L / 2.0, cfg.W / 2.0, cfg.CYL_CENTER_Z + chute_height / 2.0))
+    )
+    chute_inner = (
+        cq.Workplane("XY")
+        .box(cfg.CHUTE_W - 2 * cfg.CHUTE_THICK, cfg.CHUTE_W - 2 * cfg.CHUTE_THICK, chute_height + 4.0)
+        .translate((cfg.L / 2.0, cfg.W / 2.0, cfg.CYL_CENTER_Z + chute_height / 2.0))
+    )
+    square_chute = chute_outer.cut(chute_inner)
+
+    drum_bore_plug = (
+        cq.Workplane("YZ")
+        .circle(r_in)
+        .extrude(cfg.CYL_LEN + 20.0)
+        .translate((cfg.CYL_START_X - 10.0, cfg.W / 2.0, cfg.CYL_CENTER_Z))
+    )
+    square_chute_trimmed = square_chute.cut(drum_bore_plug)
+
+    passage_hole_cutter = (
+        cq.Workplane("XY")
+        .box(cfg.CHUTE_W - 2 * cfg.CHUTE_THICK, cfg.CHUTE_W - 2 * cfg.CHUTE_THICK, chute_height)
+        .translate((cfg.L / 2.0, cfg.W / 2.0, cfg.CYL_CENTER_Z + chute_height / 2.0))
+    )
+    cyl_opened = cyl_shell.cut(passage_hole_cutter)
+    drum_body = cyl_opened.union(square_chute_trimmed)
+
+    # Cut 0.5 mm mesh holes around remaining cylinder wall
+    num_around = int((math.pi * cfg.CYL_DIA) / cfg.HOLE_PITCH)
+    num_along = int((cfg.CYL_LEN - 2 * cfg.HOLE_PITCH) / cfg.HOLE_PITCH) + 1
+
+    punches = []
+    for i in range(num_along):
+        x_pos = cfg.HOLE_PITCH + i * cfg.HOLE_PITCH
+        angle_offset = (180.0 / num_around) if (i % 2 == 1) else 0.0
+        for j in range(num_around):
+            angle = j * (360.0 / num_around) + angle_offset
+            norm_angle = angle % 360.0
+            if 35.0 < norm_angle < 145.0:
+                continue
+            pin = (
+                cq.Workplane("XY")
+                .workplane(offset=r_in - 1.0)
+                .center(x_pos, 0)
+                .circle(cfg.HOLE_DIA / 2.0)
+                .extrude(cfg.CYL_WALL + 2.0)
+                .rotate((0, 0, 0), (1, 0, 0), angle)
+            )
+            punches.append(pin.val())
+
+    punch_compound = cq.Compound.makeCompound(punches).translate(
+        (cfg.CYL_START_X, cfg.W / 2.0, cfg.CYL_CENTER_Z)
+    )
+    drum_with_passage = drum_body.cut(cq.Workplane(obj=punch_compound))
+
+    # End covers and rotary shaft seals
+    cover_x_positions = [
+        cfg.CYL_START_X - cfg.COVER_THICK,
+        cfg.CYL_END_X,
+    ]
+
+    cover_parts = []
+    seal_parts = []
+
+    for cx in cover_x_positions:
+        end_cover = (
+            cq.Workplane("YZ")
+            .circle(r_out)
+            .circle(cfg.COVER_BORE_DIA / 2.0)
+            .extrude(cfg.COVER_THICK)
+            .translate((cx, cfg.W / 2.0, cfg.CYL_CENTER_Z))
+        )
+        cover_parts.append(end_cover.val())
+
+        rotary_seal = (
+            cq.Workplane("YZ")
+            .circle(cfg.COVER_BORE_DIA / 2.0)
+            .circle(cfg.SHAFT_R + cfg.SEAL_CLEARANCE)
+            .extrude(cfg.COVER_THICK)
+            .translate((cx, cfg.W / 2.0, cfg.CYL_CENTER_Z))
+        )
+        seal_parts.append(rotary_seal.val())
+
+    end_covers = cq.Compound.makeCompound(cover_parts)
+    shaft_seals = cq.Compound.makeCompound(seal_parts)
+
+    return drum_with_passage, end_covers, shaft_seals
+
+
+if __name__ == "__main__":
+    from ocp_vscode import show
+    drum, covers, seals = build_drum_assembly()
+    show(drum, covers, seals, colors=["seagreen", "darkslategray", "magenta"])

@@ -1,0 +1,14 @@
+# Virtual environment (DO NOT push to GitHub)
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated CAD exports (built automatically by GitHub Actions)
+exports/*.step
+exports/*.dxf
+exports/*.stl
+
+.DS_Store

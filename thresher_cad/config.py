@@ -1,0 +1,97 @@
+# ==========================================
+# SHARED SYSTEM PARAMETERS (in millimeters)
+# ==========================================
+
+# Frame & Surface Top
+L = 1000.0             # Length (X) = 1.0 m
+W = 750.0              # Width  (Y) = 0.75 m
+H = 1500.0             # Frame Height (Z) = 1.5 m
+T = 10.0               # Square tube width = 10 mm
+WALL = 1.5             # Tube wall thickness = 1.5 mm
+TOP_THICK = 30.0       # Surface top thickness = 30 mm
+CUTOUT_SIZE = 500.0    # Center square cutout = 500 x 500 mm
+
+# Top Chute & Funnel
+CHUTE_W = 500.0
+CHUTE_THICK = 2.0
+FUNNEL_BASE_W = 500.0
+FUNNEL_TOP_W = 700.0
+FUNNEL_H = 200.0
+FUNNEL_THICK = 3.0
+
+# Threshing Drum, Covers & Seals
+CYL_DIA = 500.0
+CYL_WALL = 2.0
+CYL_LEN = 750.0
+CYL_CENTER_Z = 1250.0
+COVER_THICK = 30.0
+COVER_BORE_DIA = 55.0
+HOLE_DIA = 0.5
+HOLE_PITCH = 25.0      # Keep >= 15 mm for fast rendering
+
+# Shaft, Spikes & Pulley
+SHAFT_DIA = 50.0
+SEAL_CLEARANCE = 0.15
+SHAFT_LEN = 1250.0
+SPIKE_LEN = 150.0
+SPIKE_DIA = 5.0
+SPIKE_ROWS = 6
+SPIKE_SPACING = 100.0
+SPIKE_MARGIN = 75.0
+PULLEY_OD = 300.0
+PULLEY_THICK = 25.0
+
+# Pillow Blocks & Drop Prisms
+PB_X_POSITIONS = [50.0, 950.0]
+PB_CENTER_H = 60.0
+PB_BASE_LEN = 180.0
+PB_BASE_W = 54.0
+PB_BASE_THICK = 18.0
+PB_HOUSING_OD = 108.0
+PB_DROP_LEN = 300.0
+PB_DROP_THICK = 10.0
+
+# ==========================================
+# DERIVED INTERFACE CONSTANTS (Do not edit)
+# ==========================================
+TOP_SURFACE_Z = H + TOP_THICK
+RESTING_BAR_TOP_Z = CYL_CENTER_Z - PB_CENTER_H
+RESTING_BAR_CENTER_Z = RESTING_BAR_TOP_Z - (T / 2.0)
+CYL_START_X = (L - CYL_LEN) / 2.0
+CYL_END_X = CYL_START_X + CYL_LEN
+SHAFT_R = SHAFT_DIA / 2.0
+
+# Tapered Exit Chute (Full Frame Coverage)
+EXIT_CHUTE_TOP_OUT_X = 1000.0
+EXIT_CHUTE_TOP_OUT_Y = 750.0
+EXIT_CHUTE_BOT_X = 500.0
+EXIT_CHUTE_BOT_Y = 200.0
+EXIT_CHUTE_THICK = 10.0
+EXIT_CHUTE_H = 400.0
+
+BAFFLE_LEFT_TOP_X = 125.0
+BAFFLE_LEFT_BOT_X = 280.0
+BAFFLE_RIGHT_TOP_X = 875.0
+BAFFLE_RIGHT_BOT_X = 720.0
+
+# Upper Frame External Walls (Z = 1000 to 1500 mm)
+WALL_PANEL_THICK = 10.0
+WALL_SHAFT_BORE_DIA = 55.0
+
+# Aspirator Hood & Back Cyclone Brackets
+ASPIRATOR_X = 500.0
+ASPIRATOR_Y = 200.0
+ASPIRATOR_H = 150.0
+ASPIRATOR_THICK = 3.0
+BLOWER_DUCT_OD = 200.0
+BLOWER_COLLAR_LEN = 60.0
+CYCLONE_ARM_LEN = 450.0
+CYCLONE_ARM_Z = [500.0, 1200.0]
+
+# Cyclone Separator & 200 mm Blower
+CYCLONE_WALL_THICK = 3.0
+CYCLONE_OD = 400.0
+CYCLONE_CYL_H = 280.0
+CYCLONE_CONE_H = 260.0
+CYCLONE_SPOUT_OD = 100.0
+CYCLONE_SPOUT_H = 50.0
