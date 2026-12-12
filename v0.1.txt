@@ -1,0 +1,17 @@
+Code-to-CAD-Mungbean-Thresher/
+├── thresher_cad/
+│   ├── config.py              # Single source of truth: dimensions, derived joints, FAST_PREVIEW flag
+│   ├── subsystems/            # Custom parts you will fabricate, grouped by physical function
+│   │   ├── structure.py       # Frame, legs, brackets, external walls
+│   │   ├── threshing.py       # Top deck, hopper, drum, shaft, driven pulley
+│   │   ├── pneumatics.py      # Exit chute, baffles, aspirator hood, cyclone, blower
+│   │   └── drivetrain.py      # Motor mount, drive pulley, V-belt
+│   ├── cots/                  # Purchased off-the-shelf hardware (bearings, shaft seals, motor)
+│   │   └── catalog_parts.py
+│   ├── main_assembly.py       # Combines all subsystems for 3D viewer inspection
+│   └── export_step.py         # Exports custom parts to parts/ and full assembly to exports/
+├── parts/                     # Generated individual STEP files (excluded from Git)
+├── exports/                   # Generated full STEP assemblies & BOMs (excluded from Git)
+├── .gitignore                 # Ignores .venv/, __pycache__/, parts/*.step, exports/*.step
+├── requirements.txt
+└── README.md
