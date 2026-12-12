@@ -1,0 +1,157 @@
+{
+  "parts": [
+    {
+      "name": "SquareTubeFrame_WithBrackets",
+      "file": "SquareTubeFrame_WithBrackets.brep",
+      "color": [
+        0.2745,
+        0.5098,
+        0.7059
+      ]
+    },
+    {
+      "name": "SurfaceTop_Punched",
+      "file": "SurfaceTop_Punched.brep",
+      "color": [
+        0.8706,
+        0.7216,
+        0.5294
+      ]
+    },
+    {
+      "name": "DrumWithSquarePassage",
+      "file": "DrumWithSquarePassage.brep",
+      "color": [
+        0.1804,
+        0.5451,
+        0.3412
+      ]
+    },
+    {
+      "name": "EndCovers_30mm_55Bore_2x",
+      "file": "EndCovers_30mm_55Bore_2x.brep",
+      "color": [
+        0.1843,
+        0.3098,
+        0.3098
+      ]
+    },
+    {
+      "name": "RotaryShaftSeals_PTFE_55OD_50ID_2x",
+      "file": "RotaryShaftSeals_PTFE_55OD_50ID_2x.brep",
+      "color": [
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "PillowBlockBearings_2x",
+      "file": "PillowBlockBearings_2x.brep",
+      "color": [
+        0.1961,
+        0.8039,
+        0.1961
+      ]
+    },
+    {
+      "name": "SpikedShaft_50mm_1250Long",
+      "file": "SpikedShaft_50mm_1250Long.brep",
+      "color": [
+        0.8549,
+        0.6471,
+        0.1255
+      ]
+    },
+    {
+      "name": "Pulley_150mmOD_Outside",
+      "file": "Pulley_150mmOD_Outside.brep",
+      "color": [
+        0.8627,
+        0.0784,
+        0.2353
+      ]
+    },
+    {
+      "name": "SquareFunnel_500to700",
+      "file": "SquareFunnel_500to700.brep",
+      "color": [
+        1.0,
+        0.498,
+        0.3137
+      ]
+    },
+    {
+      "name": "ExitFunnel_1000x750_to_500x200",
+      "file": "ExitFunnel_1000x750_to_500x200.brep",
+      "color": [
+        1.0,
+        0.549,
+        0.0
+      ]
+    },
+    {
+      "name": "ExternalWalls_10mm",
+      "file": "ExternalWalls_10mm.brep",
+      "color": [
+        0.4392,
+        0.502,
+        0.5647
+      ]
+    },
+    {
+      "name": "AspiratorHood_Z450_to_600",
+      "file": "AspiratorHood_Z450_to_600.brep",
+      "color": [
+        0.0,
+        0.502,
+        0.502
+      ]
+    },
+    {
+      "name": "CycloneSeparator_200mm",
+      "file": "CycloneSeparator_200mm.brep",
+      "color": [
+        0.5765,
+        0.4392,
+        0.8588
+      ]
+    },
+    {
+      "name": "SuctionBlower_200mm",
+      "file": "SuctionBlower_200mm.brep",
+      "color": [
+        1.0,
+        0.2706,
+        0.0
+      ]
+    },
+    {
+      "name": "MotorMountBracket",
+      "file": "MotorMountBracket.brep",
+      "color": [
+        0.2745,
+        0.5098,
+        0.7059
+      ]
+    },
+    {
+      "name": "MotorAndDrivePulley_75mm",
+      "file": "MotorAndDrivePulley_75mm.brep",
+      "color": [
+        0.4118,
+        0.4118,
+        0.4118
+      ]
+    },
+    {
+      "name": "VBelt_Drive",
+      "file": "VBelt_Drive.brep",
+      "color": [
+        0.0784,
+        0.0784,
+        0.0784
+      ]
+    }
+  ]
+}

@@ -2,16 +2,50 @@ import math
 import cadquery as cq
 import config as cfg
 
+# Angle bar 50 x 50 x 5 mm specifications
+ANGLE_LEG = getattr(cfg, "ANGLE_LEG", 50.0)      # 50 mm leg width
+ANGLE_THICK = getattr(cfg, "ANGLE_THICK", 5.0)  # 5 mm leg thickness
 
-def _hollow_beam(dx: float, dy: float, dz: float, axis: str) -> cq.Workplane:
-    """Creates a hollow square tube of exact outer size (dx, dy, dz)."""
+
+def _angle_beam(
+    dx: float,
+    dy: float,
+    dz: float,
+    axis: str,
+    flange_dirs: tuple[str, str] = ("-", "+"),
+) -> cq.Workplane:
+    """Creates an equal-leg angle bar (50x50x5 mm) within exact outer bounds (dx, dy, dz).
+
+    flange_dirs specifies which two faces of the cross-section carry the solid legs:
+      - axis == "Z": (x_dir, y_dir) e.g. ("-", "-") puts solid legs on -X and -Y faces
+      - axis == "X": (y_dir, z_dir) e.g. ("-", "+") puts solid legs on -Y and +Z faces
+      - axis == "Y": (x_dir, z_dir) e.g. ("+", "+") puts solid legs on +X and +Z faces
+    """
+    t = ANGLE_THICK
     outer = cq.Workplane("XY").box(dx, dy, dz)
+
+    s0 = 1.0 if flange_dirs[0] == "-" else -1.0
+    s1 = 1.0 if flange_dirs[1] == "-" else -1.0
+
     if axis == "Z":
-        inner = cq.Workplane("XY").box(dx - 2 * cfg.WALL, dy - 2 * cfg.WALL, dz + 2.0)
+        inner = (
+            cq.Workplane("XY")
+            .box(dx - t, dy - t, dz + 2.0)
+            .translate((s0 * t / 2.0, s1 * t / 2.0, 0.0))
+        )
     elif axis == "X":
-        inner = cq.Workplane("XY").box(dx + 2.0, dy - 2 * cfg.WALL, dz - 2 * cfg.WALL)
-    else:
-        inner = cq.Workplane("XY").box(dx - 2 * cfg.WALL, dy + 2.0, dz - 2 * cfg.WALL)
+        inner = (
+            cq.Workplane("XY")
+            .box(dx + 2.0, dy - t, dz - t)
+            .translate((0.0, s0 * t / 2.0, s1 * t / 2.0))
+        )
+    else:  # axis == "Y"
+        inner = (
+            cq.Workplane("XY")
+            .box(dx - t, dy + 2.0, dz - t)
+            .translate((s0 * t / 2.0, 0.0, s1 * t / 2.0))
+        )
+
     return outer.cut(inner)
 
 
@@ -65,37 +99,37 @@ def build_motor_mount():
     drive_pulley_od = getattr(cfg, "DRIVE_PULLEY_OD", 75.0)
 
     y_center = motor_y
-    y_arm_1 = y_center - (plat_wid_y / 2.0) + (cfg.T / 2.0)  # 265.0 mm
-    y_arm_2 = y_center + (plat_wid_y / 2.0) - (cfg.T / 2.0)  # 605.0 mm
+    y_arm_1 = y_center - (plat_wid_y / 2.0) + (cfg.T / 2.0)
+    y_arm_2 = y_center + (plat_wid_y / 2.0) - (cfg.T / 2.0)
 
-    # Ground vertical rails between bottom frame beam (Z = 10 mm) and chute support beam (Z = 995 mm)
+    # Ground vertical rails between bottom frame beam and chute support beam
     rail_z_bot = cfg.T
     rail_z_top = getattr(cfg, "CHUTE_SUPPORT_Z", 995.0)
     rail_h = rail_z_top - rail_z_bot
     brace_low_z = 340.0
 
-    # 1. Structural Cantilever Bracket + Diagonal Knee Braces + Slotted Baseplate
+    # 1. Structural Cantilever Bracket + Diagonal Knee Braces + Slotted Baseplate (50x50x5 mm Angle Bars)
     parts = []
-    for ay in [y_arm_1, y_arm_2]:
-        # Vertical mounting rail welded to right frame beams (X = 1005 mm)
-        v_rail = _hollow_beam(cfg.T, cfg.T, rail_h, "Z").translate(
+    for ay, y_dir in [(y_arm_1, "-"), (y_arm_2, "+")]:
+        # Vertical mounting rail welded to right frame beams (same centerline)
+        v_rail = _angle_beam(ANGLE_LEG, ANGLE_LEG, rail_h, "Z", ("-", y_dir)).translate(
             (cfg.L + cfg.T / 2.0, ay, rail_z_bot + rail_h / 2.0)
         )
         parts.append(v_rail.val())
 
-        # Horizontal cantilever arm (X = 1010 to 1340 mm)
-        h_arm = _hollow_beam(plat_len_x - cfg.T, cfg.T, cfg.T, "X").translate(
-            (cfg.L + cfg.T + (plat_len_x - cfg.T) / 2.0, ay, plat_z)
-        )
+        # Horizontal cantilever arm (same centerline, top flange "+Z" supports baseplate)
+        h_arm = _angle_beam(
+            plat_len_x - cfg.T, ANGLE_LEG, ANGLE_LEG, "X", (y_dir, "+")
+        ).translate((cfg.L + cfg.T + (plat_len_x - cfg.T) / 2.0, ay, plat_z))
         parts.append(h_arm.val())
 
-        # Diagonal knee brace supporting the cantilever tip
+        # Diagonal knee brace supporting the cantilever tip (same centerline)
         dx_b = plat_len_x - 30.0
         dz_b = plat_z - brace_low_z - cfg.T
         brace_len = math.hypot(dx_b, dz_b)
         brace_ang = math.degrees(math.atan2(dz_b, dx_b))
         brace = (
-            _hollow_beam(brace_len, cfg.T, cfg.T, "X")
+            _angle_beam(brace_len, ANGLE_LEG, ANGLE_LEG, "X", (y_dir, "-"))
             .rotate((0, 0, 0), (0, 1, 0), -brace_ang)
             .translate(
                 (
@@ -107,14 +141,14 @@ def build_motor_mount():
         )
         parts.append(brace.val())
 
-    # Outer X cross-bar tying the two cantilever tips together
-    end_tie = _hollow_beam(cfg.T, plat_wid_y, cfg.T, "Y").translate(
-        (cfg.L + plat_len_x - cfg.T / 2.0, y_center, plat_z)
-    )
+    # Outer Y cross-bar tying the two cantilever tips together (same centerline)
+    end_tie = _angle_beam(
+        ANGLE_LEG, plat_wid_y, ANGLE_LEG, "Y", ("+", "+")
+    ).translate((cfg.L + plat_len_x - cfg.T / 2.0, y_center, plat_z))
     parts.append(end_tie.val())
 
-    # Top slotted baseplate (Z = 725 to 731 mm)
-    z_plate_bot = plat_z + (cfg.T / 2.0)
+    # Top slotted baseplate seated flush on top of the 50 mm angle-bar flange
+    z_plate_bot = plat_z + (ANGLE_LEG / 2.0)
     base_plate = (
         cq.Workplane("XY")
         .box(plat_len_x - cfg.T, plat_wid_y, plate_thick)
@@ -142,7 +176,7 @@ def build_motor_mount():
     motor_bracket = cq.Compound.makeCompound(parts)
 
     # 2. Motor / Engine Block + 75 mm Drive Pulley (aligned at X = 1057.5 mm)
-    pulley_x = cfg.L + 45.0  # Matches driven pulley X = 1045 to 1070 mm
+    pulley_x = cfg.L + 45.0
     pulley_thick = cfg.PULLEY_THICK
     drive_r = drive_pulley_od / 2.0
     motor_shaft_r = 12.0
@@ -155,7 +189,6 @@ def build_motor_mount():
         .translate((pulley_x, motor_y, motor_shaft_z))
     )
 
-    # Cut V-groove centered at X = 1057.5 mm
     groove = (
         cq.Workplane("XZ")
         .workplane(offset=motor_y)
@@ -167,7 +200,6 @@ def build_motor_mount():
     )
     drive_pulley = drive_pulley.cut(groove)
 
-    # Motor shaft & housing (X = 1095 to 1315 mm)
     motor_shaft = (
         cq.Workplane("YZ")
         .circle(motor_shaft_r)
@@ -227,12 +259,13 @@ def build_motor_mount():
 
 if __name__ == "__main__":
     from ocp_vscode import show, Camera
+
     bracket, motor, belt = build_motor_mount()
     show(
         bracket,
         motor,
         belt,
-        names=["MotorMountBracket", "MotorAndDrivePulley_75mm", "VBelt_Drive"],
+        names=["MotorMountBracket_Angle50x50x5", "MotorAndDrivePulley_75mm", "VBelt_Drive"],
         colors=["steelblue", "dimgray", "black"],
         reset_camera=Camera.RESET,
     )
