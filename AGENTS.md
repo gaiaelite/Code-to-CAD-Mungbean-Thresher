@@ -1,0 +1,102 @@
+# Thresher CAD — project instructions
+
+Parametric mungbean thresher built with CadQuery (`cadquery==2.8.0`, `ocp-vscode==4.4.0`
+in `requirements.txt`). Units are **millimetres**. This file is the operating manual for
+working in this repo; follow it before exploring from scratch.
+
+## Layout and single source of truth
+
+- `thresher_cad/config.py` — **single source of truth for all dimensions**, including the
+  derived interface constants at the bottom. Change dimensions here, not by hard-coding
+  numbers into builders.
+- `thresher_cad/*.py` — one `build_*()` per part (see mapping below). There is no
+  `__init__.py`; imports are flat (`import config as cfg`), so run scripts by path
+  (`python thresher_cad/frame.py`) or put `thresher_cad/` on `PYTHONPATH`. Do not convert
+  to a package without updating every import, exporter, command, and CI together.
+- `parts/*.step`, `exports/*` (STEP/GLB/SVG), `thresher_cad/freecad_live/*.brep` +
+  `manifest.json`, and `live_preview.brep` are **generated outputs — never edit them by
+  hand**. Regenerate them from code (see Commands).
+- `README.md` is UTF-16LE encoded; many tools report it as binary. Decode as `utf-16`
+  when reading it. Do not rewrite its encoding unless asked.
+
+## Part builders (canonical names come from `main_assembly.py`)
+
+| Module | Function | Returns (canonical part names) |
+|---|---|---|
+| `frame.py` | `build_frame()` | `SquareTubeFrame_WithBrackets` |
+| `surface_top.py` | `build_surface_top()` | `SurfaceTop_Punched` |
+| `drum.py` | `build_drum_assembly()` | `DrumWithSquarePassage`, `EndCovers_30mm_55Bore_2x`, `RotaryShaftSeals_PTFE_55OD_50ID_2x` |
+| `bearings.py` | `build_bearings()` | `PillowBlockBearings_2x` |
+| `shaft_assembly.py` | `build_shaft_assembly()` | `SpikedShaft_50mm_1250Long`, `Pulley_150mmOD_Outside` |
+| `funnel.py` | `build_funnel()` | `SquareFunnel_500to700` |
+| `exit_funnel.py` | `build_exit_funnel()` | `ExitFunnel_1000x750_to_500x200` |
+| `external_walls.py` | `build_external_walls()` | `ExternalWalls_10mm` |
+| `aspirator_hood.py` | `build_aspirator_hood()` | `AspiratorHood_Z450_to_600` |
+| `cyclone_blower.py` | `build_cyclone_blower()` | `CycloneSeparator_200mm`, `SuctionBlower_200mm` |
+| `motor_mount.py` | `build_motor_mount()` | `MotorMountBracket`, `MotorAndDrivePulley_75mm`, `VBelt_Drive` |
+
+Assembly wiring is duplicated in `main_assembly.py`, `export_step.py`,
+`export_presentation_3d.py`, `export_cutaway_3d.py`, and `render_views.py`. Adding,
+removing, or renaming a part means updating **all five** lists (names/colours differ
+slightly between exporters — grep the old name to find every occurrence).
+
+## How to run things
+
+Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
+
+- Single part preview (script mode also pushes to the OCP VS Code viewer):
+  `.\.venv\Scripts\python.exe thresher_cad\drum.py`
+- Full assembly → FreeCAD live staging (`thresher_cad/freecad_live/`):
+  `.\.venv\Scripts\python.exe thresher_cad\main_assembly.py`
+- Fabrication STEP files (`parts/*.step` + full assembly):
+  `.\.venv\Scripts\python.exe thresher_cad\export_step.py`
+- Presentation GLB: `export_presentation_3d.py` · Cutaway GLB: `export_cutaway_3d.py`
+- 4-view SVG sheet: `render_views.py`
+- Prefer the slash commands below over typing these by hand.
+
+## OpenCode commands (`.opencode/commands/`)
+
+- `/preview <module>` — build one part, report validity/volume/bounding box, show in viewer.
+- `/check-geometry [module]` — read-only validation of one or all 17 shapes; no edits, no exports.
+- `/export-all [step|presentation|cutaway|views]` — regenerate STEP/GLB/SVG outputs sequentially.
+
+## Rules for geometry changes
+
+1. **Plan interface impact first.** Most constants are interconnected (e.g. `CYL_DIA`,
+   `CYL_CENTER_Z`, `SHAFT_DIA`, bores, Z-stack heights). Before editing, list every file
+   that references the changed constant — grep both `cfg.NAME` **and** the string `"NAME"`
+   (several builders use `getattr(cfg, "NAME", fallback)`; update stale fallbacks too).
+2. **Edit `config.py` + the one affected builder.** Preserve each `build_*()` return
+   tuple/order and the canonical part names above. Builders return a mix of
+   `cq.Workplane`, `cq.Compound`, and tuples — normalise with `.val()` when validating.
+3. **Verify numerically, every time:** shape is valid, volume > 0, bounding box sane.
+   A script that merely exits 0 is not proof of correct geometry.
+4. **Then verify visually** in the OCP VS Code viewer or FreeCAD, and run
+   `main_assembly.py` so `freecad_live/manifest.json` stays consistent.
+5. **Export only on request** (`/export-all`). After exporting, confirm output files by
+   size **and modification time** — never report success from a stale file left by a
+   previous run, and stop at the first failed stage with its traceback.
+6. **Human owns design intent.** Do not invent dimensions, clearances, or tolerances
+   (shaft/bore/seal fits, sheet thicknesses, belt/pulley sizes). Propose specific values
+   and their interface effects; wait for approval on fabrication-critical numbers.
+7. Serialise edits to `config.py` and `main_assembly.py`; parallel agents may work on
+   independent part builders, but shared interfaces are edited one at a time.
+
+## Known pitfalls
+
+- `frame.py` has two `__main__` blocks; the second writes `live_preview.brep` to a
+  hard-coded absolute Windows path. Prefer import-and-validate over script mode in
+  headless/CI contexts, and do not copy that absolute-path pattern into new code.
+- `config.py` sets `PULLEY_OD = 300` while parts are named `Pulley_150mmOD_Outside` /
+  `DrivenPulley_150mm`. Geometry follows the config value; the names are stale. Report
+  this mismatch — do not silently resize the pulley or rename parts (renames touch all
+  five assembly lists, `parts/` filenames, and the FreeCAD manifest).
+- `ocp_vscode.show()` only runs under `__main__` (or inside a try/except in
+  `main_assembly.py`). Headless code paths must not require the viewer on port 3939.
+- The drum's perforations (`HOLE_DIA`, `HOLE_PITCH` in `config.py`) dominate build time
+  and STEP size (`DrumWithSquarePassage.step` is ~16 MB). Keep `HOLE_PITCH >= 15` unless
+  the user explicitly accepts the slower, heavier model.
+- CI (`.github/workflows/build_cad.yml`) runs `export_step.py` on Ubuntu and uploads the
+  STEP artifacts. It must use `requirements.txt` and `PYTHONPATH=thresher_cad`; there are
+  no other build scripts in this repo (old `parts/sub_*.py` / `assemblies/` paths were
+  stale and have been removed).

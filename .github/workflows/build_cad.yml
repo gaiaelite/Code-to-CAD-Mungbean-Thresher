@@ -1,30 +1,43 @@
-name: Build GE-M300 CAD Artifacts
+name: Build Mungbean Thresher CAD Artifacts
 on:
   push:
     branches: [ main ]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build-step-files:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install CadQuery
-        run: pip install cadquery
-      - name: Compile GE-M300 Master Assembly & Sub-Assemblies
-        env:
-          PYTHONPATH: .
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install pinned CadQuery stack
         run: |
-          python parts/sub_a_chassis.py
-          python parts/sub_b_drum_concave.py
-          python parts/sub_c_oscillating.py
-          python parts/sub_d_cyclone.py
-          python assemblies/ge_m300_full.py
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Build STEP files (per-part + full assembly)
+        env:
+          PYTHONPATH: thresher_cad
+        run: python thresher_cad/export_step.py
+      - name: Verify STEP outputs
+        run: |
+          test "$(ls parts/*.step | wc -l)" -eq 17
+          test -s exports/MungbeanThresher_FullAssembly.step
+          ls -lh parts/*.step exports/MungbeanThresher_FullAssembly.step
       - name: Upload Fabrication STEP Files
         uses: actions/upload-artifact@v4
         with:
-          name: GE-M300-Fabrication-STEP
-          path: exports/*.step
+          name: MungbeanThresher-Fabrication-STEP
+          path: |
+            parts/*.step
+            exports/MungbeanThresher_FullAssembly.step
+          if-no-files-found: error
+          retention-days: 30
