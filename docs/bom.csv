@@ -24,9 +24,11 @@ Fasteners,M6 hex bolt + nut + washer sets,72,"Steel, zinc-plated",ISO coarse M6,
 Fasteners,M8 hex bolt + nut + washer sets,26,"Steel, zinc-plated",ISO coarse M8 (Ø9 clearance holes modeled),,,-,End covers 8x2 + vortex flange 6 + blower-to-rails 4
 Fasteners,M12 hex bolt + nut + washer sets (+spacer sleeves),4,"Steel, zinc-plated",ISO coarse M12 (Ø13 clearance holes modeled),,,-,Carriage saddle joints rail-to-frame through angle legs
 Fasteners,M14 hex bolt + nut + washer sets,8,"Steel, zinc-plated",ISO coarse M14 (Ø16 holes in UCF210 flanges),,,-,Flange-bearing mounting through wall + reinforcement plate
-Variant: pedal,"Pedal crankset (chainring Ø180, 170 mm arms, pedals)",1,Bicycle components (alloy/steel),"44T chainring, BB axle, bought pedals",,,-,Envelope volume 419565 mm3 (steel density not applicable)
-Variant: pedal,Pedal stand (bearing plates + feet),1,Mild steel,"6 mm plate, Ø70 bearing housings (bought BB bearings x2)",14.83,14.83,Paint,Floor-bolted (6x M8 holes modeled); arch clears frame tie bar
-Variant: pedal,Drum cog + adapter hub + chain,1 + 1,Steel / bicycle chain,"Cog Ø56 (~12T), chain pitch length ~2162 mm",,,-,Cog/hub replaces driven pulley in pedal mode
+Variant: pedal,"Pedal crankset (chainring Ø180, 170 mm arms, pedals)",1,Bicycle components (alloy/steel),"44T chainring, BB axle, bought pedals",,,-,Envelope volume 430422 mm3 (steel density not applicable)
+Variant: pedal,Bicycle trainer module (frame + stands),1,Mild steel,"Ø32 frame tubes, 6 mm plate stands (envelope modeled)",55.423,55.423,Paint,"Detachable stationary-bike module; floor-bolted feet, BB pedestal, dropout plates"
+Variant: pedal,Rear hub assembly (hub + cluster + output sprocket),1,Steel (bought hub/cluster),Cluster 16T + output 24T sprockets,,,-,Coaxial on hub axle at Y1050/Z450; overall ratio 5.5x (~385 rpm at 70 rpm cadence)
+Variant: pedal,Bicycle chain + drive chain,1 + 1,Steel chain,"Stage 1 ~1272 mm, stage 2 ~2324 mm",,,-,Standard bicycle chain lengths (pitch 12.7)
+Variant: pedal,Drum cog + adapter hub,1,Steel,Cog Ø56 (~12T) on Ø70 adapter hub,0.819,0.819,Paint,Replaces driven pulley in pedal mode (same shaft stub/plane)
 Variant: engine,Engine mount (rails + slotted plate + feet),1,Mild steel,Angle rails + 8 mm slotted plate,11.747,11.747,Paint,Rails weld to frame right bottom beam; slots along Y for belt tensioning
 Variant: engine,"Engine (GX-class, envelope modeled)",1,Bought engine,Placeholder envelope 190x300x410 mm + tank,,,-,"Select actual engine at purchase; shaft centre Y460/Z430, Ø20 stub"
 Variant: engine,V-belt (engine),1,Rubber/fabric,Same section as motor belt,0.281,0.281,-,Pitch length ~2253 mm (computed)

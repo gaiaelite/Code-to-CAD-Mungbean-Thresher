@@ -150,16 +150,29 @@ def variant_rows():
                  "stock_or_spec": "44T chainring, BB axle, bought pedals",
                  "unit_mass_kg": None, "total_mass_kg": None, "finish": "-",
                  "notes": f"Envelope volume {pedal['pedal_crankset'].Volume():.0f} mm3 (steel density not applicable)"})
-    rows.append({"section": "Variant: pedal", "item": "Pedal stand (bearing plates + feet)",
-                 "qty": 1, "material": "Mild steel", "stock_or_spec": "6 mm plate, Ø70 bearing housings (bought BB bearings x2)",
-                 "unit_mass_kg": pedal["pedal_stand"].Volume() * STEEL,
-                 "total_mass_kg": pedal["pedal_stand"].Volume() * STEEL, "finish": "Paint",
-                 "notes": "Floor-bolted (6x M8 holes modeled); arch clears frame tie bar"})
-    rows.append({"section": "Variant: pedal", "item": "Drum cog + adapter hub + chain",
-                 "qty": "1 + 1", "material": "Steel / bicycle chain",
-                 "stock_or_spec": f"Cog Ø{cfg.PEDAL_COG_OD:.0f} (~12T), chain pitch length ~{belt_pitch_length(cfg.W/2, cfg.CYL_CENTER_Z, cfg.PEDAL_COG_OD/2, cfg.PEDAL_CRANK_Y, cfg.PEDAL_CRANK_Z, cfg.PEDAL_CHAIN_RING_OD/2):.0f} mm",
+    def _pitch_r(teeth):
+        return 12.7 / (2 * math.sin(math.pi / teeth))
+
+    rows.append({"section": "Variant: pedal", "item": "Bicycle trainer module (frame + stands)",
+                 "qty": 1, "material": "Mild steel", "stock_or_spec": "Ø32 frame tubes, 6 mm plate stands (envelope modeled)",
+                 "unit_mass_kg": pedal["bicycle_trainer"].Volume() * STEEL,
+                 "total_mass_kg": pedal["bicycle_trainer"].Volume() * STEEL, "finish": "Paint",
+                 "notes": "Detachable stationary-bike module; floor-bolted feet, BB pedestal, dropout plates"})
+    rows.append({"section": "Variant: pedal", "item": "Rear hub assembly (hub + cluster + output sprocket)",
+                 "qty": 1, "material": "Steel (bought hub/cluster)", "stock_or_spec": f"Cluster {cfg.PEDAL_CLUSTER_TEETH}T + output {cfg.PEDAL_OUTPUT_TEETH}T sprockets",
                  "unit_mass_kg": None, "total_mass_kg": None, "finish": "-",
-                 "notes": "Cog/hub replaces driven pulley in pedal mode"})
+                 "notes": "Coaxial on hub axle at Y1050/Z450; overall ratio 5.5x (~385 rpm at 70 rpm cadence)"})
+    rows.append({"section": "Variant: pedal", "item": "Bicycle chain + drive chain",
+                 "qty": "1 + 1", "material": "Steel chain",
+                 "stock_or_spec": f"Stage 1 ~{belt_pitch_length(cfg.PEDAL_BB_Y, cfg.PEDAL_BB_Z, _pitch_r(cfg.PEDAL_CHAIN_RING_TEETH), cfg.PEDAL_HUB_Y, cfg.PEDAL_HUB_Z, _pitch_r(cfg.PEDAL_CLUSTER_TEETH)):.0f} mm, stage 2 ~{belt_pitch_length(cfg.PEDAL_HUB_Y, cfg.PEDAL_HUB_Z, _pitch_r(cfg.PEDAL_OUTPUT_TEETH), cfg.W/2, cfg.CYL_CENTER_Z, _pitch_r(12)):.0f} mm",
+                 "unit_mass_kg": None, "total_mass_kg": None, "finish": "-",
+                 "notes": "Standard bicycle chain lengths (pitch 12.7)"})
+    rows.append({"section": "Variant: pedal", "item": "Drum cog + adapter hub",
+                 "qty": 1, "material": "Steel",
+                 "stock_or_spec": f"Cog Ø{cfg.PEDAL_COG_OD:.0f} (~12T) on Ø70 adapter hub",
+                 "unit_mass_kg": pedal["drum_sprocket"].Volume() * STEEL,
+                 "total_mass_kg": pedal["drum_sprocket"].Volume() * STEEL, "finish": "Paint",
+                 "notes": "Replaces driven pulley in pedal mode (same shaft stub/plane)"})
 
     engine = build_engine_drive()
     rows.append({"section": "Variant: engine", "item": "Engine mount (rails + slotted plate + feet)",
