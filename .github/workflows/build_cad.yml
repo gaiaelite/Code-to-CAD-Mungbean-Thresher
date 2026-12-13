@@ -27,6 +27,10 @@ jobs:
         env:
           PYTHONPATH: thresher_cad
         run: python tests/check_geometry.py
+      - name: Check drive variants (pedal + engine adapters)
+        env:
+          PYTHONPATH: thresher_cad
+        run: python tests/check_variants.py
       - name: Build STEP files (per-part + full assembly)
         env:
           PYTHONPATH: thresher_cad
