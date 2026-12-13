@@ -161,6 +161,33 @@
         0.0784,
         0.0784
       ]
+    },
+    {
+      "name": "CarriageSubframe",
+      "file": "CarriageSubframe.brep",
+      "color": [
+        0.2745,
+        0.5098,
+        0.7059
+      ]
+    },
+    {
+      "name": "TrailerWheels_560_2x",
+      "file": "TrailerWheels_560_2x.brep",
+      "color": [
+        0.0784,
+        0.0784,
+        0.0784
+      ]
+    },
+    {
+      "name": "JackStands_4x",
+      "file": "JackStands_4x.brep",
+      "color": [
+        1.0,
+        0.549,
+        0.0
+      ]
     }
   ]
 }
