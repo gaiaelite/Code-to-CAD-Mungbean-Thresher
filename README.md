@@ -74,6 +74,7 @@ Code-to-CAD-Mungbean-Thresher/
 - **Laser-cut DXFs:** `dxf/` (covers, deck, wall/exit panels, flange rings, drum shell/end-rings/chute panels, screen mesh)
 - **STEP files:** `parts/` (per-part) + `exports/MungbeanThresher_FullAssembly.step`; presentation GLB/SVG in `exports/`
 - **Design spec & decisions:** `docs/specs/phase7-fabrication-pilot.md` (fabrication detailing, amendments 1–10); superseded layout proposal archived at `docs/archive/v0.1.txt`
+- **Glossary:** `GLOSSARY.md` — canonical machine, variant, and fabrication terms, each with a plain-language public wording
 - **CI** (`.github/workflows/build_cad.yml`) re-runs the geometry + variant gates and rebuilds/uploads STEP and GLB/SVG artifacts on every push/PR
 
 ## OpenCode Commands

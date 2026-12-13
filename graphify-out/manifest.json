@@ -346,9 +346,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797164435.5816054,
-    "seen": 1797164470.6160648,
-    "ast_hash": "3458fa87d86278b1dd20c26c55ac7c75",
+    "mtime": 1797165866.2056365,
+    "seen": 1797165874.5585732,
+    "ast_hash": "ac6595f92b002047c84cff32c45e6a1a",
     "semantic_hash": ""
   },
   "docs/archive/README.md": {
@@ -385,6 +385,12 @@
     "mtime": 1797124582.9773066,
     "seen": 1797164470.6160715,
     "ast_hash": "67915fab77ed0d859787890741457157",
+    "semantic_hash": ""
+  },
+  "GLOSSARY.md": {
+    "mtime": 1797165863.8675203,
+    "seen": 1797165874.558571,
+    "ast_hash": "7a83d7e50d7f4da6ee2ee584d73ac10a",
     "semantic_hash": ""
   }
 }
