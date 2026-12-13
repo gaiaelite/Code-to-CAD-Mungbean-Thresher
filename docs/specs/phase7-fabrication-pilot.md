@@ -240,6 +240,21 @@ Mounts on two inclined rails welded inside the hood side walls
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
 
+## Amendment 10 — drum flat pattern + perforation spec (2026-12-13)
+
+The drum shell's fabrication perforation is defined by DXF, not by the CAD
+solid: `dxf/DrumShell_Perforated.dxf` is the developed 1570.8×750 blank
+(Ø500 circumference × axial length, to be rolled) with Ø6 holes on a 10 mm
+staggered pitch (8,194 holes, all inside the blank on readback), skipped in
+the square-chute opening (axial 125–625 mm, within 80° of the top). The CAD
+drum's Ø0.5 mesh at 25 mm pitch remains a nominal visual representation —
+modeling 8k+ real perforations would blow up build time and STEP size for
+no design benefit; the DXF is the fabrication truth. Beans (3–5 mm) pass
+Ø6; confirm against a physical sample before batch cutting, as with the
+winnowing screen mesh (also Ø6). Companion DXFs: end rings (Ø540/480,
+8×Ø9 PCD510) and square-chute side/end panels (500×270, arched bottom on
+the end panels). BOM drum/screen notes updated to match.
+
 ## Amendment 9 — folded-sheet DXF flat patterns (2026-12-13)
 
 `export_dxf.py` now writes panel-by-panel laser patterns for the folded-sheet
