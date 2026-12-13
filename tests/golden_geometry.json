@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "92fac2c0267c956b87bfffff6eb12a4c5005c126",
+  "source_commit_at_generation": "6a57ef8b632815a1ca257b5f782f3460e4f77c24",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -455,6 +455,81 @@
           13.0,
           300.0,
           597.5
+        ]
+      }
+    },
+    {
+      "key": "carriage_subframe",
+      "name": "CarriageSubframe",
+      "builder": "carriage.build_carriage",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2905759.313,
+      "bbox_mm": {
+        "min": [
+          -100.0,
+          -735.0,
+          -120.0
+        ],
+        "max": [
+          1100.0,
+          780.0,
+          20.0
+        ],
+        "lengths": [
+          1200.0,
+          1515.0,
+          140.0
+        ]
+      }
+    },
+    {
+      "key": "trailer_wheels",
+      "name": "TrailerWheels_560_2x",
+      "builder": "carriage.build_carriage",
+      "valid": true,
+      "solids": 2,
+      "volume_mm3": 49772063.915,
+      "bbox_mm": {
+        "min": [
+          -180.0,
+          275.0,
+          -350.0
+        ],
+        "max": [
+          1180.0,
+          835.0,
+          210.0
+        ],
+        "lengths": [
+          1360.0,
+          560.0,
+          560.0
+        ]
+      }
+    },
+    {
+      "key": "jack_stands",
+      "name": "JackStands_4x",
+      "builder": "carriage.build_carriage",
+      "valid": true,
+      "solids": 4,
+      "volume_mm3": 2934677.836,
+      "bbox_mm": {
+        "min": [
+          -45.0,
+          -35.0,
+          -350.0
+        ],
+        "max": [
+          1045.0,
+          785.0,
+          0.0
+        ],
+        "lengths": [
+          1090.0,
+          820.0,
+          350.0
         ]
       }
     }

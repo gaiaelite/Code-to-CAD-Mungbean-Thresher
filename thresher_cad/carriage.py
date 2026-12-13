@@ -6,6 +6,10 @@ carriage geometry here is in GROUND coordinates (machine frame bottom at
 Z=CARRIAGE_LIFT). Not part of the main assembly - interchangeable transport
 accessory, verified standalone by tests/check_variants.py.
 
+Returns are in MACHINE coordinates (frame bottom at Z=0, ground at
+Z=-CARRIAGE_LIFT) so the carriage integrates into the main assembly under
+the unlifted frame; internally it is built in ground coordinates.
+
 Placement basis (computed from modeled masses):
   - total mass ~501 kg, CG at machine (582, 480, 1074)
   - axle at Y=555 (75 mm behind CG) -> tongue load ~31 kg (~6%)
@@ -124,7 +128,7 @@ def build_carriage():
         hub = _cylinder_x(wheel_cx - 60.0, 120.0, 57.0, axle_y, axle_z)
         stub_x0 = wheel_cx - 20.0 if wheel_cx < 0 else wheel_cx - 20.0
         stub = _cylinder_x(stub_x0, 40.0, 20.0, axle_y, axle_z)
-        wheels.append(tyre.union(rim).union(hub).union(stub).val())
+        wheels.append(tyre.union(rim).union(hub).union(stub).translate((0, 0, -lift)).val())
     wheel_compound = cq.Compound.makeCompound(wheels)
 
     # --- Jack stands at the frame corners (parked position: feet on ground,
@@ -137,11 +141,11 @@ def build_carriage():
         )
         foot = cq.Workplane("XY").box(120.0, 120.0, 8.0).translate((jx, jy, 4.0))
         handle = _cylinder_x(jx - 70.0, 140.0, 8.0, jy, 300.0)
-        jacks.append(tube.union(screw).union(foot).union(handle).val())
+        jacks.append(tube.union(screw).union(foot).union(handle).translate((0, 0, -lift)).val())
     jack_compound = cq.Compound.makeCompound(jacks)
 
     return {
-        "carriage_subframe": subframe.val(),
+        "carriage_subframe": subframe.translate((0, 0, -lift)).val(),
         "trailer_wheels": wheel_compound,
         "jack_stands": jack_compound,
     }

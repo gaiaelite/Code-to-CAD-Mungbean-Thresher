@@ -88,20 +88,18 @@ def main():
 
     print("Transport carriage:")
     carriage = build_carriage()
-    frame_lifted = build_parts(keys=["frame"])["frame"].translate(
-        cq.Vector(0, 0, cfg.CARRIAGE_LIFT)
-    )
+    frame_plain = build_parts(keys=["frame"])["frame"]
     for name, shape in carriage.items():
         check(f"{name} valid solid", shape.isValid() and len(shape.Solids()) >= 1
               and shape.Volume() > 0, f"vol={shape.Volume():.0f}")
-        check(f"{name} clears lifted frame", shape.intersect(frame_lifted).Volume() == 0,
-              f"intersect={shape.intersect(frame_lifted).Volume():.1f} mm3")
+        check(f"{name} clears frame (machine coords)", shape.intersect(frame_plain).Volume() == 0,
+              f"intersect={shape.intersect(frame_plain).Volume():.1f} mm3")
     saddle_probe = (
-        cq.Workplane("XY").workplane(offset=335.0).center(150.0, 25.0).circle(6.0).extrude(30.0).val()
+        cq.Workplane("XY").workplane(offset=-15.0).center(150.0, 25.0).circle(6.0).extrude(30.0).val()
     )
     check("saddle bolt hole aligns rail/frame",
           carriage["carriage_subframe"].intersect(saddle_probe).Volume() == 0
-          and frame_lifted.intersect(saddle_probe).Volume() == 0)
+          and frame_plain.intersect(saddle_probe).Volume() == 0)
     # Tongue load from the modeled-mass CG (Y=480, total ~501 kg excl. carriage
     # steel; recompute if geometry changes materially). Coupler at Y=-650.
     tongue = 501.0 * (cfg.CARRIAGE_AXLE_Y - 480.0) / (cfg.CARRIAGE_AXLE_Y - cfg.COUPLER_Y)

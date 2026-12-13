@@ -18,6 +18,8 @@ def to_shape(obj) -> cq.Shape:
 
 
 def to_shapes(result) -> list:
+    if isinstance(result, dict):
+        return [to_shape(o) for o in result.values()]
     if isinstance(result, tuple):
         return [to_shape(o) for o in result]
     return [to_shape(result)]

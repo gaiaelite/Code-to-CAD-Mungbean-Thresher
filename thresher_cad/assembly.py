@@ -25,6 +25,7 @@ import cadquery as cq
 from cq_helpers import to_shape, to_shapes  # noqa: F401  (re-exported)
 
 from aspirator_hood import build_aspirator_hood
+from carriage import build_carriage
 from bearings import build_bearings
 from cyclone_blower import build_cyclone_blower
 from drum import build_drum_assembly
@@ -91,6 +92,14 @@ PART_SPECS = (
              "dimgray", (0.41, 0.41, 0.41, 1.0), "DriveMotorAndPulley"),
     PartSpec("v_belt", "VBelt_Drive", build_motor_mount, 2,
              "black", (0.12, 0.12, 0.12, 1.0)),
+    # Transport carriage (Phase 7 Amendment 11 integration): build_carriage
+    # returns a dict; to_shapes preserves its insertion order below.
+    PartSpec("carriage_subframe", "CarriageSubframe", build_carriage, 0,
+             "steelblue", (0.27, 0.51, 0.71, 1.0)),
+    PartSpec("trailer_wheels", "TrailerWheels_560_2x", build_carriage, 1,
+             "black", (0.10, 0.10, 0.10, 1.0)),
+    PartSpec("jack_stands", "JackStands_4x", build_carriage, 2,
+             "darkorange", (1.0, 0.55, 0.0, 1.0)),
 )
 
 PROFILES = ("canonical", "presentation", "cutaway")
