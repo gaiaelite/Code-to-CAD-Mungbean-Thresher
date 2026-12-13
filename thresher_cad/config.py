@@ -8,6 +8,8 @@ W = 750.0              # Width  (Y) = 0.75 m
 H = 1500.0             # Frame Height (Z) = 1.5 m
 T = 10.0               # Square tube width = 10 mm
 WALL = 1.5             # Tube wall thickness = 1.5 mm
+ANGLE_LEG = 50.0       # Angle bar leg width (frame/motor members; supersedes T/WALL there)
+ANGLE_THICK = 5.0      # Angle bar leg thickness = 5 mm
 TOP_THICK = 30.0       # Surface top thickness = 30 mm
 CUTOUT_SIZE = 500.0    # Center square cutout = 500 x 500 mm
 
@@ -73,6 +75,8 @@ BAFFLE_LEFT_TOP_X = 125.0
 BAFFLE_LEFT_BOT_X = 280.0
 BAFFLE_RIGHT_TOP_X = 875.0
 BAFFLE_RIGHT_BOT_X = 720.0
+BAFFLE_THICK = 3.0
+CHUTE_SUPPORT_Z = 995.0  # Z of the perimeter support bars under the exit chute
 
 # Upper Frame External Walls (Z = 1000 to 1500 mm)
 WALL_PANEL_THICK = 10.0
@@ -95,3 +99,12 @@ CYCLONE_CYL_H = 280.0
 CYCLONE_CONE_H = 260.0
 CYCLONE_SPOUT_OD = 100.0
 CYCLONE_SPOUT_H = 50.0
+
+# Motor Mount & Drive
+MOTOR_PLAT_X = 340.0
+MOTOR_PLAT_Y = 350.0
+MOTOR_PLAT_Z = 720.0
+MOTOR_PLATE_THICK = 6.0
+MOTOR_CENTER_Y = 435.0
+MOTOR_SHAFT_Z = 840.0
+DRIVE_PULLEY_OD = 75.0
