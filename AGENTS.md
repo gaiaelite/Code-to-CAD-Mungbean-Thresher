@@ -85,6 +85,22 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
 7. Serialise edits to `config.py` and `main_assembly.py`; parallel agents may work on
    independent part builders, but shared interfaces are edited one at a time.
 
+## Geometry gate (tests/)
+
+- `tests/check_geometry.py` is the regression gate (local + CI): all 17 parts must be
+  valid solids with volume > 0, match `tests/golden_geometry.json` within 0.2% volume /
+  0.1 mm bbox, and pass the interface assertions (shaft/bore/seal fits, pulley bbox Ø vs
+  `PULLEY_OD`, funnel-on-deck contiguity, shaft-axis centring).
+- Run it before requesting exports: `.\.venv\Scripts\python.exe tests\check_geometry.py`
+  (add `--keys cyclone,pulley` for a fast subset while iterating).
+- Regenerate the golden file **only** for intentional geometry changes, via
+  `tests\check_geometry.py --update-golden`, and explain the per-part volume/bbox delta
+  in the commit message. Never regenerate to silence an unexplained failure — an invalid
+  solid (e.g. the pre-Phase-1 cyclone) must be fixed, not golden-ised; the script refuses
+  to write a golden file for invalid geometry.
+- `tests/baseline_geometry.json` is the frozen Phase 0 snapshot (historical); the golden
+  file above is the living gate. Do not confuse them.
+
 ## Known pitfalls
 
 - `frame.py` has two `__main__` blocks; the second writes `live_preview.brep` to a
@@ -99,7 +115,8 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
 - The drum's perforations (`HOLE_DIA`, `HOLE_PITCH` in `config.py`) dominate build time
   and STEP size (`DrumWithSquarePassage.step` is ~16 MB). Keep `HOLE_PITCH >= 15` unless
   the user explicitly accepts the slower, heavier model.
-- CI (`.github/workflows/build_cad.yml`) runs `export_step.py` on Ubuntu and uploads the
-  STEP artifacts. It must use `requirements.txt` and `PYTHONPATH=thresher_cad`; there are
+- CI (`.github/workflows/build_cad.yml`) runs `tests/check_geometry.py` (geometry gate)
+  then `export_step.py` on Ubuntu and uploads the STEP artifacts. It must use
+  `requirements.txt` and `PYTHONPATH=thresher_cad`; there are
   no other build scripts in this repo (old `parts/sub_*.py` / `assemblies/` paths were
   stale and have been removed).
