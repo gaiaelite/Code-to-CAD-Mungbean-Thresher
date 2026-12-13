@@ -23,6 +23,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      - name: Check geometry (validity, golden volumes/bboxes, interfaces)
+        env:
+          PYTHONPATH: thresher_cad
+        run: python tests/check_geometry.py
       - name: Build STEP files (per-part + full assembly)
         env:
           PYTHONPATH: thresher_cad
