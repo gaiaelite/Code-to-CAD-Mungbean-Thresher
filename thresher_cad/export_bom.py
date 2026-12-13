@@ -85,6 +85,12 @@ def part_rows(golden_by_key):
                           1, STEEL, "Paint", "Motor slides in slots for belt tensioning"),
         "motor_unit": ("Bought electric motor (envelope modeled)", "Placeholder motor + Ø75 drive pulley (see spec: rating TBD)",
                        1, None, "-", "Mass TBD at motor selection; pulley Ø75 included in envelope volume, not massed"),
+        "carriage_subframe": ("Mild steel", "50x50x5 angle subframe + coupler plate/socket",
+                              1, STEEL, "Paint", "Bearer rails bolted to frame bottom beams (4x M12 saddle bolts + spacers); 50mm ball coupler at Y=-650"),
+        "trailer_wheels": ("Rubber tyre, steel rim/hub", "Ø560 trailer wheel 5.70-8 class (bought)",
+                           2, None, "-", "Envelope modeled; select >=350kg/wheel rating at purchase, mass TBD"),
+        "jack_stands": ("Mild steel", "50mm tube screw jacks (envelope modeled)",
+                        4, STEEL, "Paint", "Parked position modeled (feet at ground Z=-350); raise before towing"),
         "v_belt": ("Rubber/fabric V-belt", None, 1, RUBBER, "-",
                    f"Pitch length ~{belt_pitch_length(cfg.W/2, cfg.CYL_CENTER_Z, cfg.PULLEY_OD/2, cfg.MOTOR_CENTER_Y, cfg.MOTOR_SHAFT_Z, cfg.DRIVE_PULLEY_OD/2):.0f} mm (computed)"),
     }
@@ -126,6 +132,8 @@ def fastener_rows():
             "ISO coarse M6", "Walls-exit 26 + walls-deck 26 + funnel-deck 8 + hood-exit 8 + screen 4"),
         row("M8 hex bolt + nut + washer sets", 8 * 2 + 6 + 4,
             "ISO coarse M8 (Ø9 clearance holes modeled)", "End covers 8x2 + vortex flange 6 + blower-to-rails 4"),
+        row("M12 hex bolt + nut + washer sets (+spacer sleeves)", 4,
+            "ISO coarse M12 (Ø13 clearance holes modeled)", "Carriage saddle joints rail-to-frame through angle legs"),
         row("M14 hex bolt + nut + washer sets", 4 * 2,
             "ISO coarse M14 (Ø16 holes in UCF210 flanges)", "Flange-bearing mounting through wall + reinforcement plate"),
     ]
@@ -168,23 +176,6 @@ def variant_rows():
                  "unit_mass_kg": engine["drive_belt"].Volume() * RUBBER,
                  "total_mass_kg": engine["drive_belt"].Volume() * RUBBER, "finish": "-",
                  "notes": f"Pitch length ~{belt_pitch_length(cfg.W/2, cfg.CYL_CENTER_Z, cfg.PULLEY_OD/2, cfg.ENGINE_SHAFT_Y, cfg.ENGINE_SHAFT_Z, cfg.DRIVE_PULLEY_OD/2):.0f} mm (computed)"})
-    from carriage import build_carriage
-
-    carriage = build_carriage()
-    rows.append({"section": "Variant: carriage", "item": "Carriage subframe (rails, axle beam, drawbar, coupler)",
-                 "qty": 1, "material": "Mild steel", "stock_or_spec": "50x50x5 angle + coupler plate/socket",
-                 "unit_mass_kg": carriage["carriage_subframe"].Volume() * STEEL,
-                 "total_mass_kg": carriage["carriage_subframe"].Volume() * STEEL, "finish": "Paint",
-                 "notes": "Bolted saddle joints (4x M12 + spacer sleeves) to frame bottom beams; 50mm ball coupler"})
-    rows.append({"section": "Variant: carriage", "item": "Trailer wheels Ø560 (tyre/rim/hub)",
-                 "qty": 2, "material": "Rubber tyre, steel rim/hub", "stock_or_spec": "5.70-8 class trailer wheel, bought",
-                 "unit_mass_kg": None, "total_mass_kg": None, "finish": "-",
-                 "notes": "Select load rating >=350kg/wheel at purchase; envelope modeled"})
-    rows.append({"section": "Variant: carriage", "item": "Screw jack stands (x4)",
-                 "qty": 4, "material": "Mild steel", "stock_or_spec": "50mm tube + screw + foot pad (envelope modeled)",
-                 "unit_mass_kg": carriage["jack_stands"].Volume() / 4 * STEEL,
-                 "total_mass_kg": carriage["jack_stands"].Volume() * STEEL, "finish": "Paint",
-                 "notes": "Parked position modeled (feet on ground, tops at lifted frame posts); raise before towing"})
     return rows
 
 

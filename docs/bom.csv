@@ -17,8 +17,12 @@ Bought,SuctionBlower_200mm,1,Bought fan unit (envelope modeled),"Ø200 suction b
 Fabricated,MotorMountBracket,1,Mild steel,Angle bar + slotted base plate assembly (in frame-style construction),20.044,20.044,Paint,Motor slides in slots for belt tensioning
 Bought,MotorAndDrivePulley_75mm,1,Bought electric motor (envelope modeled),Placeholder motor + Ø75 drive pulley (see spec: rating TBD),,,-,"Mass TBD at motor selection; pulley Ø75 included in envelope volume, not massed"
 Fabricated,VBelt_Drive,1,Rubber/fabric V-belt,V-belt (see notes),0.178,0.178,-,Pitch length ~1449 mm (computed)
+Fabricated,CarriageSubframe,1,Mild steel,50x50x5 angle subframe + coupler plate/socket,22.81,22.81,Paint,Bearer rails bolted to frame bottom beams (4x M12 saddle bolts + spacers); 50mm ball coupler at Y=-650
+Bought,TrailerWheels_560_2x,2,"Rubber tyre, steel rim/hub",Ø560 trailer wheel 5.70-8 class (bought),,,-,"Envelope modeled; select >=350kg/wheel rating at purchase, mass TBD"
+Fabricated,JackStands_4x,4,Mild steel,50mm tube screw jacks (envelope modeled),5.759,23.037,Paint,Parked position modeled (feet at ground Z=-350); raise before towing
 Fasteners,M6 hex bolt + nut + washer sets,72,"Steel, zinc-plated",ISO coarse M6,,,-,Walls-exit 26 + walls-deck 26 + funnel-deck 8 + hood-exit 8 + screen 4
 Fasteners,M8 hex bolt + nut + washer sets,26,"Steel, zinc-plated",ISO coarse M8 (Ø9 clearance holes modeled),,,-,End covers 8x2 + vortex flange 6 + blower-to-rails 4
+Fasteners,M12 hex bolt + nut + washer sets (+spacer sleeves),4,"Steel, zinc-plated",ISO coarse M12 (Ø13 clearance holes modeled),,,-,Carriage saddle joints rail-to-frame through angle legs
 Fasteners,M14 hex bolt + nut + washer sets,8,"Steel, zinc-plated",ISO coarse M14 (Ø16 holes in UCF210 flanges),,,-,Flange-bearing mounting through wall + reinforcement plate
 Variant: pedal,"Pedal crankset (chainring Ø180, 170 mm arms, pedals)",1,Bicycle components (alloy/steel),"44T chainring, BB axle, bought pedals",,,-,Envelope volume 419565 mm3 (steel density not applicable)
 Variant: pedal,Pedal stand (bearing plates + feet),1,Mild steel,"6 mm plate, Ø70 bearing housings (bought BB bearings x2)",14.83,14.83,Paint,Floor-bolted (6x M8 holes modeled); arch clears frame tie bar
@@ -26,6 +30,3 @@ Variant: pedal,Drum cog + adapter hub + chain,1 + 1,Steel / bicycle chain,"Cog �
 Variant: engine,Engine mount (rails + slotted plate + feet),1,Mild steel,Angle rails + 8 mm slotted plate,11.747,11.747,Paint,Rails weld to frame right bottom beam; slots along Y for belt tensioning
 Variant: engine,"Engine (GX-class, envelope modeled)",1,Bought engine,Placeholder envelope 190x300x410 mm + tank,,,-,"Select actual engine at purchase; shaft centre Y460/Z430, Ø20 stub"
 Variant: engine,V-belt (engine),1,Rubber/fabric,Same section as motor belt,0.281,0.281,-,Pitch length ~2253 mm (computed)
-Variant: carriage,"Carriage subframe (rails, axle beam, drawbar, coupler)",1,Mild steel,50x50x5 angle + coupler plate/socket,22.81,22.81,Paint,Bolted saddle joints (4x M12 + spacer sleeves) to frame bottom beams; 50mm ball coupler
-Variant: carriage,Trailer wheels Ø560 (tyre/rim/hub),2,"Rubber tyre, steel rim/hub","5.70-8 class trailer wheel, bought",,,-,Select load rating >=350kg/wheel at purchase; envelope modeled
-Variant: carriage,Screw jack stands (x4),4,Mild steel,50mm tube + screw + foot pad (envelope modeled),5.759,23.037,Paint,"Parked position modeled (feet on ground, tops at lifted frame posts); raise before towing"
