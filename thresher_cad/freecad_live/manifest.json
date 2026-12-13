@@ -28,8 +28,8 @@
       ]
     },
     {
-      "name": "EndCovers_30mm_55Bore_2x",
-      "file": "EndCovers_30mm_55Bore_2x.brep",
+      "name": "EndCovers_20mm_55Bore_2x",
+      "file": "EndCovers_20mm_55Bore_2x.brep",
       "color": [
         0.1843,
         0.3098,
@@ -46,8 +46,8 @@
       ]
     },
     {
-      "name": "PillowBlockBearings_2x",
-      "file": "PillowBlockBearings_2x.brep",
+      "name": "FlangeBearings_UCF210_2x",
+      "file": "FlangeBearings_UCF210_2x.brep",
       "color": [
         0.1961,
         0.8039,
