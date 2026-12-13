@@ -1,7 +1,12 @@
 # Spec: Phase 7 — Fabrication detailing pilot (covers, bearings, drive & winnowing interfaces)
 
-Status: synthesized from grilling rounds 1–3 (2026-12-13, owner approved all
-recommendations Q1–Q13). Awaiting owner approval of this spec before CAD changes.
+Status: **implemented** — synthesized from grilling rounds 1–3 (2026-12-13,
+owner approved Q1–Q13, then Q14–Q17 and the reversed-bike direction).
+Amendments 1–15 below are the chronological decision record; where an early
+proposal was superseded (outrigger UCP210 → UCF210 flange option C, deck/wall
+thinning details, carriage integration), the later amendment governs. Living
+documentation is `README.md` + `AGENTS.md` + generated `docs/bom.md`; this file
+is the decision history.
 Publication: repo file for now — issue-tracker setup (`/setup-matt-pocock-skills`,
 triage labels) is not yet configured; migrate to the tracker when it is.
 

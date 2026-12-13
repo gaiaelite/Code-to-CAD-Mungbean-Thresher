@@ -16,8 +16,9 @@ working in this repo; follow it before exploring from scratch.
   Package conversion is deliberately deferred: the flat layout works at this size, and
   the churn/risk is only justified if the module count or external consumers grow.
 - `thresher_cad/cq_helpers.py` — shared helpers (`angle_beam`, `to_shape`/`to_shapes`).
-  Do not copy helper implementations into builders; import from here. Builders return
-  `cq.Shape` objects (or tuples thereof).
+  Do not copy helper implementations into builders; import from here. Main builders return
+  `cq.Shape` objects (or tuples thereof); pedal/engine/carriage variant builders return
+  dicts keyed by sub-part (`to_shapes()` handles both).
 - `thresher_cad/pedal_drive.py` / `engine_drive.py` — prime-mover **variants** (Q8/Q9
   spec): standalone adapter builders, deliberately *not* in the assembly registry
   (interchangeable with the motor mount, never built into the main assembly).
@@ -80,6 +81,9 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
   `.\.venv\Scripts\python.exe thresher_cad\export_step.py`
 - Presentation GLB: `export_presentation_3d.py` · Cutaway GLB: `export_cutaway_3d.py`
 - 4-view SVG sheet: `render_views.py`
+- Variant assemblies: `main_assembly_pedal.py` / `main_assembly_engine.py`
+- DXF flat patterns: `export_dxf.py` → `dxf/` · BOM: `export_bom.py` → `docs/bom.md/.csv`
+- Gates: `tests/check_geometry.py` (21 parts) and `tests/check_variants.py` (pedal/engine/carriage)
 - Prefer the slash commands below over typing these by hand.
 
 ## OpenCode commands (`.opencode/commands/`)
@@ -178,10 +182,11 @@ parameter tweaks go straight to `/preview` + gate):
   renamed from stale 150mm names — geometry unchanged). Do not rename or resize the
   pulley without updating `assembly.py` PART_SPECS, `parts/` filenames, and the
   FreeCAD manifest together.
-- `frame.py`'s resting-bar `hasattr` branch is intentional: it computes the bar centre
-  with the local angle-bar `T` (50), whereas `cfg.RESTING_BAR_CENTER_Z` derives from
-  `cfg.T` (10) — a 20 mm difference. Do not "simplify" it to the derived constant without
-  accepting that geometry change in the gate.
+- Generated-file churn: re-running `main_assembly.py` rewrites `freecad_live/*.brep`
+  with OCC face-orientation flag flips (geometry identical), and `export_dxf.py`
+  rewrites DXF handles/headers — both show as large text diffs. Before committing
+  artifacts, stage only the files whose geometry actually changed and restore the
+  rest (`git checkout -- <unrelated breps>`); never commit churn blindly.
 - `ocp_vscode.show()` only runs under `__main__` (or inside a try/except in
   `main_assembly.py`). Headless code paths must not require the viewer on port 3939.
 - The drum's perforations (`HOLE_DIA`, `HOLE_PITCH` in `config.py`) dominate build time

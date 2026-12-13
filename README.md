@@ -30,13 +30,13 @@ Code-to-CAD-Mungbean-Thresher/
 │   ├── carriage.py          # Detachable two-wheel transport carriage (integrated)
 │   ├── pedal_drive.py       # Pedal/bicycle drive variant (standalone adapter)
 │   ├── engine_drive.py      # Engine drive variant (standalone adapter)
-│   ├── assembly.py          # Single registry: builders, names, colours (18 parts)
+│   ├── assembly.py          # Single registry: builders, names, colours (21 parts)
 │   ├── cq_helpers.py        # Shared angle-bar / shape / bolt-pattern helpers
 │   ├── export_step.py       # STEP exports (parts/ + full assembly)
 │   ├── export_dxf.py        # Laser-cut DXF flat patterns (dxf/)
 │   ├── export_bom.py        # BOM generation (docs/bom.md/.csv)
-│   ├── main_assembly_pedal.py   # Pedal-drive operating assembly (18 parts)
-│   ├── main_assembly_engine.py  # Engine-drive operating assembly (19 parts)
+│   ├── main_assembly_pedal.py   # Pedal-drive operating assembly (20 parts)
+│   ├── main_assembly_engine.py  # Engine-drive operating assembly (22 parts)
 │   └── main_assembly.py     # Master assembly script combining all 21 components
 ├── parts/                   # Individual exported component CAD files (STEP)
 ├── exports/                 # Full assembly exports (STEP / GLB / SVG)
@@ -57,6 +57,16 @@ Code-to-CAD-Mungbean-Thresher/
    python thresher_cad/frame.py
    python thresher_cad/main_assembly.py
    ```
+5. **Verify** (geometry gate + drive-variant gate) and **export** fabrication files:
+   ```powershell
+   python tests/check_geometry.py
+   python tests/check_variants.py
+   python thresher_cad/export_step.py   # STEP files
+   python thresher_cad/export_dxf.py    # laser-cut DXF flat patterns
+   python thresher_cad/export_bom.py    # docs/bom.md/.csv
+   ```
+   Variant operating assemblies: `python thresher_cad/main_assembly_pedal.py` /
+   `python thresher_cad/main_assembly_engine.py` (own staging folders, OCP viewer push).
 
 ## Fabrication Package
 

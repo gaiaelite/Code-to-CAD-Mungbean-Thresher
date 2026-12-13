@@ -14,7 +14,7 @@ Use `.\.venv\Scripts\python.exe` and run scripts from the repo root, e.g.
 
 Stages and expected outputs:
 
-1. `step` → `thresher_cad/export_step.py` → 17 files `parts/<PartName>.step` plus
+1. `step` → `thresher_cad/export_step.py` → 21 files `parts/<PartName>.step` plus
    `exports/MungbeanThresher_FullAssembly.step`
 2. `presentation` → `thresher_cad/export_presentation_3d.py` →
    `exports/MungbeanThresher_3D_Presentation.glb`
