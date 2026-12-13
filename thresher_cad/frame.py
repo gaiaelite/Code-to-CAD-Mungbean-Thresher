@@ -2,7 +2,7 @@ import cadquery as cq
 import config as cfg
 
 # Angle bar 50 x 50 x 5 mm specifications from config.py (frame members use
-# angle bar; cfg.T / cfg.WALL square tube applies elsewhere)
+# angle bar; cfg.T still applies to member placement offsets)
 ANGLE_LEG = cfg.ANGLE_LEG
 ANGLE_THICK = cfg.ANGLE_THICK
 
