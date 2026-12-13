@@ -76,9 +76,11 @@ def build_engine_drive():
             foot = cq.Workplane("XY").box(60.0, 60.0, 22.0).translate((fx, fy, 169.0))
             mount = mount.union(foot)
 
-    # Engine envelope: block + top tank (overlapped into block) + recoil starter
-    block = cq.Workplane("XY").box(190.0, 300.0, 300.0).translate((1190.0, shaft_cy, 330.0))
-    tank = cq.Workplane("XY").box(170.0, 240.0, 120.0).translate((1190.0, shaft_cy, 530.0))
+    # Engine envelope: block + top tank (overlapped into block) + recoil starter.
+    # Block/tank centred at Y=405 (shaft at Y=460 passes through the block face)
+    # so the block clears the frame motor tie bar (Y560-610) now raised to Z=300.
+    block = cq.Workplane("XY").box(190.0, 300.0, 300.0).translate((1190.0, 405.0, 330.0))
+    tank = cq.Workplane("XY").box(170.0, 240.0, 120.0).translate((1190.0, 405.0, 530.0))
     starter = _annulus_x(_PULLEY_X + 25.0, 25.0, 90.0, _SHAFT_R, shaft_cy, shaft_cz)
     engine = block.union(tank).union(starter)
 

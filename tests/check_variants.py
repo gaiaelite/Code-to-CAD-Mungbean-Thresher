@@ -22,7 +22,10 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "thresher_cad"))
 
+import cadquery as cq  # noqa: E402
 import config as cfg  # noqa: E402
+from assembly import build_parts  # noqa: E402
+from carriage import build_carriage  # noqa: E402
 from engine_drive import build_engine_drive  # noqa: E402
 from pedal_drive import build_pedal_drive  # noqa: E402
 
@@ -82,6 +85,27 @@ def main():
           engine["drive_belt"].intersect(engine["drive_pulley"]).Volume() > 0)
     check("belt clears engine envelope",
           engine["drive_belt"].intersect(engine["engine_envelope"]).Volume() == 0)
+
+    print("Transport carriage:")
+    carriage = build_carriage()
+    frame_lifted = build_parts(keys=["frame"])["frame"].translate(
+        cq.Vector(0, 0, cfg.CARRIAGE_LIFT)
+    )
+    for name, shape in carriage.items():
+        check(f"{name} valid solid", shape.isValid() and len(shape.Solids()) >= 1
+              and shape.Volume() > 0, f"vol={shape.Volume():.0f}")
+        check(f"{name} clears lifted frame", shape.intersect(frame_lifted).Volume() == 0,
+              f"intersect={shape.intersect(frame_lifted).Volume():.1f} mm3")
+    saddle_probe = (
+        cq.Workplane("XY").workplane(offset=335.0).center(150.0, 25.0).circle(6.0).extrude(30.0).val()
+    )
+    check("saddle bolt hole aligns rail/frame",
+          carriage["carriage_subframe"].intersect(saddle_probe).Volume() == 0
+          and frame_lifted.intersect(saddle_probe).Volume() == 0)
+    # Tongue load from the modeled-mass CG (Y=480, total ~501 kg excl. carriage
+    # steel; recompute if geometry changes materially). Coupler at Y=-650.
+    tongue = 501.0 * (cfg.CARRIAGE_AXLE_Y - 480.0) / (cfg.CARRIAGE_AXLE_Y - cfg.COUPLER_Y)
+    check("tongue weight in stable 15-60 kg band", 15 <= tongue <= 60, f"~{tongue:.0f} kg")
 
     elapsed = time.time() - started
     if failures:

@@ -93,9 +93,10 @@ def build_pedal_drive():
             (plate_x, crank_cy, cfg.PEDAL_CRANK_Z / 2.0)
         )
         plate = plate.cut(_cylinder_x(plate_x - 5.0, 16.0, 35.0, crank_cy, crank_cz))
-        # Arch notch over the frame's ground-level motor tie bar (Y560-610, top Z50)
+        # Arch notch over the frame motor tie bar (raised to Z=300 for carriage
+        # wheel clearance; Y560-610, Z275-325 in machine coords)
         plate = plate.cut(
-            cq.Workplane("XY").box(10.0, 50.0, 56.0).translate((plate_x, 585.0, 28.0))
+            cq.Workplane("XY").box(10.0, 60.0, 56.0).translate((plate_x, 585.0, 300.0))
         )
         housing = _annulus_x(plate_x - 6.0, 12.0, 35.0, 12.0, crank_cy, crank_cz)
         # Two foot pads straddling the tie bar (front pad Y470-560, back Y610-830)
