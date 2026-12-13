@@ -173,8 +173,10 @@ parameter tweaks go straight to `/preview` + gate):
 - The drum's perforations (`HOLE_DIA`, `HOLE_PITCH` in `config.py`) dominate build time
   and STEP size (`DrumWithSquarePassage.step` is ~16 MB). Keep `HOLE_PITCH >= 15` unless
   the user explicitly accepts the slower, heavier model.
-- CI (`.github/workflows/build_cad.yml`) runs `tests/check_geometry.py` (geometry gate)
-  then `export_step.py` on Ubuntu and uploads the STEP artifacts. It must use
+- CI (`.github/workflows/build_cad.yml`) runs `tests/check_geometry.py` (geometry gate),
+  `tests/check_variants.py`, then `export_step.py` + presentation exporters on Ubuntu and
+  uploads STEP and GLB/SVG artifacts (60 min timeout — perforated drum/screen renders are
+  slow). It must use
   `requirements.txt` and `PYTHONPATH=thresher_cad`; there are
   no other build scripts in this repo (old `parts/sub_*.py` / `assemblies/` paths were
   stale and have been removed).
