@@ -28,7 +28,7 @@ working in this repo; follow it before exploring from scratch.
 | `surface_top.py` | `build_surface_top()` | `SurfaceTop_Punched` |
 | `drum.py` | `build_drum_assembly()` | `DrumWithSquarePassage`, `EndCovers_30mm_55Bore_2x`, `RotaryShaftSeals_PTFE_55OD_50ID_2x` |
 | `bearings.py` | `build_bearings()` | `PillowBlockBearings_2x` |
-| `shaft_assembly.py` | `build_shaft_assembly()` | `SpikedShaft_50mm_1250Long`, `Pulley_150mmOD_Outside` |
+| `shaft_assembly.py` | `build_shaft_assembly()` | `SpikedShaft_50mm_1250Long`, `Pulley_300mmOD_Outside` |
 | `funnel.py` | `build_funnel()` | `SquareFunnel_500to700` |
 | `exit_funnel.py` | `build_exit_funnel()` | `ExitFunnel_1000x750_to_500x200` |
 | `external_walls.py` | `build_external_walls()` | `ExternalWalls_10mm` |
@@ -110,10 +110,10 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
 - `frame.py` has two `__main__` blocks; the second writes `live_preview.brep` to a
   hard-coded absolute Windows path. Prefer import-and-validate over script mode in
   headless/CI contexts, and do not copy that absolute-path pattern into new code.
-- `config.py` sets `PULLEY_OD = 300` while parts are named `Pulley_150mmOD_Outside` /
-  `DrivenPulley_150mm`. Geometry follows the config value; the names are stale. Report
-  this mismatch — do not silently resize the pulley or rename parts (renames touch
-  `assembly.py` PART_SPECS, `parts/` filenames, and the FreeCAD manifest).
+- Pulley names match geometry: `PULLEY_OD = 300` (Ø300; owner decision A in Phase 5,
+  renamed from stale 150mm names — geometry unchanged). Do not rename or resize the
+  pulley without updating `assembly.py` PART_SPECS, `parts/` filenames, and the
+  FreeCAD manifest together.
 - `frame.py`'s resting-bar `hasattr` branch is intentional: it computes the bar centre
   with the local angle-bar `T` (50), whereas `cfg.RESTING_BAR_CENTER_Z` derives from
   `cfg.T` (10) — a 20 mm difference. Do not "simplify" it to the derived constant without

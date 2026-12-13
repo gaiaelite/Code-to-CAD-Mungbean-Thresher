@@ -25,5 +25,4 @@ wait for a follow-up instruction before fixing anything.
    via a hard-coded absolute path; mention it if you ran it.
 4. Report in a table: part, script-mode result, valid?, volume, bbox, elapsed time.
    Flag any invalid shape, zero/negative volume, or name that differs between the
-   module's `__main__` display names and the canonical names in AGENTS.md
-   (including the known `PULLEY_OD = 300` vs `150mm` naming mismatch — report, don't fix).
+   module's `__main__` display names and the canonical names in AGENTS.md.

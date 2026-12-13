@@ -20,7 +20,7 @@ Code-to-CAD-Mungbean-Thresher/
 │   ├── funnel.py            # Top feed hopper (500x500 to 700x700 mm)
 │   ├── drum.py              # Perforated threshing cylinder, end covers, and shaft seals
 │   ├── bearings.py          # Outboard pillow block bearings
-│   ├── shaft_assembly.py    # 1250 mm spiked rotor shaft and 150 mm driven pulley
+│   ├── shaft_assembly.py    # 1250 mm spiked rotor shaft and 300 mm driven pulley
 │   ├── external_walls.py    # Upper enclosure walls (Z = 1000 to 1500 mm)
 │   ├── exit_funnel.py       # Tapered discharge chute with angled dust baffles
 │   ├── aspirator_hood.py    # Cross-flow suction hood with front intake louvers
