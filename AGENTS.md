@@ -38,6 +38,7 @@ working in this repo; follow it before exploring from scratch.
 | `exit_funnel.py` | `build_exit_funnel()` | `ExitFunnel_1000x750_to_500x200` |
 | `external_walls.py` | `build_external_walls()` | `ExternalWalls_3mm` |
 | `aspirator_hood.py` | `build_aspirator_hood()` | `AspiratorHood_Z450_to_600` |
+| `winnowing_screen.py` | `build_winnowing_screen()` | `WinnowingScreen_500x200` |
 | `cyclone_blower.py` | `build_cyclone_blower()` | `CycloneSeparator_200mm`, `SuctionBlower_200mm` |
 | `motor_mount.py` | `build_motor_mount()` | `MotorMountBracket`, `MotorAndDrivePulley_75mm`, `VBelt_Drive` |
 
@@ -65,7 +66,7 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
 ## OpenCode commands (`.opencode/commands/`)
 
 - `/preview <module>` — build one part, report validity/volume/bounding box, show in viewer.
-- `/check-geometry [module]` — read-only validation of one or all 17 shapes; no edits, no exports.
+- `/check-geometry [module]` — read-only validation of one or all 18 shapes; no edits, no exports.
 - `/export-all [step|presentation|cutaway|views]` — regenerate STEP/GLB/SVG outputs sequentially.
 
 ## Skill routing (Matt Pocock skills in `.agents/skills/`)
@@ -129,7 +130,7 @@ parameter tweaks go straight to `/preview` + gate):
 
 ## Geometry gate (tests/)
 
-- `tests/check_geometry.py` is the regression gate (local + CI): all 17 parts must be
+- `tests/check_geometry.py` is the regression gate (local + CI): all 18 parts must be
   valid solids with volume > 0, match `tests/golden_geometry.json` within 0.2% volume /
   0.1 mm bbox, and pass the interface assertions (shaft/bore/seal fits, pulley bbox Ø vs
   `PULLEY_OD`, funnel-on-deck contiguity, shaft-axis centring).

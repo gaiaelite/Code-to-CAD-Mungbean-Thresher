@@ -224,4 +224,18 @@ two flange faces stack at Z=1000. Golden deltas: walls −63.729%, exit funnel
 −60.988%, both valid. **Deferred detail:** the inter-flange bolt-hole pattern
 (24× M6 proposed in design) must be co-designed with the frame chute-support
 bars at Z=995, whose angle legs occupy the same perimeter band — do not drill
-the flanges until that conflict is resolved.
+the flanges until that conflict is resolved. (Resolved in Amendment 4.)
+
+## Amendment 5 — winnowing screen detailed CAD (2026-12-13)
+
+New 18th part `WinnowingScreen_500x200`: static inclined (30°) framed panel
+inside the aspirator hood, front edge at the Z=600 exit outlet sloping
+down/back toward the duct (496 wide × 222 slope length after a 231→222
+trim so the front top corner clears the exit flange/inner wall; residual
+12.5 mm³ grazing contact at the trimmed front edge). Perimeter frame bars
+30×3 mm with laser-perforated mesh infill (Ø6 holes, 9 mm staggered pitch —
+research starting point for 3–5 mm mung beans, to confirm by test sample).
+Mounts on two inclined rails welded inside the hood side walls
+(hood +7.014% with rails/holes) via 4× M6 bolts perpendicular to the panel
+through the side bars; bolt probes clear both parts, zero intersection
+volume vs hood. Assembly is now 18 parts (12 builders).

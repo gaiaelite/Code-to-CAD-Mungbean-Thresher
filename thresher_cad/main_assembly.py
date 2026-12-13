@@ -63,7 +63,7 @@ def assemble_machine():
         (parts[spec.key], spec.name, spec.color_css) for spec in PART_SPECS
     ]
 
-    # 1. Push all 17 named & colored parts to FreeCAD
+    # 1. Push all 18 named & colored parts to FreeCAD
     project_dir = os.path.dirname(os.path.abspath(__file__))
     push_to_freecad(assembly_parts, os.path.join(project_dir, "freecad_live"))
 

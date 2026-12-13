@@ -7,7 +7,7 @@ This machine separates mung beans from dry pods and dust in five stages:
 1. **Hopper Feeding (`funnel.py`, `surface_top.py`):** Unshelled pods load into a `700 x 700 mm` top hopper tapering to a `500 x 500 mm` inlet on the upper deck.
 2. **Mechanical Threshing (`drum.py`, `shaft_assembly.py`, `bearings.py`):** A `50 mm` rotating shaft with 6 radial rows of `150 mm` spikes shatters dry pods inside a `500 mm` diameter perforated drum (`0.5 mm` mesh holes), sealed at both ends with PTFE rotary shaft seals and supported by UCF210 flange bearings bolted to reinforced end walls.
 3. **Gravity Discharge & Dust Isolation (`exit_funnel.py`, `external_walls.py`):** Enclosed upper side walls contain airborne dust while shelled beans drop through a tapered bottom chute (`1000 x 750 mm` to `500 x 200 mm`). Angled internal baffles separate shaft-seal dust from the center bean stream.
-4. **Pneumatic Husk Separation (`aspirator_hood.py`, `cyclone_blower.py`):** Below the exit chute (`Z = 450` to `600 mm`), a cross-flow aspirator hood pulls intake air across the falling beans into a `200 mm` duct. A rear-mounted cyclone drops husks downward while the top `200 mm` centrifugal blower exhausts clean air.
+4. **Pneumatic Husk Separation (`winnowing_screen.py`, `aspirator_hood.py`, `cyclone_blower.py`):** Below the exit chute (`Z = 450` to `600 mm`), beans land on a static inclined winnowing screen (framed Ø6-perforated panel) inside the aspirator hood; a cross-flow pulls intake air across the falling beans into a `200 mm` duct. A rear-mounted cyclone drops husks downward while the top `200 mm` centrifugal blower exhausts clean air.
 5. **Structural Frame & Drive (`frame.py`, `motor_mount.py`):** A square-tube steel frame with dedicated floor-standing support legs carries the main drum, rear cyclone/blower assembly, and a right-side slotted motor mount driving the drum pulley via V-belt.
 
 ## Project Structure
@@ -24,9 +24,10 @@ Code-to-CAD-Mungbean-Thresher/
 │   ├── external_walls.py    # Upper enclosure walls (Z = 1000 to 1500 mm)
 │   ├── exit_funnel.py       # Tapered discharge chute with angled dust baffles
 │   ├── aspirator_hood.py    # Cross-flow suction hood with front intake louvers
+│   ├── winnowing_screen.py  # Static inclined perforated winnowing panel in hood
 │   ├── cyclone_blower.py    # 200 mm cyclone separator and top-mounted suction fan
 │   ├── motor_mount.py       # Slotted motor platform, drive pulley, and V-belt
-│   └── main_assembly.py     # Master assembly script combining all 17 components
+│   └── main_assembly.py     # Master assembly script combining all 18 components
 ├── parts/                   # Individual exported component CAD files
 ├── exports/                 # Full assembly exports (STEP / STL)
 └── README.md
@@ -54,7 +55,7 @@ Full operating instructions live in `AGENTS.md`.
 | Command | Usage | What it does |
 |---|---|---|
 | `/preview` | `/preview <module>` | Build one part (e.g. `drum`, `frame`, `cyclone_blower`) in script mode for the OCP VS Code viewer, then validate it in memory. Reports validity, solids, volume (mm3), bounding box, and elapsed time. Does not edit source files. |
-| `/check-geometry` | `/check-geometry [module]` | Read-only validation. With no argument, builds all 11 builders / 17 shapes and reports validity, volume, bounding box, plus interface numbers from `config.py`. Runs as a background subagent; edits and exports nothing. |
+| `/check-geometry` | `/check-geometry [module]` | Read-only validation. With no argument, builds all 12 builders / 18 shapes and reports validity, volume, bounding box, plus interface numbers from `config.py`. Runs as a background subagent; edits and exports nothing. |
 | `/export-all` | `/export-all [step\|presentation\|cutaway\|views]` | Regenerates exports sequentially and verifies each output by fresh modification time and non-zero size. With no argument, runs all four stages: `step` (17 `parts/*.step` + full assembly STEP), `presentation` (GLB), `cutaway` (cutaway GLB), `views` (4-view SVG sheet). Overwrites generated files in `parts/` and `exports/`. |
 
 Examples:
