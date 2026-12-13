@@ -25,8 +25,14 @@ CYL_DIA = 500.0
 CYL_WALL = 2.0
 CYL_LEN = 750.0
 CYL_CENTER_Z = 1250.0
-COVER_THICK = 30.0
+COVER_THICK = 20.0
 COVER_BORE_DIA = 55.0
+END_RING_OD = 540.0      # Welded drum end-ring flange (pilot joint, Phase 7)
+END_RING_ID = 480.0
+END_RING_THICK = 6.0
+COVER_BOLT_PCD = 510.0   # 8x M8 clearance holes through cover + end ring
+COVER_BOLT_HOLE_DIA = 9.0
+COVER_BOLT_COUNT = 8
 HOLE_DIA = 0.5
 HOLE_PITCH = 25.0      # Keep >= 15 mm for fast rendering
 

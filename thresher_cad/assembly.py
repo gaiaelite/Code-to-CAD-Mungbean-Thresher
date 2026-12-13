@@ -59,7 +59,7 @@ PART_SPECS = (
              "burlywood", (0.87, 0.72, 0.53, 1.0)),
     PartSpec("drum", "DrumWithSquarePassage", build_drum_assembly, 0,
              "seagreen", (0.18, 0.55, 0.34, 1.0), "ThreshingDrum_Perforated"),
-    PartSpec("end_covers", "EndCovers_30mm_55Bore_2x", build_drum_assembly, 1,
+    PartSpec("end_covers", "EndCovers_20mm_55Bore_2x", build_drum_assembly, 1,
              "darkslategray", (0.18, 0.31, 0.31, 1.0), "DrumEndCovers_2x"),
     PartSpec("shaft_seals", "RotaryShaftSeals_PTFE_55OD_50ID_2x", build_drum_assembly, 2,
              "magenta", (0.85, 0.15, 0.65, 1.0), "RotaryShaftSeals_2x"),

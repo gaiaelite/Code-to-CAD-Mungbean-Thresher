@@ -73,11 +73,44 @@ def build_drum_assembly():
     )
     drum_with_passage = drum_body.cut(cq.Workplane(obj=punch_compound))
 
-    # End covers and rotary shaft seals
-    cover_x_positions = [
-        cfg.CYL_START_X - cfg.COVER_THICK,
+    # End rings, end covers and rotary shaft seals (Phase 7 pilot bolted joint).
+    # Stack from each drum rim outward: shell end face -> welded end ring
+    # (END_RING_THICK) -> end cover (COVER_THICK) bolted 8xM8 through both.
+    def bolt_hole_cutters(x_start, thick):
+        cutters = []
+        for i in range(cfg.COVER_BOLT_COUNT):
+            ang = math.radians(22.5 + 360.0 * i / cfg.COVER_BOLT_COUNT)
+            u = (cfg.COVER_BOLT_PCD / 2.0) * math.cos(ang)
+            v = (cfg.COVER_BOLT_PCD / 2.0) * math.sin(ang)
+            cutters.append(
+                cq.Workplane("YZ")
+                .center(u, v)
+                .circle(cfg.COVER_BOLT_HOLE_DIA / 2.0)
+                .extrude(thick + 4.0)
+                .translate((x_start - 2.0, cfg.W / 2.0, cfg.CYL_CENTER_Z))
+            )
+        return cutters
+
+    ring_x_positions = [
+        cfg.CYL_START_X - cfg.END_RING_THICK,
         cfg.CYL_END_X,
     ]
+    cover_x_positions = [
+        cfg.CYL_START_X - cfg.END_RING_THICK - cfg.COVER_THICK,
+        cfg.CYL_END_X + cfg.END_RING_THICK,
+    ]
+
+    for rx in ring_x_positions:
+        end_ring = (
+            cq.Workplane("YZ")
+            .circle(cfg.END_RING_OD / 2.0)
+            .circle(cfg.END_RING_ID / 2.0)
+            .extrude(cfg.END_RING_THICK)
+            .translate((rx, cfg.W / 2.0, cfg.CYL_CENTER_Z))
+        )
+        for cutter in bolt_hole_cutters(rx, cfg.END_RING_THICK):
+            end_ring = end_ring.cut(cutter)
+        drum_with_passage = drum_with_passage.union(end_ring)
 
     cover_parts = []
     seal_parts = []
@@ -85,11 +118,13 @@ def build_drum_assembly():
     for cx in cover_x_positions:
         end_cover = (
             cq.Workplane("YZ")
-            .circle(r_out)
+            .circle(cfg.END_RING_OD / 2.0)
             .circle(cfg.COVER_BORE_DIA / 2.0)
             .extrude(cfg.COVER_THICK)
             .translate((cx, cfg.W / 2.0, cfg.CYL_CENTER_Z))
         )
+        for cutter in bolt_hole_cutters(cx, cfg.COVER_THICK):
+            end_cover = end_cover.cut(cutter)
         cover_parts.append(end_cover.val())
 
         rotary_seal = (
