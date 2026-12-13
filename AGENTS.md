@@ -16,8 +16,9 @@ working in this repo; follow it before exploring from scratch.
 - `parts/*.step`, `exports/*` (STEP/GLB/SVG), `thresher_cad/freecad_live/*.brep` +
   `manifest.json`, and `live_preview.brep` are **generated outputs — never edit them by
   hand**. Regenerate them from code (see Commands).
-- `README.md` is UTF-16LE encoded; many tools report it as binary. Decode as `utf-16`
-  when reading it. Do not rewrite its encoding unless asked.
+- `README.md` is UTF-8 markdown. When a slash command in `.opencode/commands/` is
+  added, renamed, or removed, update the "OpenCode Commands" table in `README.md`
+  in the same commit so the notes stay current.
 
 ## Part builders (canonical names come from `main_assembly.py`)
 
