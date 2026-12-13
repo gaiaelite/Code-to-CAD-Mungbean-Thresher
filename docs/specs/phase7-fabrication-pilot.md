@@ -260,6 +260,17 @@ registry — interchangeable alternatives to the motor mount, never co-built):
   after the geometry gate. Ratio sizing per prime mover (target drum speed)
   remains for the variant commissioning specs.
 
+## Amendment 8 — BOM generation (2026-12-13)
+
+`export_bom.py` generates `docs/bom.md` + `docs/bom.csv` (27 rows) from the
+golden geometry and config: per-part material/stock/qty/finish, masses by
+density from modeled volumes (main massed total ≈466 kg excluding bought
+motor/blower envelopes), frame angle-bar length from volume/section
+(≈25.9 m), spike count from solids, computed belt pitch lengths (motor
+≈1449 mm, engine ≈2253 mm, pedal chain ≈2162 mm), fastener sets counted from
+modeled hole patterns (72× M6, 26× M8, 8× M14), and pedal/engine variant-kit
+rows. Regenerate after every intentional golden update; do not hand-edit.
+
 ## Amendment 6 — cyclone/blower mount bolts (2026-12-13)
 
 - **Vortex flange joint:** Ø260×6 ring welded atop the vortex pipe, bolted
