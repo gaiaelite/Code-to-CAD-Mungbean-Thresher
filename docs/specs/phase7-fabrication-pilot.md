@@ -182,6 +182,15 @@ bearing's insert standout (ends X=1054.6). Verified zero intersection volume
 bearing-vs-pulley/seals/covers/walls/frame, and bolt-axis probes clear through
 the flange+wall stack.
 
+## Amendment 3 — deck plate thinning (2026-12-13)
+
+`TOP_THICK` 30 → 20 mm (Q7 standard stock), propagating through the derived
+`TOP_SURFACE_Z` (1530 → 1520) to its only three consumers: the deck plate
+itself (−33.333% volume, bbox Z 1500–1520), the drum's square top chute
+(height 280 → 270 mm, −1.391%, top still flush with deck top), and the feed
+funnel (volume-identical −10 mm Z shift, still seated on the deck —
+contiguity interface passes at 1520 = 1520). No other part changed.
+
 ## Amendment 2 — sheet subsystem (walls + exit chute, 2026-12-13)
 
 Walls and exit chute thinned from 10 mm plate to **3 mm sheet** (standard stock,
