@@ -24,11 +24,22 @@ def build_frame() -> cq.Compound:
     z_levels = [(T / 2.0, "-"), (cfg.H - T / 2.0, "+")]
     for z, z_dir in z_levels:
         for y, y_dir in y_posts:
-            bars.append(
-                angle_beam(cfg.L - 2.0 * T, T, T, "X", (y_dir, z_dir)).translate(
-                    (cfg.L / 2.0, y, z)
-                )
+            beam = angle_beam(cfg.L - 2.0 * T, T, T, "X", (y_dir, z_dir)).translate(
+                (cfg.L / 2.0, y, z)
             )
+            if z_dir == "-":
+                # Carriage saddle-bolt holes (Ø13) through the bottom beams'
+                # top legs at the bearer-rail crossings (Phase 7 carriage)
+                for bx in cfg.CARRIAGE_SADDLE_XS:
+                    saddle_hole = (
+                        cq.Workplane("XY")
+                        .workplane(offset=-2.0)
+                        .center(bx, y)
+                        .circle(6.5)
+                        .extrude(T + 4.0)
+                    )
+                    beam = beam.cut(saddle_hole)
+            bars.append(beam)
 
     # Main Frame: Top and Bottom Y-Beams
     for z, z_dir in z_levels:
@@ -104,10 +115,11 @@ def build_frame() -> cq.Compound:
                 (motor_leg_x, ay, motor_leg_h / 2.0)
             )
         )
-        # Ground-level X tie bar locking motor leg back to main frame
+        # X tie bar locking motor leg back to main frame (raised to Z=300 so
+        # the Phase 7 carriage wheel clears it in transport position)
         bars.append(
             angle_beam(plat_len_x - T, T, T, "X", (y_dir, "-")).translate(
-                (cfg.L + (plat_len_x - T) / 2.0, ay, T / 2.0)
+                (cfg.L + (plat_len_x - T) / 2.0, ay, 300.0)
             )
         )
 

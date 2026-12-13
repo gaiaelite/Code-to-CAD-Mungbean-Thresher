@@ -1,0 +1,159 @@
+"""Detachable two-wheel transport carriage (Phase 7, owner options Q15-Q17).
+
+Front-towed (toward -Y/operator side), rigid axle, bolt-on subframe. The
+carriage lifts the machine by CARRIAGE_LIFT (350 mm) for transport; all
+carriage geometry here is in GROUND coordinates (machine frame bottom at
+Z=CARRIAGE_LIFT). Not part of the main assembly - interchangeable transport
+accessory, verified standalone by tests/check_variants.py.
+
+Placement basis (computed from modeled masses):
+  - total mass ~501 kg, CG at machine (582, 480, 1074)
+  - axle at Y=555 (75 mm behind CG) -> tongue load ~31 kg (~6%)
+  - wheels Ø560 at X=-120/+1120 clear the frame, motor legs and pulley
+"""
+
+import math
+
+import cadquery as cq
+import config as cfg
+from cq_helpers import angle_beam
+
+
+def _annulus_x(x_start, length, r_out, r_in, cy, cz):
+    return (
+        cq.Workplane("YZ")
+        .circle(r_out)
+        .circle(r_in)
+        .extrude(length)
+        .translate((x_start, cy, cz))
+    )
+
+
+def _cylinder_x(x_start, length, radius, cy, cz):
+    return (
+        cq.Workplane("YZ")
+        .circle(radius)
+        .extrude(length)
+        .translate((x_start, cy, cz))
+    )
+
+
+def build_carriage():
+    lift = cfg.CARRIAGE_LIFT
+    axle_y = cfg.CARRIAGE_AXLE_Y
+    wheel_r = cfg.TRAILER_WHEEL_DIA / 2.0
+    axle_z = wheel_r  # ground frame: axle centre at wheel radius height
+
+    # --- Subframe: bearer rails (top legs at lift height), axle beam, saddles
+    subframe = None
+
+    def add(piece):
+        nonlocal subframe
+        subframe = piece if subframe is None else subframe.union(piece)
+
+    for rail_x in cfg.CARRIAGE_SADDLE_XS:
+        rail_len = 860.0
+        rail = angle_beam(cfg.ANGLE_LEG, rail_len, cfg.ANGLE_LEG, "Y", ("-", "-")).translate(
+            (rail_x, 350.0, lift - cfg.ANGLE_LEG / 2.0)
+        )
+        # Saddle-bolt holes vertical through the rail top leg, aligned with
+        # the frame bottom-beam holes (frame coords Y=25/725 -> ground same Y)
+        for by in (25.0, 725.0):
+            hole = (
+                cq.Workplane("XY")
+                .workplane(offset=lift - 7.0)
+                .center(rail_x, by)
+                .circle(6.5)
+                .extrude(14.0)
+            )
+            rail = rail.cut(hole)
+        add(rail)
+
+    axle_beam = angle_beam(1200.0, cfg.ANGLE_LEG, cfg.ANGLE_LEG, "X", ("-", "-")).translate(
+        (cfg.L / 2.0, axle_y, axle_z - 25.0)
+    )
+    add(axle_beam)
+    for saddle_x in cfg.CARRIAGE_SADDLE_XS:
+        saddle = cq.Workplane("XY").box(80.0, 80.0, 30.0).translate(
+            (saddle_x, axle_y, axle_z + 10.0)
+        )
+        add(saddle)
+
+    # --- Drawbar: A-frame arms from the bearer-rail front ends to the coupler
+    for rail_x in cfg.CARRIAGE_SADDLE_XS:
+        start = (rail_x, -80.0)
+        end = (cfg.L / 2.0, cfg.COUPLER_Y)
+        length = math.hypot(end[0] - start[0], end[1] - start[1])
+        angle = math.degrees(math.atan2(start[0] - end[0], end[1] - start[1]))
+        arm = (
+            angle_beam(cfg.ANGLE_LEG, length, cfg.ANGLE_LEG, "Y", ("-", "-"))
+            .rotate((0, 0, 0), (0, 0, 1), angle)
+            .translate(((start[0] + end[0]) / 2.0, (start[1] + end[1]) / 2.0, lift - 25.0))
+        )
+        add(arm)
+
+    # Coupler: mounting plate + housing + Ø50 socket ring at hitch height
+    coupler_plate = cq.Workplane("XY").box(120.0, 170.0, 10.0).translate(
+        (cfg.L / 2.0, cfg.COUPLER_Y, cfg.COUPLER_Z - 20.0)
+    )
+    coupler_body = cq.Workplane("XY").box(80.0, 120.0, 45.0).translate(
+        (cfg.L / 2.0, cfg.COUPLER_Y + 30.0, cfg.COUPLER_Z - 22.5)
+    )
+    socket = (
+        cq.Workplane("XY")
+        .workplane(offset=cfg.COUPLER_Z)
+        .center(cfg.L / 2.0, cfg.COUPLER_Y)
+        .circle(35.0)
+        .circle(25.0)
+        .extrude(20.0)
+    )
+    add(coupler_plate.union(coupler_body).union(socket))
+
+    # --- Wheels: tyre annulus + rim disc + hub + stub axle (one per side)
+    wheels = []
+    for wheel_cx in (-120.0, 1120.0):
+        tyre = _annulus_x(
+            wheel_cx - cfg.TRAILER_WHEEL_WIDTH / 2.0,
+            cfg.TRAILER_WHEEL_WIDTH,
+            wheel_r,
+            200.0,
+            axle_y,
+            axle_z,
+        )
+        rim = _cylinder_x(wheel_cx - 45.0, 90.0, 205.0, axle_y, axle_z)
+        hub = _cylinder_x(wheel_cx - 60.0, 120.0, 57.0, axle_y, axle_z)
+        stub_x0 = wheel_cx - 20.0 if wheel_cx < 0 else wheel_cx - 20.0
+        stub = _cylinder_x(stub_x0, 40.0, 20.0, axle_y, axle_z)
+        wheels.append(tyre.union(rim).union(hub).union(stub).val())
+    wheel_compound = cq.Compound.makeCompound(wheels)
+
+    # --- Jack stands at the frame corners (parked position: feet on ground,
+    # tops contacting the lifted frame post bottoms at Z=lift)
+    jacks = []
+    for jx, jy in ((25.0, 25.0), (975.0, 25.0), (25.0, 725.0), (975.0, 725.0)):
+        tube = cq.Workplane("XY").box(50.0, 50.0, 200.0).translate((jx, jy, lift - 100.0))
+        screw = (
+            cq.Workplane("XY").workplane(offset=8.0).center(jx, jy).circle(15.0).extrude(152.0)
+        )
+        foot = cq.Workplane("XY").box(120.0, 120.0, 8.0).translate((jx, jy, 4.0))
+        handle = _cylinder_x(jx - 70.0, 140.0, 8.0, jy, 300.0)
+        jacks.append(tube.union(screw).union(foot).union(handle).val())
+    jack_compound = cq.Compound.makeCompound(jacks)
+
+    return {
+        "carriage_subframe": subframe.val(),
+        "trailer_wheels": wheel_compound,
+        "jack_stands": jack_compound,
+    }
+
+
+if __name__ == "__main__":
+    from ocp_vscode import show, Camera
+
+    parts = build_carriage()
+    show(
+        *parts.values(),
+        names=list(parts.keys()),
+        colors=["steelblue", "black", "darkorange"],
+        reset_camera=Camera.RESET,
+    )

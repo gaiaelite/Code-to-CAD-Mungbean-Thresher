@@ -135,6 +135,15 @@ PEDAL_CRANK_ARM = 170.0      # Standard bicycle crank arm length
 ENGINE_SHAFT_Y = 460.0     # Engine crankshaft centre (global Y; shaft along X)
 ENGINE_SHAFT_Z = 430.0
 
+# Transport Carriage (Phase 7, option C: detachable, front-towed)
+CARRIAGE_LIFT = 350.0        # Machine lift height on carriage (frame bottom Z)
+CARRIAGE_AXLE_Y = 555.0      # Axle centre Y (75 mm behind CG Y=480 -> tongue load)
+CARRIAGE_SADDLE_XS = [150.0, 850.0]  # Bearer-rail X positions (bolt into frame bottom beams)
+TRAILER_WHEEL_DIA = 560.0
+TRAILER_WHEEL_WIDTH = 110.0
+COUPLER_Y = -650.0           # 50 mm ball coupler centre (ground frame)
+COUPLER_Z = 350.0
+
 # Motor Mount & Drive
 MOTOR_PLAT_X = 340.0
 MOTOR_PLAT_Y = 350.0
