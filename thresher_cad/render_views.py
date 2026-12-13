@@ -2,21 +2,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 import cadquery as cq
 
-from frame import build_frame
-from surface_top import build_surface_top
-from drum import build_drum_assembly
-from bearings import build_bearings
-from shaft_assembly import build_shaft_assembly
-from funnel import build_funnel
-from exit_funnel import build_exit_funnel
-from external_walls import build_external_walls
-from aspirator_hood import build_aspirator_hood
-from cyclone_blower import build_cyclone_blower
-from motor_mount import build_motor_mount
-
-
-def _to_shape(obj) -> cq.Shape:
-    return obj.val() if isinstance(obj, cq.Workplane) else obj
+from assembly import build_parts
 
 
 def generate_presentation_sheet():
@@ -26,30 +12,9 @@ def generate_presentation_sheet():
     views_dir.mkdir(parents=True, exist_ok=True)
 
     print("Building assembly for 2D/3D technical views...")
-    drum_with_passage, end_covers, shaft_seals = build_drum_assembly()
-    spiked_shaft, pulley = build_shaft_assembly()
-    cyclone, blower = build_cyclone_blower()
-    motor_bracket, motor_unit, v_belt = build_motor_mount()
-
-    shapes = [
-        _to_shape(build_frame()),
-        _to_shape(build_surface_top()),
-        _to_shape(drum_with_passage),
-        _to_shape(end_covers),
-        _to_shape(shaft_seals),
-        _to_shape(build_bearings()),
-        _to_shape(spiked_shaft),
-        _to_shape(pulley),
-        _to_shape(build_funnel()),
-        _to_shape(build_exit_funnel()),
-        _to_shape(build_external_walls()),
-        _to_shape(build_aspirator_hood()),
-        _to_shape(cyclone),
-        _to_shape(blower),
-        _to_shape(motor_bracket),
-        _to_shape(motor_unit),
-        _to_shape(v_belt),
-    ]
+    # Registry order is the canonical builder order the old positional
+    # shapes list used, so the compound (and projections) are unchanged.
+    shapes = list(build_parts().values())
 
     full_machine = cq.Compound.makeCompound(shapes)
     bb = full_machine.BoundingBox()
