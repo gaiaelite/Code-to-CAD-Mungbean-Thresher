@@ -32,7 +32,7 @@ working in this repo; follow it before exploring from scratch.
 | `frame.py` | `build_frame()` | `SquareTubeFrame_WithBrackets` |
 | `surface_top.py` | `build_surface_top()` | `SurfaceTop_Punched` |
 | `drum.py` | `build_drum_assembly()` | `DrumWithSquarePassage`, `EndCovers_20mm_55Bore_2x`, `RotaryShaftSeals_PTFE_55OD_50ID_2x` |
-| `bearings.py` | `build_bearings()` | `PillowBlockBearings_2x` |
+| `bearings.py` | `build_bearings()` | `FlangeBearings_UCF210_2x` |
 | `shaft_assembly.py` | `build_shaft_assembly()` | `SpikedShaft_50mm_1250Long`, `Pulley_300mmOD_Outside` |
 | `funnel.py` | `build_funnel()` | `SquareFunnel_500to700` |
 | `exit_funnel.py` | `build_exit_funnel()` | `ExitFunnel_1000x750_to_500x200` |

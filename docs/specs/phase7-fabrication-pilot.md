@@ -164,3 +164,20 @@ laser-cut flat patterns.
 - Every geometry delta from thickness rationalisation (walls/exit 10→3 mm,
   covers/deck 30→20 mm, bearing centre height 60→57.2 mm, end rings added)
   will show up as an explained golden-file delta, part by part.
+
+## Amendment — pilot bearing decision (2026-12-13, grilling Q14)
+
+The outrigger-UCP210 proposal above was superseded by owner decision **option C**
+after footprint evidence: a 206 mm UCP210 cast base centred at the
+original bearing positions intersects the end covers by 25,200 mm³ per side and
+the driven pulley by 10,080 mm³, and outboard centres collide with the pulley
+by 207,413 mm³. Implemented instead: bought **UCF210 square-flange units**
+(143×143×16 flange, 111 mm bolt square, Ø16 holes/M14 bolts, Ø115 housing,
+Ø90/Ø50 UC210 insert, 54.6 total width) mounted outboard of both end walls on
+200×200×10 reinforcement plates welded inside the walls, with aligned bolt
+holes through flange + wall + plate. Bearings no longer sit on frame resting
+bars (removed, with all `PB_*`/`RESTING_BAR_*` constants); the driven pulley
+and motor drive pulley shifted +15 mm outboard (X=1060) to clear the right
+bearing's insert standout (ends X=1054.6). Verified zero intersection volume
+bearing-vs-pulley/seals/covers/walls/frame, and bolt-axis probes clear through
+the flange+wall stack.

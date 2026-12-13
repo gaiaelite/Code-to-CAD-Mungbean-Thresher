@@ -5,7 +5,7 @@ Parametric 3D CAD model of a mechanical mung bean thresher and pneumatic husk se
 ## System Overview (Material & Airflow Path)
 This machine separates mung beans from dry pods and dust in five stages:
 1. **Hopper Feeding (`funnel.py`, `surface_top.py`):** Unshelled pods load into a `700 x 700 mm` top hopper tapering to a `500 x 500 mm` inlet on the upper deck.
-2. **Mechanical Threshing (`drum.py`, `shaft_assembly.py`, `bearings.py`):** A `50 mm` rotating shaft with 6 radial rows of `150 mm` spikes shatters dry pods inside a `500 mm` diameter perforated drum (`0.5 mm` mesh holes), sealed at both ends with PTFE rotary shaft seals and supported by outboard pillow block bearings.
+2. **Mechanical Threshing (`drum.py`, `shaft_assembly.py`, `bearings.py`):** A `50 mm` rotating shaft with 6 radial rows of `150 mm` spikes shatters dry pods inside a `500 mm` diameter perforated drum (`0.5 mm` mesh holes), sealed at both ends with PTFE rotary shaft seals and supported by UCF210 flange bearings bolted to reinforced end walls.
 3. **Gravity Discharge & Dust Isolation (`exit_funnel.py`, `external_walls.py`):** Enclosed upper side walls contain airborne dust while shelled beans drop through a tapered bottom chute (`1000 x 750 mm` to `500 x 200 mm`). Angled internal baffles separate shaft-seal dust from the center bean stream.
 4. **Pneumatic Husk Separation (`aspirator_hood.py`, `cyclone_blower.py`):** Below the exit chute (`Z = 450` to `600 mm`), a cross-flow aspirator hood pulls intake air across the falling beans into a `200 mm` duct. A rear-mounted cyclone drops husks downward while the top `200 mm` centrifugal blower exhausts clean air.
 5. **Structural Frame & Drive (`frame.py`, `motor_mount.py`):** A square-tube steel frame with dedicated floor-standing support legs carries the main drum, rear cyclone/blower assembly, and a right-side slotted motor mount driving the drum pulley via V-belt.
@@ -19,7 +19,7 @@ Code-to-CAD-Mungbean-Thresher/
 │   ├── surface_top.py       # Upper deck plate with 500x500 mm feed cutout
 │   ├── funnel.py            # Top feed hopper (500x500 to 700x700 mm)
 │   ├── drum.py              # Perforated threshing cylinder, end covers, and shaft seals
-│   ├── bearings.py          # Outboard pillow block bearings
+│   ├── bearings.py          # UCF210 flange bearings on reinforced end walls
 │   ├── shaft_assembly.py    # 1250 mm spiked rotor shaft and 300 mm driven pulley
 │   ├── external_walls.py    # Upper enclosure walls (Z = 1000 to 1500 mm)
 │   ├── exit_funnel.py       # Tapered discharge chute with angled dust baffles
