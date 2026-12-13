@@ -3,16 +3,16 @@ import config as cfg
 
 
 def build_cyclone_blower():
-    duct_od = getattr(cfg, "BLOWER_DUCT_OD", 200.0)
-    wall = getattr(cfg, "CYCLONE_WALL_THICK", 3.0)
-    cyc_od = getattr(cfg, "CYCLONE_OD", 400.0)
-    cyc_cyl_h = getattr(cfg, "CYCLONE_CYL_H", 280.0)
-    cyc_cone_h = getattr(cfg, "CYCLONE_CONE_H", 260.0)
-    spout_od = getattr(cfg, "CYCLONE_SPOUT_OD", 100.0)
-    spout_h = getattr(cfg, "CYCLONE_SPOUT_H", 50.0)
+    duct_od = cfg.BLOWER_DUCT_OD
+    wall = cfg.CYCLONE_WALL_THICK
+    cyc_od = cfg.CYCLONE_OD
+    cyc_cyl_h = cfg.CYCLONE_CYL_H
+    cyc_cone_h = cfg.CYCLONE_CONE_H
+    spout_od = cfg.CYCLONE_SPOUT_OD
+    spout_h = cfg.CYCLONE_SPOUT_H
 
-    arm_len = getattr(cfg, "CYCLONE_ARM_LEN", 450.0)
-    arm_z_levels = getattr(cfg, "CYCLONE_ARM_Z", [500.0, 1200.0])
+    arm_len = cfg.CYCLONE_ARM_LEN
+    arm_z_levels = cfg.CYCLONE_ARM_Z
     z_low_arm = arm_z_levels[0]   # 500.0 mm
     z_high_arm = arm_z_levels[1]  # 1200.0 mm
 
@@ -89,10 +89,10 @@ def build_cyclone_blower():
     # 4. Straight 200 mm Tangential Inlet Duct from Aspirator Collar (Y = 608 to 970 mm)
     y_collar_end = (
         (cfg.W / 2.0)
-        + (getattr(cfg, "ASPIRATOR_Y", 200.0) / 2.0)
-        + getattr(cfg, "ASPIRATOR_THICK", 3.0)
+        + (cfg.ASPIRATOR_Y / 2.0)
+        + cfg.ASPIRATOR_THICK
         + 70.0
-        + getattr(cfg, "BLOWER_COLLAR_LEN", 60.0)
+        + cfg.BLOWER_COLLAR_LEN
     )  # 608.0 mm
     duct_len = cyc_y - y_collar_end
 

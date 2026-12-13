@@ -4,13 +4,13 @@ import config as cfg
 
 
 def build_exit_funnel() -> cq.Workplane:
-    top_out_x = getattr(cfg, "EXIT_CHUTE_TOP_OUT_X", cfg.L)   # 1000.0 mm
-    top_out_y = getattr(cfg, "EXIT_CHUTE_TOP_Y", cfg.W)   # 750.0 mm
-    bot_in_x = getattr(cfg, "EXIT_CHUTE_BOT_X", 500.0)        # 500.0 mm
-    bot_in_y = getattr(cfg, "EXIT_CHUTE_BOT_Y", 200.0)        # 200.0 mm
-    thick = getattr(cfg, "EXIT_CHUTE_THICK", 10.0)            # 10.0 mm
-    height = getattr(cfg, "EXIT_CHUTE_H", 400.0)              # 400.0 mm
-    baffle_thick = getattr(cfg, "BAFFLE_THICK", 3.0)          # 3.0 mm
+    top_out_x = cfg.EXIT_CHUTE_TOP_OUT_X   # 1000.0 mm
+    top_out_y = cfg.EXIT_CHUTE_TOP_OUT_Y   # 750.0 mm (was mistyped EXIT_CHUTE_TOP_Y via getattr)
+    bot_in_x = cfg.EXIT_CHUTE_BOT_X        # 500.0 mm
+    bot_in_y = cfg.EXIT_CHUTE_BOT_Y        # 200.0 mm
+    thick = cfg.EXIT_CHUTE_THICK            # 10.0 mm
+    height = cfg.EXIT_CHUTE_H              # 400.0 mm
+    baffle_thick = cfg.BAFFLE_THICK          # 3.0 mm
 
     # Solve exact horizontal wall offsets so outer top = 1000x750 and wall thickness = 10 mm
     hx, hy = thick, thick
@@ -67,8 +67,8 @@ def build_exit_funnel() -> cq.Workplane:
 
     # Angled baffle plates: (125 -> 280 mm) on left, (875 -> 720 mm) on right
     baffle_specs = [
-        (getattr(cfg, "BAFFLE_LEFT_TOP_X", 125.0), getattr(cfg, "BAFFLE_LEFT_BOT_X", 280.0)),
-        (getattr(cfg, "BAFFLE_RIGHT_TOP_X", 875.0), getattr(cfg, "BAFFLE_RIGHT_BOT_X", 720.0)),
+        (cfg.BAFFLE_LEFT_TOP_X, cfg.BAFFLE_LEFT_BOT_X),
+        (cfg.BAFFLE_RIGHT_TOP_X, cfg.BAFFLE_RIGHT_BOT_X),
     ]
 
     for top_x, bot_x in baffle_specs:

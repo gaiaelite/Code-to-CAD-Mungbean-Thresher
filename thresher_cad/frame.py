@@ -1,9 +1,10 @@
 import cadquery as cq
 import config as cfg
 
-# Angle bar 50 x 50 x 5 mm specifications (overrides cfg.T / cfg.WALL if still set to 10 / 1.5)
-ANGLE_LEG = getattr(cfg, "ANGLE_LEG", 50.0)      # 50 mm leg width
-ANGLE_THICK = getattr(cfg, "ANGLE_THICK", 5.0)  # 5 mm leg thickness
+# Angle bar 50 x 50 x 5 mm specifications from config.py (frame members use
+# angle bar; cfg.T / cfg.WALL square tube applies elsewhere)
+ANGLE_LEG = cfg.ANGLE_LEG
+ANGLE_THICK = cfg.ANGLE_THICK
 
 
 def angle_beam(
@@ -100,7 +101,7 @@ def build_frame() -> cq.Compound:
             )
 
     # 3. Four Horizontal Perimeter Support Bars for Exit Chute at Z = 995 mm
-    chute_support_z = getattr(cfg, "CHUTE_SUPPORT_Z", 995.0)
+    chute_support_z = cfg.CHUTE_SUPPORT_Z
     for y, y_dir in y_posts:
         bars.append(
             angle_beam(cfg.L - 2.0 * T, T, T, "X", (y_dir, "+")).translate(
@@ -115,8 +116,8 @@ def build_frame() -> cq.Compound:
         )
 
     # 4. External Back (Y = 750 to 1200 mm) Blower & Cyclone Frame + Vertical Legs
-    arm_len = getattr(cfg, "CYCLONE_ARM_LEN", 450.0)
-    arm_z_levels = getattr(cfg, "CYCLONE_ARM_Z", [500.0, 1200.0])
+    arm_len = cfg.CYCLONE_ARM_LEN
+    arm_z_levels = cfg.CYCLONE_ARM_Z
     rear_post_y = cfg.W + arm_len - (T / 2.0)
     rear_post_h = max(arm_z_levels) + (T / 2.0)
 
@@ -144,10 +145,10 @@ def build_frame() -> cq.Compound:
         )
 
     # 5. External Right (X = 1000 to 1340 mm) Motor Mount Vertical Support Legs
-    plat_len_x = getattr(cfg, "MOTOR_PLAT_X", 340.0)
-    plat_wid_y = getattr(cfg, "MOTOR_PLAT_Y", 350.0)
-    plat_z = getattr(cfg, "MOTOR_PLAT_Z", 720.0)
-    motor_y = getattr(cfg, "MOTOR_CENTER_Y", 435.0)
+    plat_len_x = cfg.MOTOR_PLAT_X
+    plat_wid_y = cfg.MOTOR_PLAT_Y
+    plat_z = cfg.MOTOR_PLAT_Z
+    motor_y = cfg.MOTOR_CENTER_Y
 
     motor_leg_x = cfg.L + plat_len_x - (T / 2.0)
     motor_leg_h = plat_z - (T / 2.0)

@@ -3,8 +3,8 @@ import config as cfg
 
 
 def build_external_walls() -> cq.Workplane:
-    thick = getattr(cfg, "WALL_PANEL_THICK", 10.0)
-    bore_dia = getattr(cfg, "WALL_SHAFT_BORE_DIA", cfg.COVER_BORE_DIA)  # 55.0 mm
+    thick = cfg.WALL_PANEL_THICK
+    bore_dia = cfg.WALL_SHAFT_BORE_DIA  # 55.0 mm
 
     z_bottom = cfg.CYL_CENTER_Z - (cfg.CYL_DIA / 2.0)  # 1000.0 mm (top of exit chute)
     z_top = cfg.H                                      # 1500.0 mm (underside of top surface)

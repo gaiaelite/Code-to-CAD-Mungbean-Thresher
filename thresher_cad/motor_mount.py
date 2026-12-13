@@ -2,9 +2,9 @@ import math
 import cadquery as cq
 import config as cfg
 
-# Angle bar 50 x 50 x 5 mm specifications
-ANGLE_LEG = getattr(cfg, "ANGLE_LEG", 50.0)      # 50 mm leg width
-ANGLE_THICK = getattr(cfg, "ANGLE_THICK", 5.0)  # 5 mm leg thickness
+# Angle bar 50 x 50 x 5 mm specifications from config.py
+ANGLE_LEG = cfg.ANGLE_LEG
+ANGLE_THICK = cfg.ANGLE_THICK
 
 
 def _angle_beam(
@@ -90,13 +90,13 @@ def _belt_loop(
 
 
 def build_motor_mount():
-    plat_len_x = getattr(cfg, "MOTOR_PLAT_X", 340.0)       # Extends X = 1000 to 1340 mm
-    plat_wid_y = getattr(cfg, "MOTOR_PLAT_Y", 350.0)       # Spans Y = 260 to 610 mm
-    plat_z = getattr(cfg, "MOTOR_PLAT_Z", 720.0)           # Platform beam center Z
-    plate_thick = getattr(cfg, "MOTOR_PLATE_THICK", 6.0)
-    motor_y = getattr(cfg, "MOTOR_CENTER_Y", 435.0)        # Offset in Y for belt tensioning
-    motor_shaft_z = getattr(cfg, "MOTOR_SHAFT_Z", 840.0)
-    drive_pulley_od = getattr(cfg, "DRIVE_PULLEY_OD", 75.0)
+    plat_len_x = cfg.MOTOR_PLAT_X       # Extends X = 1000 to 1340 mm
+    plat_wid_y = cfg.MOTOR_PLAT_Y       # Spans Y = 260 to 610 mm
+    plat_z = cfg.MOTOR_PLAT_Z           # Platform beam center Z
+    plate_thick = cfg.MOTOR_PLATE_THICK
+    motor_y = cfg.MOTOR_CENTER_Y        # Offset in Y for belt tensioning
+    motor_shaft_z = cfg.MOTOR_SHAFT_Z
+    drive_pulley_od = cfg.DRIVE_PULLEY_OD
 
     y_center = motor_y
     y_arm_1 = y_center - (plat_wid_y / 2.0) + (cfg.T / 2.0)
@@ -104,7 +104,7 @@ def build_motor_mount():
 
     # Ground vertical rails between bottom frame beam and chute support beam
     rail_z_bot = cfg.T
-    rail_z_top = getattr(cfg, "CHUTE_SUPPORT_Z", 995.0)
+    rail_z_top = cfg.CHUTE_SUPPORT_Z
     rail_h = rail_z_top - rail_z_bot
     brace_low_z = 340.0
 

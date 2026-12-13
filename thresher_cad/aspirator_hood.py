@@ -3,12 +3,12 @@ import config as cfg
 
 
 def build_aspirator_hood() -> cq.Workplane:
-    box_x = getattr(cfg, "ASPIRATOR_X", 500.0)
-    box_y = getattr(cfg, "ASPIRATOR_Y", 200.0)
-    box_h = getattr(cfg, "ASPIRATOR_H", 150.0)
-    thick = getattr(cfg, "ASPIRATOR_THICK", 3.0)
-    pipe_od = getattr(cfg, "BLOWER_DUCT_OD", 200.0)
-    collar_len = getattr(cfg, "BLOWER_COLLAR_LEN", 60.0)
+    box_x = cfg.ASPIRATOR_X
+    box_y = cfg.ASPIRATOR_Y
+    box_h = cfg.ASPIRATOR_H
+    thick = cfg.ASPIRATOR_THICK
+    pipe_od = cfg.BLOWER_DUCT_OD
+    collar_len = cfg.BLOWER_COLLAR_LEN
 
     z_top = cfg.CYL_CENTER_Z - (cfg.CYL_DIA / 2.0) - cfg.EXIT_CHUTE_H  # 600.0 mm
     center_z = z_top - (box_h / 2.0)                                   # 525.0 mm
