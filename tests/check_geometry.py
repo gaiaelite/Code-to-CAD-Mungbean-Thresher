@@ -1,6 +1,9 @@
 """Phase 2 geometry regression gate.
 
 Builds all 17 parts through the assembly registry and fails (exit 1) if:
+  - static config integrity fails: any getattr(cfg, ...) remains, any cfg.NAME
+    is undefined in config.py, or any config constant is unused (allowlist:
+    SHAFT_DIA, which derives SHAFT_R inside config.py);
   - any shape is invalid, has no solids, or has non-positive volume;
   - any part's volume/bounding box drifts from tests/golden_geometry.json
     beyond tolerance (volume 0.2% relative, bbox 0.1 mm absolute);
@@ -21,6 +24,7 @@ exports/, or freecad_live/.
 """
 
 import argparse
+import ast
 import importlib.metadata
 import json
 import pathlib
@@ -60,6 +64,42 @@ def shape_record(spec, shape):
             "lengths": [r3(bb.xlen), r3(bb.ylen), r3(bb.zlen)],
         },
     }
+
+
+UNUSED_CONFIG_ALLOWLIST = {"SHAFT_DIA"}  # used in config.py:62 to derive SHAFT_R
+
+
+def static_config_checks():
+    """AST scan of thresher_cad/*.py for config-access integrity (Phase 4).
+
+    Fails on: any getattr(cfg, ...) call, any cfg.NAME not defined in
+    config.py, and any defined config constant never referenced as cfg.NAME
+    (hasattr/getattr string references count as references, though getattr
+    itself is banned). Returns a list of failure strings (empty = pass).
+    """
+    failures = []
+    defined = {k for k in vars(cfg) if not k.startswith("_")}
+    referenced = set()
+    for path in sorted(THRESHER_DIR.glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
+                    and node.value.id == "cfg"):
+                referenced.add(node.attr)
+                if node.attr not in defined:
+                    failures.append(f"{path.name}:{node.lineno}: cfg.{node.attr} is not defined in config.py")
+            elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                    and node.func.id in ("getattr", "hasattr") and len(node.args) >= 2
+                    and isinstance(node.args[0], ast.Name) and node.args[0].id == "cfg"
+                    and isinstance(node.args[1], ast.Constant)
+                    and isinstance(node.args[1].value, str)):
+                referenced.add(node.args[1].value)
+                if node.func.id == "getattr":
+                    failures.append(f"{path.name}:{node.lineno}: getattr(cfg, {node.args[1].value!r}, ...) still used; use cfg.{node.args[1].value} directly")
+    unused = sorted(defined - referenced - UNUSED_CONFIG_ALLOWLIST)
+    if unused:
+        failures.append(f"unused config constants (wire in or remove): {unused}")
+    return failures
 
 
 def git_head():
@@ -144,6 +184,15 @@ def main():
         return 2
 
     started = time.time()
+
+    static_failures = static_config_checks()
+    if static_failures:
+        print("Static config checks FAILED:")
+        for f in static_failures:
+            print(f"  - {f}")
+        return 2 if args.update_golden else 1
+    print("Static config checks: PASS (no getattr(cfg,...), no undefined cfg.*, no unused constants)")
+
     print(f"Building {len(specs)} part(s) via assembly registry...")
     try:
         shapes = build_parts(keys=[s.key for s in specs])
