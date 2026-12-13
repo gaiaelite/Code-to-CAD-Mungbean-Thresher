@@ -115,7 +115,10 @@ def build_parts(keys: Optional[Iterable[str]] = None) -> dict:
     than silently misaligning names downstream.
     """
     specs = PART_SPECS if keys is None else [s for s in PART_SPECS if s.key in set(keys)]
-    expected = _expected_counts(specs)
+    # Expected counts always come from the full registry: a subset request
+    # (e.g. only "cyclone" from build_cyclone_blower's 2-tuple) must not
+    # make the builder's full return look like a mismatch.
+    expected = _expected_counts(PART_SPECS)
     cache = {}
     parts = {}
     for spec in specs:
