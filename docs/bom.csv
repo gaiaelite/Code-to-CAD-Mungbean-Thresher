@@ -1,0 +1,28 @@
+section,item,qty,material,stock_or_spec,unit_mass_kg,total_mass_kg,finish,notes
+Fabricated,SquareTubeFrame_WithBrackets,1,Mild steel,"Angle bar 50x50x5, ~25.9 m total (volume/section estimate, +cutting allowance)",96.5,96.5,Primer + paint,Welded; includes motor/cyclone support legs and blower rails
+Fabricated,SurfaceTop_Punched,1,Mild steel,"Plate 20 mm, 1000x750 blank, 500x500 cutout (DXF available)",78.323,78.323,"Paint top, bare cutout edges",34x M6 holes (26 flange + 8 funnel)
+Fabricated,DrumWithSquarePassage,1,Mild steel,Shell sheet 2 mm rolled Ø500x750 perforated + square chute panels + welded end rings Ø540/480x6,22.169,22.169,"Bare/oiled inside, paint outside",Mesh holes Ø0.5 in CAD are nominal - confirm perforation spec at purchase
+Fabricated,EndCovers_20mm_55Bore_2x,2,Mild steel,Plate 20 mm Ø540 (DXF available),35.504,71.007,Paint,"Ø55 seal bore, 8x Ø9 on PCD510"
+Fabricated,RotaryShaftSeals_PTFE_55OD_50ID_2x,2,PTFE,Rotary seal Ø55 bore x 20 wide (modeled envelope),0.017,0.034,-,Verify standard seal size vs modeled envelope at purchase
+Bought,FlangeBearings_UCF210_2x,2,"Cast iron housing, chrome steel insert","UCF210 square-flange unit, 50 mm bore (bought)",2.5,5.0,-,Catalogue mass ~2.5 kg each; M14 mounting bolts in Ø16 holes
+Fabricated,SpikedShaft_50mm_1250Long,1,EN8/MS shaft + MS spikes,Shaft Ø50x1250 + 39x Ø5x150 spikes,20.199,20.199,"Shaft machined, spikes welded","6 rows, staggered"
+Fabricated,Pulley_300mmOD_Outside,1,Cast iron / steel,Driven pulley Ø300x25 with belt groove (bought/machined),12.37,12.37,Paint,Ø50 bore on shaft stub
+Fabricated,SquareFunnel_500to700,1,Mild steel,Sheet 3 mm frustum 500->700 + 600x600x3 base flange,15.137,15.137,Paint outside,4 trapezoid panels; base flange bolted 8x M6
+Fabricated,ExitFunnel_1000x750_to_500x200,1,Mild steel,Sheet 3 mm tapered chute + top/bottom flange rings + baffles,39.907,39.907,Paint outside,Bolted at top (26x M6) and bottom (8x M6) flanges
+Fabricated,ExternalWalls_3mm,1,Mild steel,Sheet 3 mm panels 1000x500 / 750x500 + flange rings + bearing plates,49.59,49.59,Paint,Reinforcement plates 200x200x10 qty 2 included in mass
+Fabricated,AspiratorHood_Z450_to_600,1,Mild steel,Sheet 3 mm hood + transition + Ø200 collar + screen rails,6.953,6.953,Paint,Top flange bolted 8x M6 to exit chute
+Fabricated,WinnowingScreen_500x200,1,Mild steel frame + perforated sheet,Frame bars 30x3 + mesh sheet Ø6 holes pitch 9,1.924,1.924,Bare (product contact),Static inclined panel; aperture to confirm by bean sample test
+Fabricated,CycloneSeparator_200mm,1,Mild steel,Sheet 3 mm: Ø400 cylinder + cone + spout + vortex flange,32.019,32.019,Paint,Welded body; vortex flange bolted 6x M8 to blower
+Bought,SuctionBlower_200mm,1,Bought fan unit (envelope modeled),"Ø200 suction blower + motor, 440x380 base plate (plate mass in volume)",,,-,Envelope only - select actual fan/motor unit at purchase (mass TBD)
+Fabricated,MotorMountBracket,1,Mild steel,Angle bar + slotted base plate assembly (in frame-style construction),20.044,20.044,Paint,Motor slides in slots for belt tensioning
+Bought,MotorAndDrivePulley_75mm,1,Bought electric motor (envelope modeled),Placeholder motor + Ø75 drive pulley (see spec: rating TBD),,,-,"Mass TBD at motor selection; pulley Ø75 included in envelope volume, not massed"
+Fabricated,VBelt_Drive,1,Rubber/fabric V-belt,V-belt (see notes),0.178,0.178,-,Pitch length ~1449 mm (computed)
+Fasteners,M6 hex bolt + nut + washer sets,72,"Steel, zinc-plated",ISO coarse M6,,,-,Walls-exit 26 + walls-deck 26 + funnel-deck 8 + hood-exit 8 + screen 4
+Fasteners,M8 hex bolt + nut + washer sets,26,"Steel, zinc-plated",ISO coarse M8 (Ø9 clearance holes modeled),,,-,End covers 8x2 + vortex flange 6 + blower-to-rails 4
+Fasteners,M14 hex bolt + nut + washer sets,8,"Steel, zinc-plated",ISO coarse M14 (Ø16 holes in UCF210 flanges),,,-,Flange-bearing mounting through wall + reinforcement plate
+Variant: pedal,"Pedal crankset (chainring Ø180, 170 mm arms, pedals)",1,Bicycle components (alloy/steel),"44T chainring, BB axle, bought pedals",,,-,Envelope volume 419565 mm3 (steel density not applicable)
+Variant: pedal,Pedal stand (bearing plates + feet),1,Mild steel,"6 mm plate, Ø70 bearing housings (bought BB bearings x2)",14.882,14.882,Paint,Floor-bolted (6x M8 holes modeled); arch clears frame tie bar
+Variant: pedal,Drum cog + adapter hub + chain,1 + 1,Steel / bicycle chain,"Cog Ø56 (~12T), chain pitch length ~2162 mm",,,-,Cog/hub replaces driven pulley in pedal mode
+Variant: engine,Engine mount (rails + slotted plate + feet),1,Mild steel,Angle rails + 8 mm slotted plate,11.747,11.747,Paint,Rails weld to frame right bottom beam; slots along Y for belt tensioning
+Variant: engine,"Engine (GX-class, envelope modeled)",1,Bought engine,Placeholder envelope 190x300x410 mm + tank,,,-,"Select actual engine at purchase; shaft centre Y460/Z430, Ø20 stub"
+Variant: engine,V-belt (engine),1,Rubber/fabric,Same section as motor belt,0.281,0.281,-,Pitch length ~2253 mm (computed)
