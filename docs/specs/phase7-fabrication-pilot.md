@@ -240,6 +240,17 @@ Mounts on two inclined rails welded inside the hood side walls
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
 
+## Amendment 15 — stationary bike reversed (seat front side) (2026-12-13)
+
+Owner direction: reverse the bicycle module so the **seat is on the front
+side**. The module is mirrored about Y=835: BB moves (620,550)→(1050,550),
+rear hub (1050,450)→(620,450), saddle to Y=780 (front side of the BB),
+handlebar/fork toward the rear (Y=1400/1520) — the rider now faces +Y.
+Chainstay geometry (430 mm) and the 5.5× ratio are unchanged; the stage-2
+chain shortens (centre distance 1047→836 mm). Verified: trainer vs slim
+frame 0 mm³, both chains engage, hub coaxial at the new centre, pedal
+assembly runs end-to-end (20 parts).
+
 ## Amendment 14 — two-stage pedal drive via bicycle trainer (2026-12-13)
 
 Owner clarification: the **rear bicycle hub sprocket drives the drum**, via a
