@@ -240,6 +240,26 @@ Mounts on two inclined rails welded inside the hood side walls
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
 
+## Amendment 7 — prime-mover variants detailed CAD (2026-12-13)
+
+Q8/Q9 interfaces are now detailed as standalone builders (not in the main
+registry — interchangeable alternatives to the motor mount, never co-built):
+- **Pedal/bicycle:** crankset (Ø180 chainring + spider, Ø24 BB axle, 170 mm
+  crank arms, pedal platforms) on a floor stand (bearing plates with Ø70
+  housings, feet straddling the frame motor tie bar via an arch notch,
+  floor-bolt pads), drum-shaft cog + adapter hub in the common drive plane,
+  tangent-loop chain crank↔cog. All variant shapes intersect the frame by
+  0 mm³ (stand arch clears the tie bar); crankset solids=2 (bolted sub-parts).
+- **Engine:** extension rails welded to the frame right bottom beam, slotted
+  mount plate (4 Y-slots for tensioning) + feet, GX-class envelope engine
+  (block/tank/recoil starter), Ø20 crankshaft stub + Ø75 drive pulley in the
+  common belt plane, long belt to the Ø300 driven pulley. Mount-to-frame
+  overlap is only the welded mounting plates (6,000 mm³).
+- Verified by `tests/check_variants.py` (16 checks: validity, coaxial/plane
+  alignment, chain/belt engagement, envelope clearances), wired into CI
+  after the geometry gate. Ratio sizing per prime mover (target drum speed)
+  remains for the variant commissioning specs.
+
 ## Amendment 6 — cyclone/blower mount bolts (2026-12-13)
 
 - **Vortex flange joint:** Ø260×6 ring welded atop the vortex pipe, bolted

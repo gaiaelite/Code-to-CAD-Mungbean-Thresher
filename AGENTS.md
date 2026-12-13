@@ -18,6 +18,11 @@ working in this repo; follow it before exploring from scratch.
 - `thresher_cad/cq_helpers.py` — shared helpers (`angle_beam`, `to_shape`/`to_shapes`).
   Do not copy helper implementations into builders; import from here. Builders return
   `cq.Shape` objects (or tuples thereof).
+- `thresher_cad/pedal_drive.py` / `engine_drive.py` — prime-mover **variants** (Q8/Q9
+  spec): standalone adapter builders, deliberately *not* in the assembly registry
+  (interchangeable with the motor mount, never built into the main assembly).
+  Verified by `tests/check_variants.py` (local + CI), which asserts validity, drive-plane
+  alignment, and chain/belt engagement through the variant interfaces only.
 - `parts/*.step`, `exports/*` (STEP/GLB/SVG), `thresher_cad/freecad_live/*.brep` +
   `manifest.json`, and `live_preview.brep` are **generated outputs — never edit them by
   hand**. Regenerate them from code (see Commands).
