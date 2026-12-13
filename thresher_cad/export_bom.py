@@ -161,7 +161,7 @@ def variant_rows():
     rows.append({"section": "Variant: pedal", "item": "Rear hub assembly (hub + cluster + output sprocket)",
                  "qty": 1, "material": "Steel (bought hub/cluster)", "stock_or_spec": f"Cluster {cfg.PEDAL_CLUSTER_TEETH}T + output {cfg.PEDAL_OUTPUT_TEETH}T sprockets",
                  "unit_mass_kg": None, "total_mass_kg": None, "finish": "-",
-                 "notes": "Coaxial on hub axle at Y1050/Z450; overall ratio 5.5x (~385 rpm at 70 rpm cadence)"})
+                 "notes": "Coaxial on hub axle at Y620/Z450 (bike reversed, seat front side); overall ratio 5.5x (~385 rpm at 70 rpm cadence)"})
     rows.append({"section": "Variant: pedal", "item": "Bicycle chain + drive chain",
                  "qty": "1 + 1", "material": "Steel chain",
                  "stock_or_spec": f"Stage 1 ~{belt_pitch_length(cfg.PEDAL_BB_Y, cfg.PEDAL_BB_Z, _pitch_r(cfg.PEDAL_CHAIN_RING_TEETH), cfg.PEDAL_HUB_Y, cfg.PEDAL_HUB_Z, _pitch_r(cfg.PEDAL_CLUSTER_TEETH)):.0f} mm, stage 2 ~{belt_pitch_length(cfg.PEDAL_HUB_Y, cfg.PEDAL_HUB_Z, _pitch_r(cfg.PEDAL_OUTPUT_TEETH), cfg.W/2, cfg.CYL_CENTER_Z, _pitch_r(12)):.0f} mm",
