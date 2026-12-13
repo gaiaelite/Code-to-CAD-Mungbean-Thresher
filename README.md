@@ -107,3 +107,5 @@ Direct shell equivalents (Windows, project venv):
 
 > Maintenance: when a command in `.opencode/commands/` is added, renamed, or
 > removed, update the table above in the same commit so these notes stay current.
+
+dec 13
