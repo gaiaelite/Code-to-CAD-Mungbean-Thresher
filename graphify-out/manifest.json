@@ -254,5 +254,137 @@
     "seen": 1797142399.5661216,
     "ast_hash": "41ec091906747ab64a4a6f1974869dfb",
     "semantic_hash": "41ec091906747ab64a4a6f1974869dfb"
+  },
+  ".agents/skills/codebase-design/DEEPENING.md": {
+    "mtime": 1797128454.022912,
+    "seen": 1797164470.6160445,
+    "ast_hash": "4f46559b59cded1dfa3a95fd413d5b06",
+    "semantic_hash": ""
+  },
+  ".agents/skills/codebase-design/DESIGN-IT-TWICE.md": {
+    "mtime": 1797128454.022912,
+    "seen": 1797164470.6160474,
+    "ast_hash": "586e42032caaea2fae5de40e5c32c8a0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/codebase-design/SKILL.md": {
+    "mtime": 1797128454.022912,
+    "seen": 1797164470.6160488,
+    "ast_hash": "027234c0400e7dee63d0e28a8da5b932",
+    "semantic_hash": ""
+  },
+  ".agents/skills/diagnosing-bugs/SKILL.md": {
+    "mtime": 1797128454.02556,
+    "seen": 1797164470.6160502,
+    "ast_hash": "bd46d273f39ae9ddd1ae91bd5ddf062f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/domain-modeling/ADR-FORMAT.md": {
+    "mtime": 1797128454.027561,
+    "seen": 1797164470.6160514,
+    "ast_hash": "d57137acb25f61d3a71a52822b4d6732",
+    "semantic_hash": ""
+  },
+  ".agents/skills/domain-modeling/GLOSSARY-FORMAT.md": {
+    "mtime": 1797128454.027561,
+    "seen": 1797164470.6160526,
+    "ast_hash": "9000d68bd56b0ad76c9383e04f1ec1db",
+    "semantic_hash": ""
+  },
+  ".agents/skills/domain-modeling/SKILL.md": {
+    "mtime": 1797128454.027561,
+    "seen": 1797164470.6160538,
+    "ast_hash": "3ab1fb67638a13b2c32de54061559be2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/grilling/SKILL.md": {
+    "mtime": 1797128454.0793512,
+    "seen": 1797164470.616055,
+    "ast_hash": "c2436c9cfa8c5a127333aff107774766",
+    "semantic_hash": ""
+  },
+  ".agents/skills/improve-codebase-architecture/HTML-REPORT.md": {
+    "mtime": 1797128454.0334234,
+    "seen": 1797164470.6160562,
+    "ast_hash": "862f2941cb90452588b8719fa0bd3021",
+    "semantic_hash": ""
+  },
+  ".agents/skills/improve-codebase-architecture/SKILL.md": {
+    "mtime": 1797128454.0334234,
+    "seen": 1797164470.6160574,
+    "ast_hash": "6fc261a18299d95f86c00ed5c58d3eca",
+    "semantic_hash": ""
+  },
+  ".agents/skills/to-spec/SKILL.md": {
+    "mtime": 1797128454.046115,
+    "seen": 1797164470.6160586,
+    "ast_hash": "7417bb03e7d8f7f68dbcb442db8bb6c9",
+    "semantic_hash": ""
+  },
+  ".opencode/commands/check-geometry.md": {
+    "mtime": 1797138186.7327034,
+    "seen": 1797164470.61606,
+    "ast_hash": "eea668b3ddf35234e2fb25e410cb411d",
+    "semantic_hash": ""
+  },
+  ".opencode/commands/export-all.md": {
+    "mtime": 1797141806.6209896,
+    "seen": 1797164470.616061,
+    "ast_hash": "50d5f81acb246199c3dc14c1c6e869f3",
+    "semantic_hash": ""
+  },
+  ".opencode/commands/preview.md": {
+    "mtime": 1797127008.5292945,
+    "seen": 1797164470.6160622,
+    "ast_hash": "06c83166c9531948e73cee7298f80743",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797142385.6949148,
+    "seen": 1797164470.616063,
+    "ast_hash": "0df7ec647e34ca542604c7c7d9c831d3",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797164435.5816054,
+    "seen": 1797164470.6160648,
+    "ast_hash": "3458fa87d86278b1dd20c26c55ac7c75",
+    "semantic_hash": ""
+  },
+  "docs/archive/README.md": {
+    "mtime": 1797136908.3632672,
+    "seen": 1797164470.6160657,
+    "ast_hash": "2a3e554aac70dc3460cb9343b8b29cb5",
+    "semantic_hash": ""
+  },
+  "docs/archive/v0.1.txt": {
+    "mtime": 1796823553.1642425,
+    "seen": 1797164470.616067,
+    "ast_hash": "f33ac46016089fc0f06de73b28dbf81d",
+    "semantic_hash": ""
+  },
+  "docs/bom.md": {
+    "mtime": 1797140372.5199137,
+    "seen": 1797164470.6160681,
+    "ast_hash": "e05fd80ffe2b4ac2422a4fa22297e8d1",
+    "semantic_hash": ""
+  },
+  "docs/specs/phase7-fabrication-pilot.md": {
+    "mtime": 1797141815.0066867,
+    "seen": 1797164470.616069,
+    "ast_hash": "f24dccb81a196ab11ea015decbf39db8",
+    "semantic_hash": ""
+  },
+  "requirements.txt": {
+    "mtime": 1797132113.9790504,
+    "seen": 1797164470.6160705,
+    "ast_hash": "7460ff9494bb61d8100bc7461a81f19e",
+    "semantic_hash": ""
+  },
+  "tests/baseline_geometry.md": {
+    "mtime": 1797124582.9773066,
+    "seen": 1797164470.6160715,
+    "ast_hash": "67915fab77ed0d859787890741457157",
+    "semantic_hash": ""
   }
 }
