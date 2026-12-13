@@ -240,6 +240,17 @@ Mounts on two inclined rails welded inside the hood side walls
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
 
+## Amendment 13 — slim frame for pedal/engine assemblies (2026-12-13)
+
+The motor-only right-side frame protrusion (Section 5: legs at X=1315, tie
+bars, outer cross-bar — everything beyond X=1000) is removed in the pedal and
+engine operating assemblies. `build_frame(include_motor_mount=True)` keeps
+the main (motor) assembly byte-identical (golden +0.000%); the variant
+scripts swap in `build_frame(include_motor_mount=False)`, ending the frame
+at X=1000 (−1,054,500 mm³, 34→29 solids). Verified end-to-end: both variant
+scripts exit 0 and their staged frame BREPs re-import with Xmax=1000; the
+main gate and variant gate still pass.
+
 ## Amendment 12 — variant main assemblies (2026-12-13)
 
 Operating-configuration assemblies now exist as scripts alongside the motor
