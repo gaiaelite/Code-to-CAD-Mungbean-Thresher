@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "45e9c4fcce3a8a3af15c19e9de0886a87457dd13",
+  "source_commit_at_generation": "d2e69e019105a82299eaa66bb13bde525aeaf389",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -39,7 +39,7 @@
       "builder": "surface_top.build_surface_top",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 9982744.802,
+      "volume_mm3": 9977435.511,
       "bbox_mm": {
         "min": [
           0.0,
@@ -214,7 +214,7 @@
       "builder": "funnel.build_funnel",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 1600968.944,
+      "volume_mm3": 1928262.213,
       "bbox_mm": {
         "min": [
           150.0,
@@ -239,7 +239,7 @@
       "builder": "exit_funnel.build_exit_funnel",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 4988638.777,
+      "volume_mm3": 5083682.979,
       "bbox_mm": {
         "min": [
           -0.0,
@@ -289,7 +289,7 @@
       "builder": "aspirator_hood.build_aspirator_hood",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 828483.251,
+      "volume_mm3": 827686.857,
       "bbox_mm": {
         "min": [
           227.0,

@@ -1,5 +1,6 @@
 import cadquery as cq
 import config as cfg
+from cq_helpers import rect_bolt_positions
 
 
 def build_aspirator_hood() -> cq.Workplane:
@@ -30,6 +31,16 @@ def build_aspirator_hood() -> cq.Workplane:
         (cfg.L / 2.0, cfg.W / 2.0, z_top - thick / 2.0)
     )
     hood = hood.union(top_flange)
+    # M6 bolt holes through the top flange (matching exit-funnel bottom flange)
+    for bx, by in rect_bolt_positions(cfg.L / 2.0, cfg.W / 2.0, 523.0, 223.0):
+        bolt_hole = (
+            cq.Workplane("XY")
+            .workplane(offset=z_top - thick - 2.0)
+            .center(bx, by)
+            .circle(cfg.FLANGE_BOLT_HOLE_DIA / 2.0)
+            .extrude(thick + 4.0)
+        )
+        hood = hood.cut(bolt_hole)
 
     # 2. Front face (Y = 275 mm) open air-intake louver
     louver_w = box_x - 60.0  # 440.0 mm wide intake window

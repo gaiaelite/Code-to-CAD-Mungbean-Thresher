@@ -77,6 +77,7 @@ EXIT_CHUTE_BOT_Y = 200.0
 EXIT_CHUTE_THICK = 3.0
 SHEET_FLANGE_WIDTH = 30.0  # Inward flange/stiffener ring width (walls + exit chute)
 FLANGE_BOLT_HOLE_DIA = 6.5  # M6 clearance holes in the 1000x750 flange rings
+FUNNEL_FLANGE_SIZE = 600.0  # Feed funnel base flange plate (square, bolted to deck)
 EXIT_CHUTE_H = 400.0
 
 BAFFLE_LEFT_TOP_X = 125.0

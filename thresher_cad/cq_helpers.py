@@ -37,6 +37,16 @@ def rect_flange_bolt_positions():
     return points
 
 
+def rect_bolt_positions(cx, cy, dx, dy):
+    """8 bolt-hole centres for a rectangular flange: 4 corners + 4 edge midpoints
+    of the rectangle centred at (cx, cy) with bolt-pattern size dx x dy."""
+    hx, hy = dx / 2.0, dy / 2.0
+    return [
+        (cx - hx, cy - hy), (cx + hx, cy - hy), (cx + hx, cy + hy), (cx - hx, cy + hy),
+        (cx - hx, cy), (cx + hx, cy), (cx, cy - hy), (cx, cy + hy),
+    ]
+
+
 def angle_beam(
     dx: float,
     dy: float,

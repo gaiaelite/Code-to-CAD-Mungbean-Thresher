@@ -1,7 +1,7 @@
 import math
 import cadquery as cq
 import config as cfg
-from cq_helpers import rect_flange_bolt_positions
+from cq_helpers import rect_bolt_positions, rect_flange_bolt_positions
 
 
 def build_exit_funnel() -> cq.Shape:
@@ -126,6 +126,28 @@ def build_exit_funnel() -> cq.Shape:
                 .translate((cx, cy, drum_bottom_z - height / 2.0))
             )
             chute = chute.cut(leg_notch)
+
+    # Bottom flange ring mating the aspirator hood's top flange at Z=600
+    # (same 546x246 footprint, 8x M6 on a 523x223 pattern; opening 496x196)
+    z_bot = drum_bottom_z - height  # 600.0
+    flange_outer = cq.Workplane("XY").box(
+        cfg.ASPIRATOR_X + 2.0 * cfg.ASPIRATOR_THICK + 40.0,
+        cfg.ASPIRATOR_Y + 2.0 * cfg.ASPIRATOR_THICK + 40.0,
+        thick,
+    ).translate((cfg.L / 2.0, cfg.W / 2.0, z_bot + thick / 2.0))
+    flange_inner = cq.Workplane("XY").box(
+        bot_in_x - 4.0, bot_in_y - 4.0, thick + 2.0
+    ).translate((cfg.L / 2.0, cfg.W / 2.0, z_bot + thick / 2.0))
+    chute = chute.union(flange_outer.cut(flange_inner))
+    for bx, by in rect_bolt_positions(cfg.L / 2.0, cfg.W / 2.0, 523.0, 223.0):
+        bolt_hole = (
+            cq.Workplane("XY")
+            .workplane(offset=z_bot - 2.0)
+            .center(bx, by)
+            .circle(cfg.FLANGE_BOLT_HOLE_DIA / 2.0)
+            .extrude(thick + 4.0)
+        )
+        chute = chute.cut(bolt_hole)
 
     return chute.val()
 
