@@ -142,15 +142,7 @@ if __name__ == "__main__":
 
     show(
         build_frame(),
-        names=["AngleBarFrame_50x50x5"],
+        names=["SquareTubeFrame_WithBrackets"],
         colors=["steelblue"],
         reset_camera=Camera.RESET,
     )
-
-if __name__ == "__main__":
-    frame = build_frame()
-    cq.exporters.export(
-        frame,
-        r"C:\GAIAPROJECT\gaia-website\Code-to-CAD-Mungbean-Thresher\live_preview.brep",
-    )
-    print("Exported live_preview.brep")
