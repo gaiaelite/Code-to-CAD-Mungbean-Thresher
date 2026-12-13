@@ -1,6 +1,7 @@
 import math
 import cadquery as cq
 import config as cfg
+from cq_helpers import rect_flange_bolt_positions
 
 
 def build_exit_funnel() -> cq.Shape:
@@ -105,6 +106,16 @@ def build_exit_funnel() -> cq.Shape:
         thick + 2.0,
     ).translate((cfg.L / 2.0, cfg.W / 2.0, drum_bottom_z - thick / 2.0))
     chute = chute.union(rim_outer.cut(rim_inner))
+    # M6 bolt holes through the rim ring (matching walls bottom-flange holes)
+    for bx, by in rect_flange_bolt_positions():
+        bolt_hole = (
+            cq.Workplane("XY")
+            .workplane(offset=drum_bottom_z - thick - 2.0)
+            .center(bx, by)
+            .circle(cfg.FLANGE_BOLT_HOLE_DIA / 2.0)
+            .extrude(thick + 4.0)
+        )
+        chute = chute.cut(bolt_hole)
 
     # Notch the 4 corners so the chute fits around the 4 vertical frame legs
     for cx in [cfg.T / 2.0, cfg.L - cfg.T / 2.0]:

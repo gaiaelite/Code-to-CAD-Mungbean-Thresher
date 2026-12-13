@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "285ccf6b6bb14c4a988592fb5d40936e80161acf",
+  "source_commit_at_generation": "45e9c4fcce3a8a3af15c19e9de0886a87457dd13",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -39,7 +39,7 @@
       "builder": "surface_top.build_surface_top",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 10000000.0,
+      "volume_mm3": 9982744.802,
       "bbox_mm": {
         "min": [
           0.0,
@@ -239,7 +239,7 @@
       "builder": "exit_funnel.build_exit_funnel",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 4991227.024,
+      "volume_mm3": 4988638.777,
       "bbox_mm": {
         "min": [
           -0.0,
@@ -264,7 +264,7 @@
       "builder": "external_walls.build_external_walls",
       "valid": true,
       "solids": 2,
-      "volume_mm3": 6322337.994,
+      "volume_mm3": 6317161.434,
       "bbox_mm": {
         "min": [
           0.0,

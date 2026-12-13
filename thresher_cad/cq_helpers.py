@@ -21,6 +21,22 @@ def to_shapes(result) -> list:
     return [to_shape(result)]
 
 
+def rect_flange_bolt_positions():
+    """Bolt-hole centres (global X/Y) for the 1000x750 sheet flange rings.
+
+    26 holes: 8 per long edge (front/back rows inset 15 mm from the outer
+    faces, first/last 62.5 mm from the ends, 125 mm pitch) and 5 per short
+    edge. The pattern clears the frame corner posts (50x50 at the corners)
+    and the Z=995 chute-support angle legs.
+    """
+    inset = cfg.SHEET_FLANGE_WIDTH / 2.0
+    xs = [62.5 + 125.0 * i for i in range(8)]
+    ys_side = [cfg.W / 2.0 - 235.0 + 117.5 * i for i in range(5)]
+    points = [(x, inset) for x in xs] + [(x, cfg.W - inset) for x in xs]
+    points += [(inset, y) for y in ys_side] + [(cfg.L - inset, y) for y in ys_side]
+    return points
+
+
 def angle_beam(
     dx: float,
     dy: float,

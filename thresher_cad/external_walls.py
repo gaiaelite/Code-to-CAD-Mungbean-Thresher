@@ -1,5 +1,6 @@
 import cadquery as cq
 import config as cfg
+from cq_helpers import rect_flange_bolt_positions
 
 
 def build_external_walls() -> cq.Shape:
@@ -75,6 +76,16 @@ def build_external_walls() -> cq.Shape:
             thick + 2.0,
         ).translate((cfg.L / 2.0, cfg.W / 2.0, ring_z + thick / 2.0))
         walls = walls.union(ring_outer.cut(ring_inner))
+        # M6 bolt holes through this flange ring (matching exit rim / deck holes)
+        for bx, by in rect_flange_bolt_positions():
+            bolt_hole = (
+                cq.Workplane("XY")
+                .workplane(offset=ring_z - 2.0)
+                .center(bx, by)
+                .circle(cfg.FLANGE_BOLT_HOLE_DIA / 2.0)
+                .extrude(thick + 4.0)
+            )
+            walls = walls.cut(bolt_hole)
 
     # Cut the 4x Ø16 UCF210 flange-bolt holes per end wall (through wall + plate,
     # square pattern 111 mm centred on the shaft). The shaft bore above (Ø55)
