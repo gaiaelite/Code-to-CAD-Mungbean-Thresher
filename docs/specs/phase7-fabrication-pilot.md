@@ -240,6 +240,22 @@ Mounts on two inclined rails welded inside the hood side walls
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
 
+## Amendment 9 — folded-sheet DXF flat patterns (2026-12-13)
+
+`export_dxf.py` now writes panel-by-panel laser patterns for the folded-sheet
+parts, all derived from config/helper sources shared with the 3D builders:
+walls front/back (980×490, qty 2) and side (730×490 with Ø55 bore + 4×Ø16,
+qty 2) panels, the 1000×750 flange ring (qty 3: walls bottom/top + exit top),
+bearing reinforcement plates (qty 2), exit frustum trapezoids (front/back
+200→750 slant 485, sides 500→1000 slant 472, qty 2 each, butt-welded corners),
+baffle plates (qty 2, top width from the shared offset solver), the exit
+bottom flange ring, and the winnowing-screen mesh. The screen hole pattern
+was regenerated symmetric with ≥2 mm edge margins (950 holes, all inside the
+mesh edges — the previous loop let the top row break out of the plate);
+screen volume +1.717% with the golden updated accordingly. Trapezoid panels
+are per-panel blanks; a one-piece developed frustum net remains a possible
+future refinement if a single-sheet chute is preferred.
+
 ## Amendment 7 — prime-mover variants detailed CAD (2026-12-13)
 
 Q8/Q9 interfaces are now detailed as standalone builders (not in the main
