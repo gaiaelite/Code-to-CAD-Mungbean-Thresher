@@ -8,7 +8,7 @@ This machine separates mung beans from dry pods and dust in five stages:
 2. **Mechanical Threshing (`drum.py`, `shaft_assembly.py`, `bearings.py`):** A `50 mm` rotating shaft with 6 radial rows of `150 mm` spikes shatters dry pods inside a `500 mm` diameter perforated drum (fabrication perforation Ø6 on the DXF flat pattern; CAD mesh is nominal), sealed at both ends with PTFE rotary shaft seals and supported by UCF210 flange bearings bolted to reinforced end walls.
 3. **Gravity Discharge & Dust Isolation (`exit_funnel.py`, `external_walls.py`):** Enclosed upper side walls contain airborne dust while shelled beans drop through a tapered bottom chute (`1000 x 750 mm` to `500 x 200 mm`). Angled internal baffles separate shaft-seal dust from the center bean stream.
 4. **Pneumatic Husk Separation (`winnowing_screen.py`, `aspirator_hood.py`, `cyclone_blower.py`):** Below the exit chute (`Z = 450` to `600 mm`), beans land on a static inclined winnowing screen (framed Ø6-perforated panel) inside the aspirator hood; a cross-flow pulls intake air across the falling beans into a `200 mm` duct. A rear-mounted cyclone drops husks downward while the top `200 mm` centrifugal blower exhausts clean air.
-5. **Structural Frame & Drive (`frame.py`, `motor_mount.py`, `pedal_drive.py`, `engine_drive.py`, `carriage.py`):** A 50x50x5 angle-bar steel frame with dedicated floor-standing support legs carries the main drum, rear cyclone/blower assembly, and a right-side slotted motor mount driving the drum pulley via V-belt. Pedal/bicycle and engine drive adapters (standalone variant builders) dock onto the same drive interface, and a detachable two-wheel transport carriage (integrated as the final three assembly parts) bolts under the frame for towing.
+5. **Structural Frame & Drive (`frame.py`, `motor_mount.py`, `pedal_drive.py`, `engine_drive.py`, `carriage.py`):** A 50x50x5 angle-bar steel frame with dedicated floor-standing support legs carries the main drum, rear cyclone/blower assembly, and a right-side slotted motor mount driving the drum pulley via V-belt. Pedal/bicycle and engine drive adapters (standalone variant builders) dock onto the same drive interface — see `main_assembly_pedal.py` / `main_assembly_engine.py` for complete operating assemblies in those configurations — and a detachable two-wheel transport carriage (integrated as the final three assembly parts) bolts under the frame for towing.
 
 ## Project Structure
 ```text
@@ -35,6 +35,8 @@ Code-to-CAD-Mungbean-Thresher/
 │   ├── export_step.py       # STEP exports (parts/ + full assembly)
 │   ├── export_dxf.py        # Laser-cut DXF flat patterns (dxf/)
 │   ├── export_bom.py        # BOM generation (docs/bom.md/.csv)
+│   ├── main_assembly_pedal.py   # Pedal-drive operating assembly (18 parts)
+│   ├── main_assembly_engine.py  # Engine-drive operating assembly (19 parts)
 │   └── main_assembly.py     # Master assembly script combining all 21 components
 ├── parts/                   # Individual exported component CAD files (STEP)
 ├── exports/                 # Full assembly exports (STEP / GLB / SVG)

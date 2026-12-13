@@ -240,6 +240,21 @@ Mounts on two inclined rails welded inside the hood side walls
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
 
+## Amendment 12 — variant main assemblies (2026-12-13)
+
+Operating-configuration assemblies now exist as scripts alongside the motor
+main assembly, reusing `main_assembly.build_entries()`/`push_to_freecad()`:
+- `main_assembly_pedal.py` — 18 parts: registry base minus motor trio, driven
+  pulley, and carriage trio, plus pedal crankset/stand/drum cog/chain.
+  Machine rests on the floor (frame posts + pedal stand feet at Z=0).
+- `main_assembly_engine.py` — 19 parts: base minus motor trio and carriage
+  trio (Ø300 driven pulley retained), plus engine mount/envelope/drive
+  pulley/belt.
+Each pushes BREPs to its own staging folder (`freecad_live_pedal/` /
+`freecad_live_engine/`, gitignored) so variant previews never overwrite the
+main FreeCAD live staging. Verified end-to-end: both scripts exit 0 with
+correct manifest counts/names and OCP viewer push.
+
 ## Amendment 12 — carriage integrated into main assembly (2026-12-13)
 
 The transport carriage (Amendment 11) is now part of the main assembly as
