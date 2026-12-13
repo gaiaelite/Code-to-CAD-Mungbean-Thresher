@@ -1,10 +1,13 @@
 """Main assembly with the gasoline/diesel engine prime mover (Phase 7 variant).
 
 Operating configuration: the registry machine without the motor trio
-(motor bracket/unit/V-belt) and without the transport carriage (machine
-rests on the floor on its frame posts, engine mount rails on the floor).
-The Ø300 driven pulley stays (the engine belt drives it, same belt plane);
-engine parts from engine_drive.py are appended: 15 base + 4 engine = 19 parts.
+(motor bracket/unit/V-belt). The Ø300 driven pulley stays (the engine belt
+drives it, same belt plane); engine parts from engine_drive.py are appended
+and the transport carriage trio is included as in the main assembly:
+15 base + 4 engine + 3 carriage = 22 parts. NOTE: with the carriage fitted
+the right wheel (top at Z=210 machine coords) fouls the low engine mount/
+envelope - the engine unit must be removed from its plate before towing
+with the carriage (see spec Amendment 16).
 
 Pushes BREPs to freecad_live_engine/ (separate from the main freecad_live/
 staging) and shows the assembly in the OCP VS Code viewer if active.
@@ -18,7 +21,8 @@ from main_assembly import build_entries, push_to_freecad
 
 _EXCLUDE = {
     "motor_bracket", "motor_unit", "v_belt",
-    "carriage_subframe", "trailer_wheels", "jack_stands",
+    # carriage trio intentionally included (integrated 2026-12-13):
+    # engine unit must be removed from its plate before towing (see docstring)
 }
 
 _ENGINE_PARTS = [
