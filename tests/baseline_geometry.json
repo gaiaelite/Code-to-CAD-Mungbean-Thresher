@@ -1,0 +1,680 @@
+{
+  "phase": 0,
+  "description": "Frozen geometry baseline before refactoring. Regenerate with tests/generate_baseline.py; do not hand-edit.",
+  "source_commit_at_generation": "c7fe1b8a8b184259d3a201374760744e2d97f883",
+  "python": "3.14.3",
+  "cadquery": "2.8.0",
+  "units": "mm",
+  "elapsed_seconds": 21.622,
+  "counts": {
+    "builders": 11,
+    "expected_parts": 17,
+    "recorded_parts": 17,
+    "valid_parts": 16,
+    "invalid_parts": [
+      "CycloneSeparator_200mm"
+    ],
+    "builder_errors": []
+  },
+  "envelope_mm": {
+    "min": [
+      -125.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      1360.0,
+      1200.0,
+      1730.0
+    ]
+  },
+  "total_volume_mm3_sum_of_parts": 112263071.434,
+  "interfaces_from_config": {
+    "L": 1000.0,
+    "W": 750.0,
+    "H": 1500.0,
+    "TOP_THICK": 30.0,
+    "TOP_SURFACE_Z": 1530.0,
+    "CYL_DIA": 500.0,
+    "CYL_LEN": 750.0,
+    "CYL_CENTER_Z": 1250.0,
+    "CYL_START_X": 125.0,
+    "CYL_END_X": 875.0,
+    "SHAFT_DIA": 50.0,
+    "SHAFT_R": 25.0,
+    "SHAFT_LEN": 1250.0,
+    "COVER_BORE_DIA": 55.0,
+    "WALL_SHAFT_BORE_DIA": 55.0,
+    "PULLEY_OD": 300.0,
+    "PULLEY_THICK": 25.0,
+    "HOLE_DIA": 0.5,
+    "HOLE_PITCH": 25.0,
+    "FUNNEL_BASE_W": 500.0,
+    "FUNNEL_TOP_W": 700.0,
+    "FUNNEL_H": 200.0,
+    "EXIT_CHUTE_TOP_OUT_X": 1000.0,
+    "EXIT_CHUTE_TOP_OUT_Y": 750.0,
+    "EXIT_CHUTE_BOT_X": 500.0,
+    "EXIT_CHUTE_BOT_Y": 200.0,
+    "BLOWER_DUCT_OD": 200.0,
+    "CYCLONE_OD": 400.0
+  },
+  "name_lists": {
+    "canonical_main_assembly": [
+      "SquareTubeFrame_WithBrackets",
+      "SurfaceTop_Punched",
+      "DrumWithSquarePassage",
+      "EndCovers_30mm_55Bore_2x",
+      "RotaryShaftSeals_PTFE_55OD_50ID_2x",
+      "PillowBlockBearings_2x",
+      "SpikedShaft_50mm_1250Long",
+      "Pulley_150mmOD_Outside",
+      "SquareFunnel_500to700",
+      "ExitFunnel_1000x750_to_500x200",
+      "ExternalWalls_10mm",
+      "AspiratorHood_Z450_to_600",
+      "CycloneSeparator_200mm",
+      "SuctionBlower_200mm",
+      "MotorMountBracket",
+      "MotorAndDrivePulley_75mm",
+      "VBelt_Drive"
+    ],
+    "export_step": [
+      "SquareTubeFrame_WithBrackets",
+      "SurfaceTop_Punched",
+      "DrumWithSquarePassage",
+      "EndCovers_30mm_55Bore_2x",
+      "RotaryShaftSeals_PTFE_55OD_50ID_2x",
+      "PillowBlockBearings_2x",
+      "SpikedShaft_50mm_1250Long",
+      "Pulley_150mmOD_Outside",
+      "SquareFunnel_500to700",
+      "ExitFunnel_1000x750_to_500x200",
+      "ExternalWalls_10mm",
+      "AspiratorHood_Z450_to_600",
+      "CycloneSeparator_200mm",
+      "SuctionBlower_200mm",
+      "MotorMountBracket",
+      "MotorAndDrivePulley_75mm",
+      "VBelt_Drive"
+    ],
+    "export_step_matches_canonical": true,
+    "presentation_aliases": [
+      "SquareTubeFrame",
+      "SurfaceTop_Punched",
+      "ThreshingDrum_Perforated",
+      "DrumEndCovers_2x",
+      "RotaryShaftSeals_2x",
+      "PillowBlockBearings_2x",
+      "SpikedRotorShaft",
+      "DrivenPulley_150mm",
+      "FeedHopper_Top",
+      "ExitChute_WithBaffles",
+      "ExternalWalls_Translucent",
+      "AspiratorHood",
+      "CycloneSeparator",
+      "SuctionBlower_200mm",
+      "MotorMountBracket",
+      "DriveMotorAndPulley",
+      "VBelt_Drive"
+    ],
+    "presentation_diffs_vs_canonical": [
+      {
+        "index": 0,
+        "canonical": "SquareTubeFrame_WithBrackets",
+        "alias": "SquareTubeFrame"
+      },
+      {
+        "index": 2,
+        "canonical": "DrumWithSquarePassage",
+        "alias": "ThreshingDrum_Perforated"
+      },
+      {
+        "index": 3,
+        "canonical": "EndCovers_30mm_55Bore_2x",
+        "alias": "DrumEndCovers_2x"
+      },
+      {
+        "index": 4,
+        "canonical": "RotaryShaftSeals_PTFE_55OD_50ID_2x",
+        "alias": "RotaryShaftSeals_2x"
+      },
+      {
+        "index": 6,
+        "canonical": "SpikedShaft_50mm_1250Long",
+        "alias": "SpikedRotorShaft"
+      },
+      {
+        "index": 7,
+        "canonical": "Pulley_150mmOD_Outside",
+        "alias": "DrivenPulley_150mm"
+      },
+      {
+        "index": 8,
+        "canonical": "SquareFunnel_500to700",
+        "alias": "FeedHopper_Top"
+      },
+      {
+        "index": 9,
+        "canonical": "ExitFunnel_1000x750_to_500x200",
+        "alias": "ExitChute_WithBaffles"
+      },
+      {
+        "index": 10,
+        "canonical": "ExternalWalls_10mm",
+        "alias": "ExternalWalls_Translucent"
+      },
+      {
+        "index": 11,
+        "canonical": "AspiratorHood_Z450_to_600",
+        "alias": "AspiratorHood"
+      },
+      {
+        "index": 12,
+        "canonical": "CycloneSeparator_200mm",
+        "alias": "CycloneSeparator"
+      },
+      {
+        "index": 15,
+        "canonical": "MotorAndDrivePulley_75mm",
+        "alias": "DriveMotorAndPulley"
+      }
+    ],
+    "cutaway_aliases": [
+      "SquareTubeFrame",
+      "SurfaceTop_Punched",
+      "ThreshingDrum_Perforated",
+      "DrumEndCovers_2x",
+      "RotaryShaftSeals_2x",
+      "PillowBlockBearings_2x",
+      "SpikedRotorShaft",
+      "DrivenPulley_150mm",
+      "FeedHopper_Top",
+      "ExitChute_Cutaway",
+      "ExternalWalls_Cutaway",
+      "AspiratorHood_Cutaway",
+      "CycloneSeparator",
+      "SuctionBlower_200mm",
+      "MotorMountBracket",
+      "DriveMotorAndPulley",
+      "VBelt_Drive"
+    ],
+    "cutaway_diffs_vs_canonical": [
+      {
+        "index": 0,
+        "canonical": "SquareTubeFrame_WithBrackets",
+        "alias": "SquareTubeFrame"
+      },
+      {
+        "index": 2,
+        "canonical": "DrumWithSquarePassage",
+        "alias": "ThreshingDrum_Perforated"
+      },
+      {
+        "index": 3,
+        "canonical": "EndCovers_30mm_55Bore_2x",
+        "alias": "DrumEndCovers_2x"
+      },
+      {
+        "index": 4,
+        "canonical": "RotaryShaftSeals_PTFE_55OD_50ID_2x",
+        "alias": "RotaryShaftSeals_2x"
+      },
+      {
+        "index": 6,
+        "canonical": "SpikedShaft_50mm_1250Long",
+        "alias": "SpikedRotorShaft"
+      },
+      {
+        "index": 7,
+        "canonical": "Pulley_150mmOD_Outside",
+        "alias": "DrivenPulley_150mm"
+      },
+      {
+        "index": 8,
+        "canonical": "SquareFunnel_500to700",
+        "alias": "FeedHopper_Top"
+      },
+      {
+        "index": 9,
+        "canonical": "ExitFunnel_1000x750_to_500x200",
+        "alias": "ExitChute_Cutaway"
+      },
+      {
+        "index": 10,
+        "canonical": "ExternalWalls_10mm",
+        "alias": "ExternalWalls_Cutaway"
+      },
+      {
+        "index": 11,
+        "canonical": "AspiratorHood_Z450_to_600",
+        "alias": "AspiratorHood_Cutaway"
+      },
+      {
+        "index": 12,
+        "canonical": "CycloneSeparator_200mm",
+        "alias": "CycloneSeparator"
+      },
+      {
+        "index": 15,
+        "canonical": "MotorAndDrivePulley_75mm",
+        "alias": "DriveMotorAndPulley"
+      }
+    ],
+    "render_views": {
+      "mode": "positional_shapes_no_names",
+      "note": "render_views.py assembles 17 shapes in builder order with no part names (shapes list)."
+    }
+  },
+  "builder_errors": [],
+  "parts": [
+    {
+      "name": "SquareTubeFrame_WithBrackets",
+      "valid": true,
+      "solids": 38,
+      "volume_mm3": 14235750.0,
+      "bbox_mm": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1340.0,
+          1200.0,
+          1500.0
+        ],
+        "lengths": [
+          1340.0,
+          1200.0,
+          1500.0
+        ]
+      },
+      "builder": "frame.build_frame"
+    },
+    {
+      "name": "SurfaceTop_Punched",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 15000000.0,
+      "bbox_mm": {
+        "min": [
+          0.0,
+          0.0,
+          1500.0
+        ],
+        "max": [
+          1000.0,
+          750.0,
+          1530.0
+        ],
+        "lengths": [
+          1000.0,
+          750.0,
+          30.0
+        ]
+      },
+      "builder": "surface_top.build_surface_top"
+    },
+    {
+      "name": "DrumWithSquarePassage",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2293245.834,
+      "bbox_mm": {
+        "min": [
+          125.0,
+          125.0,
+          1000.0
+        ],
+        "max": [
+          875.0,
+          625.0,
+          1530.0
+        ],
+        "lengths": [
+          750.0,
+          500.0,
+          530.0
+        ]
+      },
+      "builder": "drum.build_drum_assembly"
+    },
+    {
+      "name": "EndCovers_30mm_55Bore_2x",
+      "valid": true,
+      "solids": 2,
+      "volume_mm3": 11638422.684,
+      "bbox_mm": {
+        "min": [
+          95.0,
+          125.0,
+          1000.0
+        ],
+        "max": [
+          905.0,
+          625.0,
+          1500.0
+        ],
+        "lengths": [
+          810.0,
+          500.0,
+          500.0
+        ]
+      },
+      "builder": "drum.build_drum_assembly"
+    },
+    {
+      "name": "RotaryShaftSeals_PTFE_55OD_50ID_2x",
+      "valid": true,
+      "solids": 2,
+      "volume_mm3": 23322.084,
+      "bbox_mm": {
+        "min": [
+          95.0,
+          347.5,
+          1222.5
+        ],
+        "max": [
+          905.0,
+          402.5,
+          1277.5
+        ],
+        "lengths": [
+          810.0,
+          55.0,
+          55.0
+        ]
+      },
+      "builder": "drum.build_drum_assembly"
+    },
+    {
+      "name": "PillowBlockBearings_2x",
+      "valid": true,
+      "solids": 2,
+      "volume_mm3": 1052362.954,
+      "bbox_mm": {
+        "min": [
+          23.0,
+          285.0,
+          1190.0
+        ],
+        "max": [
+          977.0,
+          465.0,
+          1304.0
+        ],
+        "lengths": [
+          954.0,
+          180.0,
+          114.0
+        ]
+      },
+      "builder": "bearings.build_bearings"
+    },
+    {
+      "name": "SpikedShaft_50mm_1250Long",
+      "valid": true,
+      "solids": 40,
+      "volume_mm3": 2573062.558,
+      "bbox_mm": {
+        "min": [
+          -125.0,
+          222.196,
+          1075.0
+        ],
+        "max": [
+          1125.0,
+          527.804,
+          1425.0
+        ],
+        "lengths": [
+          1250.0,
+          305.609,
+          350.0
+        ]
+      },
+      "builder": "shaft_assembly.build_shaft_assembly"
+    },
+    {
+      "name": "Pulley_150mmOD_Outside",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1718058.482,
+      "bbox_mm": {
+        "min": [
+          1045.0,
+          225.0,
+          1100.0
+        ],
+        "max": [
+          1070.0,
+          525.0,
+          1400.0
+        ],
+        "lengths": [
+          25.0,
+          300.0,
+          300.0
+        ]
+      },
+      "builder": "shaft_assembly.build_shaft_assembly"
+    },
+    {
+      "name": "SquareFunnel_500to700",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1600968.944,
+      "bbox_mm": {
+        "min": [
+          150.0,
+          25.0,
+          1530.0
+        ],
+        "max": [
+          850.0,
+          725.0,
+          1730.0
+        ],
+        "lengths": [
+          700.0,
+          700.0,
+          200.0
+        ]
+      },
+      "builder": "funnel.build_funnel"
+    },
+    {
+      "name": "ExitFunnel_1000x750_to_500x200",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 12794194.367,
+      "bbox_mm": {
+        "min": [
+          -0.0,
+          -0.0,
+          600.0
+        ],
+        "max": [
+          1000.0,
+          750.0,
+          1000.0
+        ],
+        "lengths": [
+          1000.0,
+          750.0,
+          400.0
+        ]
+      },
+      "builder": "exit_funnel.build_exit_funnel"
+    },
+    {
+      "name": "ExternalWalls_10mm",
+      "valid": true,
+      "solids": 6,
+      "volume_mm3": 16514483.411,
+      "bbox_mm": {
+        "min": [
+          0.0,
+          0.0,
+          1000.0
+        ],
+        "max": [
+          1000.0,
+          750.0,
+          1490.0
+        ],
+        "lengths": [
+          1000.0,
+          750.0,
+          490.0
+        ]
+      },
+      "builder": "external_walls.build_external_walls"
+    },
+    {
+      "name": "AspiratorHood_Z450_to_600",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 828483.251,
+      "bbox_mm": {
+        "min": [
+          227.0,
+          252.0,
+          400.0
+        ],
+        "max": [
+          773.0,
+          608.0,
+          600.0
+        ],
+        "lengths": [
+          546.0,
+          356.0,
+          200.0
+        ]
+      },
+      "builder": "aspirator_hood.build_aspirator_hood"
+    },
+    {
+      "name": "CycloneSeparator_200mm",
+      "valid": false,
+      "solids": 1,
+      "volume_mm3": 3955023.307,
+      "bbox_mm": {
+        "min": [
+          5.0,
+          608.0,
+          70.0
+        ],
+        "max": [
+          995.0,
+          1170.0,
+          1205.0
+        ],
+        "lengths": [
+          990.0,
+          562.0,
+          1135.0
+        ]
+      },
+      "builder": "cyclone_blower.build_cyclone_blower"
+    },
+    {
+      "name": "SuctionBlower_200mm",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 19811601.273,
+      "bbox_mm": {
+        "min": [
+          380.0,
+          780.0,
+          1205.0
+        ],
+        "max": [
+          820.0,
+          1200.0,
+          1601.0
+        ],
+        "lengths": [
+          440.0,
+          420.0,
+          396.0
+        ]
+      },
+      "builder": "cyclone_blower.build_cyclone_blower"
+    },
+    {
+      "name": "MotorMountBracket",
+      "valid": true,
+      "solids": 8,
+      "volume_mm3": 2553407.363,
+      "bbox_mm": {
+        "min": [
+          980.0,
+          240.0,
+          10.0
+        ],
+        "max": [
+          1360.0,
+          630.0,
+          995.0
+        ],
+        "lengths": [
+          380.0,
+          390.0,
+          985.0
+        ]
+      },
+      "builder": "motor_mount.build_motor_mount"
+    },
+    {
+      "name": "MotorAndDrivePulley_75mm",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 5522652.847,
+      "bbox_mm": {
+        "min": [
+          1040.0,
+          340.0,
+          751.0
+        ],
+        "max": [
+          1320.0,
+          530.0,
+          925.0
+        ],
+        "lengths": [
+          280.0,
+          190.0,
+          174.0
+        ]
+      },
+      "builder": "motor_mount.build_motor_mount"
+    },
+    {
+      "name": "VBelt_Drive",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 148032.075,
+      "bbox_mm": {
+        "min": [
+          1051.0,
+          225.0,
+          802.5
+        ],
+        "max": [
+          1064.0,
+          525.0,
+          1400.0
+        ],
+        "lengths": [
+          13.0,
+          300.0,
+          597.5
+        ]
+      },
+      "builder": "motor_mount.build_motor_mount"
+    }
+  ]
+}
