@@ -2,7 +2,7 @@ import cadquery as cq
 import config as cfg
 
 
-def build_external_walls() -> cq.Workplane:
+def build_external_walls() -> cq.Shape:
     thick = cfg.WALL_PANEL_THICK
     bore_dia = cfg.WALL_SHAFT_BORE_DIA  # 55.0 mm
 
@@ -60,7 +60,7 @@ def build_external_walls() -> cq.Workplane:
         )
         walls = walls.cut(rest_bar_cut)
 
-    return walls
+    return walls.val()
 
 
 if __name__ == "__main__":

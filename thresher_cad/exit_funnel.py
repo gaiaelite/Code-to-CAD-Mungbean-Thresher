@@ -3,7 +3,7 @@ import cadquery as cq
 import config as cfg
 
 
-def build_exit_funnel() -> cq.Workplane:
+def build_exit_funnel() -> cq.Shape:
     top_out_x = cfg.EXIT_CHUTE_TOP_OUT_X   # 1000.0 mm
     top_out_y = cfg.EXIT_CHUTE_TOP_OUT_Y   # 750.0 mm (was mistyped EXIT_CHUTE_TOP_Y via getattr)
     bot_in_x = cfg.EXIT_CHUTE_BOT_X        # 500.0 mm
@@ -104,7 +104,7 @@ def build_exit_funnel() -> cq.Workplane:
             )
             chute = chute.cut(leg_notch)
 
-    return chute
+    return chute.val()
 
 
 if __name__ == "__main__":

@@ -237,7 +237,7 @@ def build_cyclone_blower():
         .union(motor_body)
     )
 
-    return cyclone_assembly, blower_assembly
+    return cyclone_assembly.val(), blower_assembly.val()
 
 
 if __name__ == "__main__":

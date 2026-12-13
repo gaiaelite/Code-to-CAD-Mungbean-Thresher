@@ -3,7 +3,7 @@ import cadquery as cq
 import config as cfg
 
 
-def build_funnel() -> cq.Workplane:
+def build_funnel() -> cq.Shape:
     slope_angle = math.atan2((cfg.FUNNEL_TOP_W - cfg.FUNNEL_BASE_W) / 2.0, cfg.FUNNEL_H)
     horiz_offset = cfg.FUNNEL_THICK / math.cos(slope_angle)
 
@@ -30,7 +30,7 @@ def build_funnel() -> cq.Workplane:
         .loft(ruled=True)
     )
 
-    return funnel_outer.cut(funnel_inner).translate((cfg.L / 2.0, cfg.W / 2.0, cfg.TOP_SURFACE_Z))
+    return funnel_outer.cut(funnel_inner).translate((cfg.L / 2.0, cfg.W / 2.0, cfg.TOP_SURFACE_Z)).val()
 
 
 if __name__ == "__main__":

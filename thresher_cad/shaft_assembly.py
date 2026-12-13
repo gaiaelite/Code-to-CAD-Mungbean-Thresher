@@ -57,7 +57,7 @@ def build_shaft_assembly():
     )
     pulley = pulley.cut(groove_profile)
 
-    return spiked_shaft, pulley
+    return spiked_shaft, pulley.val()
 
 
 if __name__ == "__main__":

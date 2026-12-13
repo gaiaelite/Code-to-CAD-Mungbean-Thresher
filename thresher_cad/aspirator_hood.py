@@ -108,7 +108,7 @@ def build_aspirator_hood() -> cq.Workplane:
         .extrude(collar_len)
     )
 
-    return hood.union(trans_outer.cut(trans_inner)).union(pipe_collar)
+    return hood.union(trans_outer.cut(trans_inner)).union(pipe_collar).val()
 
 
 if __name__ == "__main__":

@@ -104,7 +104,7 @@ def build_drum_assembly():
     end_covers = cq.Compound.makeCompound(cover_parts)
     shaft_seals = cq.Compound.makeCompound(seal_parts)
 
-    return drum_with_passage, end_covers, shaft_seals
+    return drum_with_passage.val(), end_covers, shaft_seals
 
 
 if __name__ == "__main__":

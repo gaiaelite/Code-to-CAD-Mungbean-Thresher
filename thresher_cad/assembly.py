@@ -12,8 +12,8 @@ instead of maintaining their own builder-call and name/colour lists.
 Add/remove/rename a part here only (plus its builder), and every consumer
 picks it up. See AGENTS.md.
 
-Builders return a mix of cq.Workplane, cq.Compound and tuples; build_parts()
-normalises everything to plain cq.Shape objects keyed by PartSpec.key.
+Builders return cq.Shape objects (or tuples thereof); build_parts()
+normalises defensively via cq_helpers.to_shapes() and keys by PartSpec.key.
 """
 
 from collections import Counter, namedtuple

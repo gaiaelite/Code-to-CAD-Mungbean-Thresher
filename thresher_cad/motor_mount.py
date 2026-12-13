@@ -212,7 +212,7 @@ def build_motor_mount():
     )
     v_belt = belt_outer.cut(belt_inner)
 
-    return motor_bracket, motor_assembly, v_belt
+    return motor_bracket, motor_assembly.val(), v_belt.val()
 
 
 if __name__ == "__main__":
