@@ -1,0 +1,58 @@
+"""Main assembly with the pedal/bicycle prime mover (Phase 7 variant).
+
+Operating configuration: the registry machine without the motor trio
+(motor bracket/unit/V-belt), without the driven pulley (replaced by the
+pedal cog) and without the transport carriage (machine rests on the floor
+on its frame posts, pedal stand feet on the floor). The pedal drive parts
+from pedal_drive.py are appended in their place: 14 base + 4 pedal = 18 parts.
+
+Pushes BREPs to freecad_live_pedal/ (separate from the main freecad_live/
+staging) and shows the assembly in the OCP VS Code viewer if active.
+"""
+
+import os
+
+from main_assembly import build_entries, push_to_freecad
+from pedal_drive import build_pedal_drive
+
+_EXCLUDE = {
+    "motor_bracket", "motor_unit", "v_belt", "pulley",
+    "carriage_subframe", "trailer_wheels", "jack_stands",
+}
+
+_PEDAL_PARTS = [
+    ("pedal_crankset", "PedalCrankset", "steelblue"),
+    ("pedal_stand", "PedalStand", "slategray"),
+    ("drum_sprocket", "DrumSprocket_12T", "crimson"),
+    ("drive_chain", "PedalDriveChain", "black"),
+]
+
+
+def build_assembly_parts():
+    pedal = build_pedal_drive()
+    entries = build_entries(exclude=_EXCLUDE)
+    entries += [(pedal[key], name, color) for key, name, color in _PEDAL_PARTS]
+    return entries
+
+
+def assemble_machine_pedal():
+    assembly_parts = build_assembly_parts()
+    project_dir = os.path.dirname(os.path.abspath(__file__))
+    push_to_freecad(assembly_parts, os.path.join(project_dir, "freecad_live_pedal"))
+
+    try:
+        from ocp_vscode import show, Camera
+
+        objects, names, colors = zip(*assembly_parts)
+        show(
+            *objects,
+            names=list(names),
+            colors=list(colors),
+            reset_camera=Camera.RESET,
+        )
+    except Exception:
+        pass
+
+
+if __name__ == "__main__":
+    assemble_machine_pedal()

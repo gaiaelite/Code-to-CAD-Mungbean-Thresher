@@ -55,13 +55,25 @@ def push_to_freecad(assembly_parts: list[tuple], out_dir: str) -> None:
     print(f"Pushed {len(manifest_entries)} parts to FreeCAD staging folder: {out_dir}")
 
 
+def build_entries(exclude=()):
+    """Registry parts as (shape, canonical name, CSS colour) triples.
+
+    `exclude` holds registry keys to skip (drive-variant assemblies in
+    main_assembly_pedal.py / main_assembly_engine.py swap the motor trio
+    for their own drive parts)."""
+    excluded = set(exclude)
+    parts = build_parts(keys=[s.key for s in PART_SPECS if s.key not in excluded])
+    return [
+        (parts[spec.key], spec.name, spec.color_css)
+        for spec in PART_SPECS
+        if spec.key in parts
+    ]
+
+
 def assemble_machine():
     # Build all parts through the assembly registry (thresher_cad/assembly.py),
     # which owns the builder wiring, canonical names, and colours.
-    parts = build_parts()
-    assembly_parts = [
-        (parts[spec.key], spec.name, spec.color_css) for spec in PART_SPECS
-    ]
+    assembly_parts = build_entries()
 
     # 1. Push all 18 named & colored parts to FreeCAD
     project_dir = os.path.dirname(os.path.abspath(__file__))
