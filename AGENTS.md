@@ -36,7 +36,7 @@ working in this repo; follow it before exploring from scratch.
 | `shaft_assembly.py` | `build_shaft_assembly()` | `SpikedShaft_50mm_1250Long`, `Pulley_300mmOD_Outside` |
 | `funnel.py` | `build_funnel()` | `SquareFunnel_500to700` |
 | `exit_funnel.py` | `build_exit_funnel()` | `ExitFunnel_1000x750_to_500x200` |
-| `external_walls.py` | `build_external_walls()` | `ExternalWalls_10mm` |
+| `external_walls.py` | `build_external_walls()` | `ExternalWalls_3mm` |
 | `aspirator_hood.py` | `build_aspirator_hood()` | `AspiratorHood_Z450_to_600` |
 | `cyclone_blower.py` | `build_cyclone_blower()` | `CycloneSeparator_200mm`, `SuctionBlower_200mm` |
 | `motor_mount.py` | `build_motor_mount()` | `MotorMountBracket`, `MotorAndDrivePulley_75mm`, `VBelt_Drive` |

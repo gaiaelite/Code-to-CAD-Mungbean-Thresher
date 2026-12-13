@@ -181,3 +181,16 @@ and motor drive pulley shifted +15 mm outboard (X=1060) to clear the right
 bearing's insert standout (ends X=1054.6). Verified zero intersection volume
 bearing-vs-pulley/seals/covers/walls/frame, and bolt-axis probes clear through
 the flange+wall stack.
+
+## Amendment 2 — sheet subsystem (walls + exit chute, 2026-12-13)
+
+Walls and exit chute thinned from 10 mm plate to **3 mm sheet** (standard stock,
+Q7); part renamed `ExternalWalls_3mm`. Walls gained welded bottom/top inward
+flange rings (30 mm wide, 3 mm; bottom at Z=1000–1003, top at Z=1497–1500
+meeting the deck underside — restoring the old top-bar notch's 1490 mm top),
+and the exit chute gained a matching top rim ring (940×690 opening) so the
+two flange faces stack at Z=1000. Golden deltas: walls −63.729%, exit funnel
+−60.988%, both valid. **Deferred detail:** the inter-flange bolt-hole pattern
+(24× M6 proposed in design) must be co-designed with the frame chute-support
+bars at Z=995, whose angle legs occupy the same perimeter band — do not drill
+the flanges until that conflict is resolved.
