@@ -20,7 +20,7 @@ working in this repo; follow it before exploring from scratch.
   added, renamed, or removed, update the "OpenCode Commands" table in `README.md`
   in the same commit so the notes stay current.
 
-## Part builders (canonical names come from `main_assembly.py`)
+## Part builders (canonical names from `assembly.py` PART_SPECS)
 
 | Module | Function | Returns (canonical part names) |
 |---|---|---|
@@ -36,10 +36,12 @@ working in this repo; follow it before exploring from scratch.
 | `cyclone_blower.py` | `build_cyclone_blower()` | `CycloneSeparator_200mm`, `SuctionBlower_200mm` |
 | `motor_mount.py` | `build_motor_mount()` | `MotorMountBracket`, `MotorAndDrivePulley_75mm`, `VBelt_Drive` |
 
-Assembly wiring is duplicated in `main_assembly.py`, `export_step.py`,
-`export_presentation_3d.py`, `export_cutaway_3d.py`, and `render_views.py`. Adding,
-removing, or renaming a part means updating **all five** lists (names/colours differ
-slightly between exporters — grep the old name to find every occurrence).
+Assembly wiring lives in **one registry**: `thresher_cad/assembly.py` (`PART_SPECS`)
+holds each part's builder, canonical name, CSS/RGBA colours, and legacy
+presentation/cutaway GLB aliases. `main_assembly.py` and all exporters consume it via
+`build_parts()` / `assembly_entries(profile)`. Adding, removing, or renaming a part
+means updating the registry (+ its builder) **only** — do not reintroduce per-consumer
+builder/name lists.
 
 ## How to run things
 
@@ -90,8 +92,8 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
   headless/CI contexts, and do not copy that absolute-path pattern into new code.
 - `config.py` sets `PULLEY_OD = 300` while parts are named `Pulley_150mmOD_Outside` /
   `DrivenPulley_150mm`. Geometry follows the config value; the names are stale. Report
-  this mismatch — do not silently resize the pulley or rename parts (renames touch all
-  five assembly lists, `parts/` filenames, and the FreeCAD manifest).
+  this mismatch — do not silently resize the pulley or rename parts (renames touch
+  `assembly.py` PART_SPECS, `parts/` filenames, and the FreeCAD manifest).
 - `ocp_vscode.show()` only runs under `__main__` (or inside a try/except in
   `main_assembly.py`). Headless code paths must not require the viewer on port 3939.
 - The drum's perforations (`HOLE_DIA`, `HOLE_PITCH` in `config.py`) dominate build time
