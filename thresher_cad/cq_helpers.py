@@ -7,6 +7,8 @@ Single implementations of:
     formerly duplicated as frame.angle_beam and motor_mount._angle_beam.
 """
 
+import math
+
 import cadquery as cq
 import config as cfg
 
@@ -45,6 +47,51 @@ def rect_bolt_positions(cx, cy, dx, dy):
         (cx - hx, cy - hy), (cx + hx, cy - hy), (cx + hx, cy + hy), (cx - hx, cy + hy),
         (cx - hx, cy), (cx + hx, cy), (cx, cy - hy), (cx, cy + hy),
     ]
+
+
+def screen_mesh_holes():
+    """Centred (x, y) positions of the winnowing-screen perforations.
+
+    Shared by winnowing_screen.py (3D punches) and export_dxf.py (mesh DXF)
+    so the flat pattern cannot drift from the modeled panel.
+    """
+    mesh_w = cfg.SCREEN_PANEL_W - 2.0 * cfg.SCREEN_FRAME_W
+    mesh_l = cfg.SCREEN_SLOPE_LEN - 2.0 * cfg.SCREEN_FRAME_W
+    pitch = cfg.SCREEN_HOLE_PITCH
+    row_dy = pitch * math.sin(math.radians(60.0))
+    points = []
+    row = 0
+    y = -mesh_l / 2.0 + pitch / 2.0
+    while y < mesh_l / 2.0:
+        x_offset = (pitch / 2.0) if row % 2 else 0.0
+        x = -mesh_w / 2.0 + pitch / 2.0 + x_offset
+        while x < mesh_w / 2.0 - pitch / 4.0:
+            points.append((x, y))
+            x += pitch
+        y += row_dy
+        row += 1
+    return points
+
+
+def exit_chute_offsets():
+    """Iterative wall-offset solution from exit_funnel.py (shared with DXF).
+
+    Returns (hx, hy, top_in_x, top_in_y): horizontal wall offsets and the
+    inner top opening dimensions of the tapered exit chute.
+    """
+    thick = cfg.EXIT_CHUTE_THICK
+    top_out_x, top_out_y = cfg.EXIT_CHUTE_TOP_OUT_X, cfg.EXIT_CHUTE_TOP_OUT_Y
+    bot_in_x, bot_in_y = cfg.EXIT_CHUTE_BOT_X, cfg.EXIT_CHUTE_BOT_Y
+    height = cfg.EXIT_CHUTE_H
+    hx, hy = thick, thick
+    for _ in range(10):
+        top_in_x = top_out_x - 2.0 * hx
+        top_in_y = top_out_y - 2.0 * hy
+        slope_x = math.atan2((top_in_x - bot_in_x) / 2.0, height)
+        slope_y = math.atan2((top_in_y - bot_in_y) / 2.0, height)
+        hx = thick / math.cos(slope_x)
+        hy = thick / math.cos(slope_y)
+    return hx, hy, top_out_x - 2.0 * hx, top_out_y - 2.0 * hy
 
 
 def angle_beam(

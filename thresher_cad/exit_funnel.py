@@ -1,7 +1,7 @@
 import math
 import cadquery as cq
 import config as cfg
-from cq_helpers import rect_bolt_positions, rect_flange_bolt_positions
+from cq_helpers import exit_chute_offsets, rect_bolt_positions, rect_flange_bolt_positions
 
 
 def build_exit_funnel() -> cq.Shape:
@@ -13,18 +13,9 @@ def build_exit_funnel() -> cq.Shape:
     height = cfg.EXIT_CHUTE_H              # 400.0 mm
     baffle_thick = cfg.BAFFLE_THICK          # 3.0 mm
 
-    # Solve exact horizontal wall offsets so outer top = 1000x750 and wall thickness = 10 mm
-    hx, hy = thick, thick
-    for _ in range(10):
-        top_in_x = top_out_x - 2.0 * hx
-        top_in_y = top_out_y - 2.0 * hy
-        slope_x = math.atan2((top_in_x - bot_in_x) / 2.0, height)
-        slope_y = math.atan2((top_in_y - bot_in_y) / 2.0, height)
-        hx = thick / math.cos(slope_x)
-        hy = thick / math.cos(slope_y)
-
-    top_in_x = top_out_x - 2.0 * hx
-    top_in_y = top_out_y - 2.0 * hy
+    # Solve exact horizontal wall offsets so outer top = 1000x750 and wall
+    # thickness = cfg.EXIT_CHUTE_THICK (shared with export_dxf via cq_helpers)
+    hx, hy, top_in_x, top_in_y = exit_chute_offsets()
 
     drum_bottom_z = cfg.CYL_CENTER_Z - (cfg.CYL_DIA / 2.0)
 

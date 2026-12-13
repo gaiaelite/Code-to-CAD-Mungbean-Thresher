@@ -2,6 +2,7 @@ import math
 
 import cadquery as cq
 import config as cfg
+from cq_helpers import screen_mesh_holes
 
 
 def build_winnowing_screen() -> cq.Shape:
@@ -44,26 +45,16 @@ def build_winnowing_screen() -> cq.Shape:
     mesh_w = panel_w - 2.0 * frame_w
     mesh_l = slope_len - 2.0 * frame_w
     mesh = cq.Workplane("XY").box(mesh_w, mesh_l, thick)
-    pitch = cfg.SCREEN_HOLE_PITCH
-    row_dy = pitch * math.sin(math.radians(60.0))
     punches = []
-    row = 0
-    y = -mesh_l / 2.0 + pitch / 2.0
-    while y < mesh_l / 2.0:
-        x_offset = (pitch / 2.0) if row % 2 else 0.0
-        x = -mesh_w / 2.0 + pitch / 2.0 + x_offset
-        while x < mesh_w / 2.0 - pitch / 4.0:
-            pin = (
-                cq.Workplane("XY")
-                .workplane(offset=-2.0)
-                .center(x, y)
-                .circle(cfg.SCREEN_HOLE_DIA / 2.0)
-                .extrude(thick + 4.0)
-            )
-            punches.append(pin.val())
-            x += pitch
-        y += row_dy
-        row += 1
+    for x, y in screen_mesh_holes():
+        pin = (
+            cq.Workplane("XY")
+            .workplane(offset=-2.0)
+            .center(x, y)
+            .circle(cfg.SCREEN_HOLE_DIA / 2.0)
+            .extrude(thick + 4.0)
+        )
+        punches.append(pin.val())
     mesh = mesh.cut(cq.Workplane(obj=cq.Compound.makeCompound(punches)))
     panel = panel.union(mesh)
 
