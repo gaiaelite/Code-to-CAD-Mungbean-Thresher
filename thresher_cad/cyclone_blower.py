@@ -142,11 +142,16 @@ def build_cyclone_blower():
         .box(ear_span_x, 60.0, ear_thick)
         .translate((cfg.L / 2.0, cyc_y, z_low_arm_top + ear_thick / 2.0))
     )
+    # Cut the ear bar with a mid-wall-radius plug so the ear ends embed halfway
+    # into the cylinder wall. Cutting with cyc_r_in left the ear face coincident
+    # with the inner wall, which made the union in step 9 below produce an
+    # invalid solid (Phase 1 bisect: every piece valid, +support_ears invalid).
+    ear_plug_r = (cyc_r_out + cyc_r_in) / 2.0
     cyc_outer_plug = (
         cq.Workplane("XY")
         .workplane(offset=z_cyl_bot)
         .center(cyc_x, cyc_y)
-        .circle(cyc_r_in)
+        .circle(ear_plug_r)
         .extrude(cyc_cyl_h)
     )
     support_ears = ear_bar.cut(cyc_outer_plug)
