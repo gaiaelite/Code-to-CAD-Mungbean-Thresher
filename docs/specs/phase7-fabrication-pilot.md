@@ -1,0 +1,166 @@
+# Spec: Phase 7 — Fabrication detailing pilot (covers, bearings, drive & winnowing interfaces)
+
+Status: synthesized from grilling rounds 1–3 (2026-12-13, owner approved all
+recommendations Q1–Q13). Awaiting owner approval of this spec before CAD changes.
+Publication: repo file for now — issue-tracker setup (`/setup-matt-pocock-skills`,
+triage labels) is not yet configured; migrate to the tracker when it is.
+
+## Problem Statement
+
+As a fabricator/owner, I have a parametric CAD model that is geometrically valid
+but not yet buildable: sheet thicknesses are placeholders (10 mm walls/exit chute),
+there are no fastener holes or flanges except the motor slots, materials are
+unspecified, the drum end covers have nothing to bolt to, and the pillow blocks are
+bespoke idealised housings instead of purchasable units. The drive assumes one
+electric motor, and there is no winnowing screen. I cannot yet hand this package
+to a workshop, repeat the build, or prepare it for small-batch production.
+
+## Solution
+
+Detail the model for fabrication, starting with a pilot subsystem (drum end
+covers + shaft bearings) that establishes the fastener standard, joint philosophy,
+and thickness rationalisation everything else reuses. Define — at interface level —
+the variable prime-mover drive bay (motor / pedal-bicycle / engine) and the new
+static winnowing screen, so their detailed CAD can follow as separate specs.
+The machine remains a mild-steel prototype designed from the start for
+repeatable batch production: bolted joints, standard stock, standard fasteners,
+laser-cut flat patterns.
+
+## User Stories
+
+1. As the owner, I want end covers bolted to welded drum end rings, so that the
+   drum can be opened for cleaning and seal replacement without cutting welds.
+2. As the owner, I want the shaft supported by bought standard 50 mm pillow-block
+   units, so that bearings are replaceable spares instead of bespoke fabrications.
+3. As a fabricator, I want every bolted joint modelled with its holes, so that
+   parts arrive from cutting/drilling already fitting together.
+4. As a fabricator, I want standard stock thicknesses only, so that I can buy
+   sheet/plate without special orders.
+5. As a fabricator, I want DXF laser-cut outlines for flat parts, so that panels
+   and covers can be cut directly from the CAD.
+6. As a maintainer, I want one metric fastener assortment (M6/M8/M12/M16 where
+   bought units require it), so that a single toolbox services the whole machine.
+7. As the owner, I want the same witnesses on every joint — flange, bolt circle,
+   hole size — so that the second, tenth, and hundredth machine assemble identically.
+8. As the owner (batch preparation), I want removable assemblies bolted and only
+   permanent structure welded, so that production assembly is repeatable and
+   serviceable.
+9. As an operator in a pedal-powered setting, I want a bicycle-drivetrain variant
+   that docks onto the same shaft interface, so that the thresher works without grid power.
+10. As an operator with an engine, I want a gasoline/diesel variant on the same
+    drive interface, so that prime mover choice does not redesign the machine.
+11. As an operator with grid power, I want the existing electric motor variant
+    retained and refined, so that the current design remains the baseline.
+12. As a user cleaning threshed mung beans, I want a winnowing screen that lets
+    beans fall through while airflow carries husks to the cyclone, so that the
+    output needs less hand sorting.
+13. As a maintainer, I want the winnowing screen removable without tools beyond
+    the standard fasteners, so that blinding/debris can be cleared quickly.
+14. As a fabricator, I want materials specified per part (mild steel, machined
+    shaft steel, PTFE seals, bought bearings/motor), so that purchasing is unambiguous.
+15. As the owner, I want every geometry change from detailing tracked against the
+    golden geometry baseline, so that intentional changes are reviewed and
+    accidental drift fails the gate.
+
+## Implementation Decisions
+
+- **Build target:** one-off mild-steel prototype, explicitly prepared for future
+  small-batch production (repeatable bolted joints, standard stock/fasteners;
+  stainless/food-grade materials deferred to the batch phase).
+- **Processes:** laser/plasma cutting, MIG welding, and lathe work available; no
+  brake press — sheet parts are flat laser-cut panels joined at welded/bolted
+  seams and flanges, not bent sheet.
+- **Joint philosophy:** bolted flanged joints for all removable assemblies
+  (covers, walls, hood, funnel, cyclone top/blower mount, winnowing screen);
+  welding only for permanent structure (frame, drum/cyclone body seams, motor
+  bracket, end rings).
+- **Fastener standard:** ISO coarse metric, zinc-plated — M6 sheet panels,
+  M8 covers/mounts, M12 bearing/motor fixings, plus M16 where bought UCP210
+  units require it (their Ø20 mounting slots). No special fasteners.
+- **Thickness rationalisation (intentional geometry changes, golden deltas
+  explained per commit):** funnel/hood/cyclone/baffles 3 mm sheet, drum shell
+  2 mm perforated sheet (unchanged), walls and exit chute 10 mm plate → 3 mm
+  sheet panels with flanges/stiffeners, end covers and deck 30 mm → 20 mm plate.
+- **Pilot subsystem (detailed first):** drum end covers + shaft bearings.
+  - Welded flat-bar end rings become the bolting flange at each drum end
+    (the 2 mm shell alone cannot take cover bolts).
+  - Covers bolt to the rings with 8× M8 on a Ø460 bolt circle, 20 mm plate,
+    Ø55 seal bore retained.
+  - Bearings are bought standard units for a 50 mm shaft — **UCP210** class
+    (correcting the Q12 shorthand: UCP207 is the 35 mm size). Reference envelope:
+    centre height 57.2 mm, base 206 × 60 mm, bolt-hole spacing 159 mm,
+    Ø20 slots for M16 bolts, overall height 114 mm.
+  - **Footprint constraint to resolve in pilot design:** a 206 mm UCP210 base
+    centred at the current bearing positions overhangs the frame ends and its
+    bolt holes do not land on the existing single resting bars. Proposed: move
+    bearing centres outboard and weld outrigger foot plates to the frame sides,
+    with support under both bolt holes per unit. (Alternative considered:
+    fabricated narrow housings around bought UC210 inserts — rejected unless
+    outrigger plates prove impractical, to keep bearings fully standard spares.)
+  - Centre-height change 60 → 57.2 mm shifts the resting-bar height derived
+    from it; frame resting bars and bearing positions update together through
+    config, with the gate quantifying every delta.
+- **Variable prime mover (interface defined now, variants detailed later):**
+  one common right-side drive bay — the drum shaft stub carries the Ø300 driven
+  pulley (belt) or an interchangeable sprocket (chain) coaxially; each prime
+  mover (electric motor, pedal/bicycle-sprocket, gasoline/diesel engine) docks
+  via an adapter plate to the same frame pattern, aligns to the same
+  belt/chain plane, and keeps slotted tensioning. Phase 7 details the motor
+  variant fully; pedal/bike and engine adapters are interface-defined here and
+  CAD-detailed in follow-on specs. (Sizing note from research: literature drum
+  speeds for comparable threshers span roughly 300–700 rpm depending on
+  mechanism; the existing Ø75→Ø300 drive implies ≈360 rpm from a 4-pole motor.
+  Variant ratios to be sized in their specs, not assumed here.)
+- **Winnowing screen (new component, interface defined now):** removable framed
+  inclined mesh panel spanning the exit-chute outlet in the aspirator airflow —
+  beans pass through, husks are carried to the Ø200 duct — M6 bolted, static
+  (gravity) in v1, oscillation deferred unless testing shows blinding.
+  Starting aperture from research: mung beans ≈3–5 mm; pre-screen apertures of
+  6–7 mm (beans pass, large pod/straw retained or carried over) are the
+  conventional starting point — confirm by test sample before freezing.
+  Detailed CAD follows the pilot as its own spec.
+- **DXF deliverables:** laser-cut outlines for flat parts (pilot covers first,
+  then walls/funnel/exit panels). Drum-shell flat pattern with perforations is
+  deferred until the rolling method is decided.
+- **Materials:** mild steel throughout (frame, panels, drum, covers), machined
+  MS/EN8 shaft, PTFE rotary seals, bought bearings/motor/blower electrics;
+  primer+paint exterior, bare/oiled bean-contact interiors for the prototype.
+- **BOM:** follows detailing (Phase 7d) — angle cut list, sheet areas, standard
+  parts with quantities — generated from the registry/config once pilot joints freeze.
+
+## Testing Decisions
+
+- **One seam:** the existing geometry gate (`tests/check_geometry.py` through the
+  assembly registry) is the test surface — it already asserts validity, volume/
+  bbox vs the golden file, interface fits (shaft/bore/seal, pulley Ø, deck
+  contiguity), and static config integrity. Detailing work is verified there,
+  not by new per-builder unit tests.
+- Golden regeneration (`--update-golden`) only for intentional detailing changes,
+  with per-part deltas explained in the commit message; the gate must go red
+  before and green after each pilot step.
+- Pilot-specific external checks: cover bolt circle actually lands on the end
+  rings (hole positions vs ring geometry), UCP210 envelope/bore fits the shaft
+  and foot plates (centres, height, bolt-hole support), DXF outlines match the
+  modeled plate profiles (hole count/positions sampled).
+- Visual fit check in FreeCAD after each subsystem (live watcher), as today.
+
+## Out of Scope
+
+- Detailed CAD for pedal/bicycle and engine prime-mover variants (interface only).
+- Drum-shell flat pattern and rolling method decision.
+- Winnowing-screen detailed CAD and any oscillation drive (placement/interface only).
+- Stainless/food-grade materials, surface-treatment certification, batch tooling.
+- Simulation (airflow, stress, shaft dynamics) unless a specific question arises.
+- Electrical selection (motor rating/speed) beyond the existing placeholder motor.
+
+## Further Notes
+
+- Decisions Q1–Q13 were taken in grilling rounds on 2026-12-13; Q12's "UCP207"
+  shorthand is corrected to the 50 mm UCP210 class above (owner to confirm at
+  spec approval).
+- The pilot's main open design item is the UCP210 mounting footprint
+  (outrigger foot plates + relocated bearing centres) — the spec proposes the
+  outrigger approach; approval of this spec approves that direction.
+- Every geometry delta from thickness rationalisation (walls/exit 10→3 mm,
+  covers/deck 30→20 mm, bearing centre height 60→57.2 mm, end rings added)
+  will show up as an explained golden-file delta, part by part.
