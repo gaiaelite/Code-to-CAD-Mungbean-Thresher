@@ -200,6 +200,81 @@ def export_screen_mesh_dxf(path):
     return len(holes)
 
 
+def export_drum_shell_dxf(path):
+    # Developed drum shell blank: circumference x axial length (u=0 at the
+    # bottom of the drum, u=pi*R at the top). Ø6 holes, 10 mm staggered pitch,
+    # skipped where the square top chute opens through the shell
+    # (axial 125..625 mm and within 80 deg of the top).
+    doc, msp = _new_doc()
+    r = cfg.CYL_DIA / 2.0
+    circ = math.pi * cfg.CYL_DIA
+    _rect(msp, circ, cfg.CYL_LEN)
+    # _rect centres at origin; shift pattern logic below is centre-based.
+    pitch = 10.0
+    hole_r = 3.0
+    u_top = math.pi * r
+    skip_half_width = math.radians(80.0) * r
+    count = 0
+    row = 0
+    v = -cfg.CYL_LEN / 2.0 + pitch / 2.0
+    while v < cfg.CYL_LEN / 2.0:
+        u_offset = (pitch / 2.0) if row % 2 else 0.0
+        u = -circ / 2.0 + pitch / 2.0 + u_offset
+        while u < circ / 2.0 - pitch / 4.0:
+            # u in [0, circ) from bottom, for the chute-skip test
+            u_from_bottom = u + circ / 2.0
+            axial_from_start = v + cfg.CYL_LEN / 2.0
+            in_chute_axial = 125.0 <= axial_from_start <= 625.0
+            near_top = abs(u_from_bottom - u_top) <= skip_half_width
+            if not (in_chute_axial and near_top):
+                _circle(msp, u, v, hole_r)
+                count += 1
+            u += pitch
+        v += pitch
+        row += 1
+    doc.saveas(path)
+    return count
+
+
+def export_end_ring_dxf(path):
+    # Drum end-ring flange (qty 2): Ø540/Ø480 ring, 8x Ø9 on PCD510
+    doc, msp = _new_doc()
+    _circle(msp, 0, 0, cfg.END_RING_OD / 2.0)
+    _circle(msp, 0, 0, cfg.END_RING_ID / 2.0)
+    for i in range(cfg.COVER_BOLT_COUNT):
+        ang = math.radians(22.5 + 360.0 * i / cfg.COVER_BOLT_COUNT)
+        _circle(
+            msp,
+            (cfg.COVER_BOLT_PCD / 2.0) * math.cos(ang),
+            (cfg.COVER_BOLT_PCD / 2.0) * math.sin(ang),
+            cfg.COVER_BOLT_HOLE_DIA / 2.0,
+        )
+    doc.saveas(path)
+    return 2 + cfg.COVER_BOLT_COUNT
+
+
+def export_chute_panels_dxf(side_path, end_path):
+    # Square top-chute panels (qty 2 each): side panels are flat rectangles;
+    # end panels have an arched bottom edge following the drum shell (R250)
+    chute_h = cfg.TOP_SURFACE_Z - cfg.CYL_CENTER_Z
+    doc, msp = _new_doc()
+    msp.add_lwpolyline(
+        [(0, 0), (cfg.CHUTE_W, 0), (cfg.CHUTE_W, chute_h), (0, chute_h)],
+        close=True, dxfattribs={"layer": "profile"},
+    )
+    doc.saveas(side_path)
+
+    doc, msp = _new_doc()
+    pts = []
+    for i in range(21):
+        x = cfg.CHUTE_W * i / 20.0
+        z = math.sqrt(max(0.0, (cfg.CYL_DIA / 2.0) ** 2 - (x - cfg.CHUTE_W / 2.0) ** 2))
+        pts.append((x, z))
+    pts += [(cfg.CHUTE_W, chute_h), (0, chute_h)]
+    msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": "profile"})
+    doc.saveas(end_path)
+
+
 def export_all_dxf():
     repo_root = Path(__file__).resolve().parent.parent
     dxf_dir = repo_root / "dxf"
@@ -229,6 +304,23 @@ def export_all_dxf():
         detail = f" + {extra} holes" if extra else ""
         print(f"[OK] {p} ({note}{detail})")
         paths.append(p)
+
+    drum_path = dxf_dir / "DrumShell_Perforated.dxf"
+    n = export_drum_shell_dxf(drum_path)
+    print(f"[OK] {drum_path} (developed 1571x750 blank + {n} x Ø6 holes, qty 1, roll to Ø500)")
+    paths.append(drum_path)
+
+    ring_path = dxf_dir / "DrumEndRing_540x480.dxf"
+    n = export_end_ring_dxf(ring_path)
+    print(f"[OK] {ring_path} (Ø540/480 ring + 8 holes, qty 2)")
+    paths.append(ring_path)
+
+    chute_side = dxf_dir / "DrumChute_SidePanel.dxf"
+    chute_end = dxf_dir / "DrumChute_EndPanel.dxf"
+    export_chute_panels_dxf(chute_side, chute_end)
+    print(f"[OK] {chute_side} (500x270 rect, qty 2)")
+    print(f"[OK] {chute_end} (arched-bottom panel, qty 2)")
+    paths += [chute_side, chute_end]
 
     fb_path = dxf_dir / "ExitFunnel_FrontBackPanel.dxf"
     side_path = dxf_dir / "ExitFunnel_SidePanel.dxf"
