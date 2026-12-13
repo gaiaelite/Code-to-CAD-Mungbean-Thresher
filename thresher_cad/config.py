@@ -48,20 +48,23 @@ SPIKE_MARGIN = 75.0
 PULLEY_OD = 300.0
 PULLEY_THICK = 25.0
 
-# Pillow Block Bearings
-PB_X_POSITIONS = [50.0, 950.0]
-PB_CENTER_H = 60.0
-PB_BASE_LEN = 180.0
-PB_BASE_W = 54.0
-PB_BASE_THICK = 18.0
-PB_HOUSING_OD = 108.0
+# UCF210 Flange Bearings & End-Wall Reinforcement (Phase 7 pilot, option C)
+UCF_FLANGE_SIZE = 143.0
+UCF_FLANGE_THICK = 16.0
+UCF_BOLT_SPACING = 111.0   # Square pattern, M14 bolts in Ø16 holes
+UCF_BOLT_HOLE_DIA = 16.0
+UCF_HOUSING_OD = 115.0
+UCF_HOUSING_WIDTH = 39.5
+UCF_TOTAL_WIDTH = 54.6     # Flange back face to inner-ring front face
+UCF_INSERT_OD = 90.0       # UC210 insert outer diameter
+UCF_INSERT_WIDTH = 51.6    # UC210 insert width along shaft
+BEARING_PLATE_SIZE = 200.0    # Reinforcement plate on inner end-wall faces
+BEARING_PLATE_THICK = 10.0
 
 # ==========================================
 # DERIVED INTERFACE CONSTANTS (Do not edit)
 # ==========================================
 TOP_SURFACE_Z = H + TOP_THICK
-RESTING_BAR_TOP_Z = CYL_CENTER_Z - PB_CENTER_H
-RESTING_BAR_CENTER_Z = RESTING_BAR_TOP_Z - (T / 2.0)
 CYL_START_X = (L - CYL_LEN) / 2.0
 CYL_END_X = CYL_START_X + CYL_LEN
 SHAFT_R = SHAFT_DIA / 2.0

@@ -134,7 +134,7 @@ def build_motor_mount():
     motor_bracket = cq.Compound.makeCompound(parts)
 
     # 2. Motor / Engine Block + 75 mm Drive Pulley (aligned at X = 1057.5 mm)
-    pulley_x = cfg.L + 45.0
+    pulley_x = cfg.L + 60.0  # aligned with driven pulley plane (Phase 7 option C)
     pulley_thick = cfg.PULLEY_THICK
     drive_r = drive_pulley_od / 2.0
     motor_shaft_r = 12.0

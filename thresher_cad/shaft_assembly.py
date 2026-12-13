@@ -36,8 +36,9 @@ def build_shaft_assembly():
 
     spiked_shaft = cq.Compound.makeCompound(shaft_parts)
 
-    # Outside pulley
-    pulley_x = cfg.L + 45.0
+    # Outside pulley (starts clear of the right UCF210 bearing, which ends
+    # at X = L + UCF_TOTAL_WIDTH = 1054.6; belt plane follows in motor_mount)
+    pulley_x = cfg.L + 60.0
     pulley = (
         cq.Workplane("YZ")
         .circle(cfg.PULLEY_OD / 2.0)

@@ -39,24 +39,8 @@ def build_frame() -> cq.Compound:
                 )
             )
 
-    # 2. Bearing Resting Bars on Both Sides (top horizontal flange "+Z" for bearing base)
-    if hasattr(cfg, "CYL_CENTER_Z") and hasattr(cfg, "PB_CENTER_H"):
-        resting_bar_z = (cfg.CYL_CENTER_Z - cfg.PB_CENTER_H) - (T / 2.0)
-    else:
-        resting_bar_z = cfg.RESTING_BAR_CENTER_Z
-
-    for pb_x in cfg.PB_X_POSITIONS:
-        bars.append(
-            angle_beam(T, cfg.W - 2.0 * T, T, "Y", ("-", "+")).translate(
-                (pb_x, cfg.W / 2.0, resting_bar_z)
-            )
-        )
-        for y, y_dir in y_posts:
-            bars.append(
-                angle_beam(cfg.L - 2.0 * T, T, T, "X", (y_dir, "+")).translate(
-                    (cfg.L / 2.0, y, resting_bar_z)
-                )
-            )
+    # 2. (Bearing resting bars removed in Phase 7 pilot: UCF210 flange bearings
+    # mount directly on reinforced end walls - see bearings.py/external_walls.py.)
 
     # 3. Four Horizontal Perimeter Support Bars for Exit Chute at Z = 995 mm
     chute_support_z = cfg.CHUTE_SUPPORT_Z

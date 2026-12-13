@@ -63,7 +63,7 @@ PART_SPECS = (
              "darkslategray", (0.18, 0.31, 0.31, 1.0), "DrumEndCovers_2x"),
     PartSpec("shaft_seals", "RotaryShaftSeals_PTFE_55OD_50ID_2x", build_drum_assembly, 2,
              "magenta", (0.85, 0.15, 0.65, 1.0), "RotaryShaftSeals_2x"),
-    PartSpec("pillow_blocks", "PillowBlockBearings_2x", build_bearings, 0,
+    PartSpec("flange_bearings", "FlangeBearings_UCF210_2x", build_bearings, 0,
              "limegreen", (0.20, 0.80, 0.20, 1.0)),
     PartSpec("spiked_shaft", "SpikedShaft_50mm_1250Long", build_shaft_assembly, 0,
              "goldenrod", (0.85, 0.65, 0.13, 1.0), "SpikedRotorShaft"),
