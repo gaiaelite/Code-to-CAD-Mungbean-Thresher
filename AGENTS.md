@@ -31,7 +31,7 @@ working in this repo; follow it before exploring from scratch.
 |---|---|---|
 | `frame.py` | `build_frame()` | `SquareTubeFrame_WithBrackets` |
 | `surface_top.py` | `build_surface_top()` | `SurfaceTop_Punched` |
-| `drum.py` | `build_drum_assembly()` | `DrumWithSquarePassage`, `EndCovers_30mm_55Bore_2x`, `RotaryShaftSeals_PTFE_55OD_50ID_2x` |
+| `drum.py` | `build_drum_assembly()` | `DrumWithSquarePassage`, `EndCovers_20mm_55Bore_2x`, `RotaryShaftSeals_PTFE_55OD_50ID_2x` |
 | `bearings.py` | `build_bearings()` | `PillowBlockBearings_2x` |
 | `shaft_assembly.py` | `build_shaft_assembly()` | `SpikedShaft_50mm_1250Long`, `Pulley_300mmOD_Outside` |
 | `funnel.py` | `build_funnel()` | `SquareFunnel_500to700` |
