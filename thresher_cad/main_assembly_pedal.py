@@ -3,8 +3,9 @@
 Operating configuration: the registry machine without the motor trio
 (motor bracket/unit/V-belt), without the driven pulley (replaced by the
 pedal cog) and without the transport carriage (machine rests on the floor
-on its frame posts, pedal stand feet on the floor). The pedal drive parts
-from pedal_drive.py are appended in their place: 14 base + 4 pedal = 18 parts.
+on its frame posts, bicycle trainer feet on the floor), and with the slim
+frame (no motor protrusion). The two-stage pedal drive parts from
+pedal_drive.py are appended in their place: 14 base + 6 pedal = 20 parts.
 
 Pushes BREPs to freecad_live_pedal/ (separate from the main freecad_live/
 staging) and shows the assembly in the OCP VS Code viewer if active.
@@ -23,9 +24,11 @@ _EXCLUDE = {
 
 _PEDAL_PARTS = [
     ("pedal_crankset", "PedalCrankset", "steelblue"),
-    ("pedal_stand", "PedalStand", "slategray"),
-    ("drum_sprocket", "DrumSprocket_12T", "crimson"),
+    ("bicycle_trainer", "BicycleTrainer", "slategray"),
+    ("rear_hub", "RearHubAssembly", "goldenrod"),
+    ("bike_chain", "BicycleChain", "black"),
     ("drive_chain", "PedalDriveChain", "black"),
+    ("drum_sprocket", "DrumSprocket_12T", "crimson"),
 ]
 
 

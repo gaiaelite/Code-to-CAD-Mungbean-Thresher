@@ -124,10 +124,16 @@ BLOWER_FLANGE_THICK = 6.0
 BLOWER_RAIL_XS = [440.0, 760.0]     # Frame support rails under blower base plate
 BLOWER_MOUNT_YS = [820.0, 1120.0]   # Blower base mounting-bolt Y positions (M8)
 
-# Pedal / Bicycle Drive Variant (Phase 7)
-PEDAL_CRANK_Y = 650.0      # Crank axle centre (global Y; axle along X at chain plane)
-PEDAL_CRANK_Z = 400.0
+# Pedal / Bicycle Drive Variant (Phase 7): detachable stationary-bike module,
+# two-stage chain drive (crank -> rear hub cluster -> output sprocket -> drum cog)
+PEDAL_BB_Y = 620.0         # Bottom-bracket (crank axle) centre, global Y
+PEDAL_BB_Z = 550.0
+PEDAL_HUB_Y = 1050.0       # Rear hub axle centre, global Y (430 mm behind BB)
+PEDAL_HUB_Z = 450.0
 PEDAL_CHAIN_RING_OD = 180.0  # 44T bicycle chainring nominal pitch diameter
+PEDAL_CHAIN_RING_TEETH = 44
+PEDAL_CLUSTER_TEETH = 16   # Rear-hub cluster cog driven by the bike chain
+PEDAL_OUTPUT_TEETH = 24    # Hub output sprocket driving the drum chain
 PEDAL_COG_OD = 56.0          # Drum-shaft cog (~12T with teeth envelope)
 PEDAL_CRANK_ARM = 170.0      # Standard bicycle crank arm length
 

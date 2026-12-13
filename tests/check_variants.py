@@ -58,15 +58,33 @@ def main():
           and abs(centre(pedal["drum_sprocket"], 2) - cfg.CYL_CENTER_Z) <= TOL,
           f"centre Y={centre(pedal['drum_sprocket'], 1):.1f} Z={centre(pedal['drum_sprocket'], 2):.1f}")
     chain_bb = pedal["drive_chain"].BoundingBox()
-    check("chain lies in the common drive plane (X 1082-1090)",
-          chain_bb.xmin >= 1080 and chain_bb.xmax <= 1092,
+    check("drive chain lies in the output plane (X 1098-1106)",
+          chain_bb.xmin >= 1096 and chain_bb.xmax <= 1108,
           f"X[{chain_bb.xmin:.0f},{chain_bb.xmax:.0f}]")
-    check("chain engages drum sprocket",
+    bike_chain_bb = pedal["bike_chain"].BoundingBox()
+    check("bike chain lies in the bike plane (X 1064-1072)",
+          bike_chain_bb.xmin >= 1062 and bike_chain_bb.xmax <= 1074,
+          f"X[{bike_chain_bb.xmin:.0f},{bike_chain_bb.xmax:.0f}]")
+    check("drive chain engages drum sprocket",
           pedal["drive_chain"].intersect(pedal["drum_sprocket"]).Volume() > 0)
-    check("chain engages chainring",
-          pedal["drive_chain"].intersect(pedal["pedal_crankset"]).Volume() > 0)
-    check("pedal stand clears crankset (bearings only)",
-          pedal["pedal_crankset"].intersect(pedal["pedal_stand"]).Volume() == 0)
+    check("drive chain engages rear-hub output sprocket",
+          pedal["drive_chain"].intersect(pedal["rear_hub"]).Volume() > 0)
+    check("bike chain engages chainring",
+          pedal["bike_chain"].intersect(pedal["pedal_crankset"]).Volume() > 0)
+    check("bike chain engages rear cluster cog",
+          pedal["bike_chain"].intersect(pedal["rear_hub"]).Volume() > 0)
+    check("rear hub coaxial with configured hub centre",
+          abs(centre(pedal["rear_hub"], 1) - cfg.PEDAL_HUB_Y) <= TOL
+          and abs(centre(pedal["rear_hub"], 2) - cfg.PEDAL_HUB_Z) <= TOL,
+          f"centre Y={centre(pedal['rear_hub'], 1):.1f} Z={centre(pedal['rear_hub'], 2):.1f}")
+    from frame import build_frame
+
+    slim_frame = build_frame(include_motor_mount=False)
+    check("bicycle trainer clears slim frame",
+          pedal["bicycle_trainer"].intersect(slim_frame).Volume() == 0)
+    ratio = (cfg.PEDAL_CHAIN_RING_TEETH / cfg.PEDAL_CLUSTER_TEETH) * (cfg.PEDAL_OUTPUT_TEETH / 12)
+    check("overall pedal ratio gives 300-500 rpm at 70 rpm cadence",
+          300 <= ratio * 70 <= 500, f"ratio {ratio:.2f}x -> {ratio * 70:.0f} rpm")
 
     print("Engine drive variant:")
     engine = build_engine_drive()
