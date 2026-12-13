@@ -67,8 +67,10 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
 
 1. **Plan interface impact first.** Most constants are interconnected (e.g. `CYL_DIA`,
    `CYL_CENTER_Z`, `SHAFT_DIA`, bores, Z-stack heights). Before editing, list every file
-   that references the changed constant — grep both `cfg.NAME` **and** the string `"NAME"`
-   (several builders use `getattr(cfg, "NAME", fallback)`; update stale fallbacks too).
+   that references the changed constant — grep `cfg.NAME`. Config access is direct
+   (`cfg.NAME`) only: `getattr(cfg, "NAME", fallback)` is banned and the gate's static
+   check enforces it, along with no undefined `cfg.*` and no unused constants
+   (allowlist: `SHAFT_DIA`, which derives `SHAFT_R` inside `config.py`).
 2. **Edit `config.py` + the one affected builder.** Preserve each `build_*()` return
    tuple/order and the canonical part names above. Builders return a mix of
    `cq.Workplane`, `cq.Compound`, and tuples — normalise with `.val()` when validating.
@@ -100,6 +102,8 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
   to write a golden file for invalid geometry.
 - `tests/baseline_geometry.json` is the frozen Phase 0 snapshot (historical); the golden
   file above is the living gate. Do not confuse them.
+- The gate's static config check runs first and fails fast (no geometry built): banned
+  `getattr(cfg, ...)`, undefined `cfg.*` references, and unused config constants.
 
 ## Known pitfalls
 
@@ -110,6 +114,10 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
   `DrivenPulley_150mm`. Geometry follows the config value; the names are stale. Report
   this mismatch — do not silently resize the pulley or rename parts (renames touch
   `assembly.py` PART_SPECS, `parts/` filenames, and the FreeCAD manifest).
+- `frame.py`'s resting-bar `hasattr` branch is intentional: it computes the bar centre
+  with the local angle-bar `T` (50), whereas `cfg.RESTING_BAR_CENTER_Z` derives from
+  `cfg.T` (10) — a 20 mm difference. Do not "simplify" it to the derived constant without
+  accepting that geometry change in the gate.
 - `ocp_vscode.show()` only runs under `__main__` (or inside a try/except in
   `main_assembly.py`). Headless code paths must not require the viewer on port 3939.
 - The drum's perforations (`HOLE_DIA`, `HOLE_PITCH` in `config.py`) dominate build time
