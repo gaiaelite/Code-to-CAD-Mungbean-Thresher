@@ -1,3 +1,5 @@
+import math
+
 import cadquery as cq
 import config as cfg
 
@@ -133,6 +135,33 @@ def build_cyclone_blower():
         .extrude(z_upper_plate_top - z_vortex_bot + 10.0)
     )
 
+    # Vortex-pipe top flange ring (Phase 7): bolted to the blower base plate
+    # with 6x M8 on PCD230. Bore matches the pipe inner diameter.
+    flange_pts = [
+        (
+            cyc_x + (cfg.BLOWER_FLANGE_PCD / 2.0) * math.cos(math.radians(60.0 * i)),
+            cyc_y + (cfg.BLOWER_FLANGE_PCD / 2.0) * math.sin(math.radians(60.0 * i)),
+        )
+        for i in range(6)
+    ]
+    vortex_flange = (
+        cq.Workplane("XY")
+        .workplane(offset=z_upper_plate_top - cfg.BLOWER_FLANGE_THICK)
+        .center(cyc_x, cyc_y)
+        .circle(cfg.BLOWER_FLANGE_PCD / 2.0 + 15.0)
+        .circle(duct_r_in)
+        .extrude(cfg.BLOWER_FLANGE_THICK)
+    )
+    for bx, by in flange_pts:
+        flange_hole = (
+            cq.Workplane("XY")
+            .workplane(offset=z_upper_plate_top - cfg.BLOWER_FLANGE_THICK - 2.0)
+            .center(bx, by)
+            .circle(cfg.COVER_BOLT_HOLE_DIA / 2.0)
+            .extrude(cfg.BLOWER_FLANGE_THICK + 4.0)
+        )
+        vortex_flange = vortex_flange.cut(flange_hole)
+
     # 6. Support Ears resting on top of the Z = 500 mm Bracket Arms (Z = 505 to 511 mm)
     z_low_arm_top = z_low_arm + (cfg.T / 2.0)         # 505.0 mm
     ear_thick = 6.0
@@ -165,6 +194,7 @@ def build_cyclone_blower():
         .union(inlet_duct)
         .cut(vortex_bore_cutter)
         .union(vortex_pipe)
+        .union(vortex_flange)
         .union(support_ears)
     )
 
@@ -183,6 +213,19 @@ def build_cyclone_blower():
         .extrude(plate_thick + 4.0)
     )
     blower_base = blower_base.cut(base_hole)
+    # Bolt holes: 6x M8 through to the vortex flange (same PCD/angles), plus
+    # 4x M8 down into the frame support rails (cfg.BLOWER_RAIL_XS / MOUNT_YS)
+    for bx, by in flange_pts + [
+        (rx, ry) for rx in cfg.BLOWER_RAIL_XS for ry in cfg.BLOWER_MOUNT_YS
+    ]:
+        mount_hole = (
+            cq.Workplane("XY")
+            .workplane(offset=z_upper_plate_top - 2.0)
+            .center(bx, by)
+            .circle(cfg.COVER_BOLT_HOLE_DIA / 2.0)
+            .extrude(plate_thick + 4.0)
+        )
+        blower_base = blower_base.cut(mount_hole)
 
     # Intake transition collar (Z = 1211 to 1261 mm)
     z_fan_bot = z_upper_plate_top + plate_thick + 50.0  # 1261.0 mm

@@ -119,6 +119,10 @@ CYCLONE_CYL_H = 280.0
 CYCLONE_CONE_H = 260.0
 CYCLONE_SPOUT_OD = 100.0
 CYCLONE_SPOUT_H = 50.0
+BLOWER_FLANGE_PCD = 230.0   # 6x M8 vortex-pipe top flange to blower base plate
+BLOWER_FLANGE_THICK = 6.0
+BLOWER_RAIL_XS = [440.0, 760.0]     # Frame support rails under blower base plate
+BLOWER_MOUNT_YS = [820.0, 1120.0]   # Blower base mounting-bolt Y positions (M8)
 
 # Motor Mount & Drive
 MOTOR_PLAT_X = 340.0

@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "ea0aa6473dc15b18b60560bcd303fb4725b4d2d0",
+  "source_commit_at_generation": "5a5fc9b0aa49ed74732ac51b7d40fba059019775",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -13,8 +13,8 @@
       "name": "SquareTubeFrame_WithBrackets",
       "builder": "frame.build_frame",
       "valid": true,
-      "solids": 32,
-      "volume_mm3": 11908250.0,
+      "solids": 34,
+      "volume_mm3": 12293000.0,
       "bbox_mm": {
         "min": [
           0.0,
@@ -339,7 +339,7 @@
       "builder": "cyclone_blower.build_cyclone_blower",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 3953330.944,
+      "volume_mm3": 4078808.525,
       "bbox_mm": {
         "min": [
           5.0,
@@ -364,7 +364,7 @@
       "builder": "cyclone_blower.build_cyclone_blower",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 19811601.273,
+      "volume_mm3": 19807797.532,
       "bbox_mm": {
         "min": [
           380.0,
