@@ -109,6 +109,15 @@
       ]
     },
     {
+      "name": "WinnowingScreen_500x200",
+      "file": "WinnowingScreen_500x200.brep",
+      "color": [
+        0.8039,
+        0.5216,
+        0.2471
+      ]
+    },
+    {
       "name": "CycloneSeparator_200mm",
       "file": "CycloneSeparator_200mm.brep",
       "color": [
