@@ -168,6 +168,23 @@ def variant_rows():
                  "unit_mass_kg": engine["drive_belt"].Volume() * RUBBER,
                  "total_mass_kg": engine["drive_belt"].Volume() * RUBBER, "finish": "-",
                  "notes": f"Pitch length ~{belt_pitch_length(cfg.W/2, cfg.CYL_CENTER_Z, cfg.PULLEY_OD/2, cfg.ENGINE_SHAFT_Y, cfg.ENGINE_SHAFT_Z, cfg.DRIVE_PULLEY_OD/2):.0f} mm (computed)"})
+    from carriage import build_carriage
+
+    carriage = build_carriage()
+    rows.append({"section": "Variant: carriage", "item": "Carriage subframe (rails, axle beam, drawbar, coupler)",
+                 "qty": 1, "material": "Mild steel", "stock_or_spec": "50x50x5 angle + coupler plate/socket",
+                 "unit_mass_kg": carriage["carriage_subframe"].Volume() * STEEL,
+                 "total_mass_kg": carriage["carriage_subframe"].Volume() * STEEL, "finish": "Paint",
+                 "notes": "Bolted saddle joints (4x M12 + spacer sleeves) to frame bottom beams; 50mm ball coupler"})
+    rows.append({"section": "Variant: carriage", "item": "Trailer wheels Ø560 (tyre/rim/hub)",
+                 "qty": 2, "material": "Rubber tyre, steel rim/hub", "stock_or_spec": "5.70-8 class trailer wheel, bought",
+                 "unit_mass_kg": None, "total_mass_kg": None, "finish": "-",
+                 "notes": "Select load rating >=350kg/wheel at purchase; envelope modeled"})
+    rows.append({"section": "Variant: carriage", "item": "Screw jack stands (x4)",
+                 "qty": 4, "material": "Mild steel", "stock_or_spec": "50mm tube + screw + foot pad (envelope modeled)",
+                 "unit_mass_kg": carriage["jack_stands"].Volume() / 4 * STEEL,
+                 "total_mass_kg": carriage["jack_stands"].Volume() * STEEL, "finish": "Paint",
+                 "notes": "Parked position modeled (feet on ground, tops at lifted frame posts); raise before towing"})
     return rows
 
 
