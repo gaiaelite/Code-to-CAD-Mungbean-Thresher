@@ -240,6 +240,19 @@ Mounts on two inclined rails welded inside the hood side walls
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
 
+## Amendment 16 — carriage integrated into engine assembly (2026-12-13)
+
+`main_assembly_engine.py` now includes the carriage trio (22 parts total),
+matching the main assembly. Measured fit: subframe and jack stands clear all
+engine parts (0 mm³), but the right trailer wheel (top at machine Z=210)
+intersects the low engine mount (332,515 mm³) and engine envelope
+(204,018 mm³) — the engine sits on ground-level extension rails on the same
+side as the wheel. Transport prerequisite: **remove the engine unit (and its
+slotted plate) from the mount before towing with the carriage fitted**; the
+rails/mounting plates remain on the frame. Raising the engine to a
+frame-side platform (like the motor) would remove the clash entirely and is
+the recommended follow-up if engine+carriage simultaneous fitting is wanted.
+
 ## Amendment 15 — stationary bike reversed (seat front side) (2026-12-13)
 
 Owner direction: reverse the bicycle module so the **seat is on the front
