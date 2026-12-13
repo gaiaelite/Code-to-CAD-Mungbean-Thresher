@@ -68,6 +68,41 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
 - `/check-geometry [module]` — read-only validation of one or all 17 shapes; no edits, no exports.
 - `/export-all [step|presentation|cutaway|views]` — regenerate STEP/GLB/SVG outputs sequentially.
 
+## Skill routing (Matt Pocock skills in `.agents/skills/`)
+
+Skills are the decision/diagnosis layer; the slash commands and gate above remain the
+execution layer. Route by trigger — do not invoke every skill on every task (small
+parameter tweaks go straight to `/preview` + gate):
+
+- **Decision or design intent is unclear** → `grilling`. Work the decision-tree frontier
+  in rounds with numbered questions and recommended answers; looking up facts is the
+  agent's job (sub-agent if needed), decisions are the owner's. Do not act until shared
+  understanding is confirmed.
+- **A term is fuzzy, overloaded, or newly resolved** → `domain-modeling`. Update
+  `GLOSSARY.md` inline at the moment a term resolves (create it lazily; glossary contains
+  no implementation details). Offer an ADR in `docs/adr/` only when all three hold:
+  hard to reverse, surprising without context, and a real trade-off was made.
+- **"Turn this into a spec"** → `to-spec`, *after* grilling has settled intent (to-spec
+  synthesises, it does not interview). Sketch test seams first and confirm them — here
+  the preferred seam is the single highest one, `tests/check_geometry.py`. If the issue
+  tracker/triage setup (`/setup-matt-pocock-skills`) is not configured, surface that
+  instead of inventing a tracker.
+- **Architecture friction / refactor hunt** (milestone-scale, follow git-log hot spots —
+  not per-task) → `improve-codebase-architecture`. It presents candidates only (visual
+  HTML report in temp, strength-rated); on a pick, continue with grilling +
+  domain-modeling. If diagnosing-bugs finds no correct test seam, feed that finding here.
+- **Any module/interface design or restructuring** → `codebase-design` vocabulary,
+  exactly: module, interface, depth, seam, adapter, leverage, locality. Apply the
+  deletion test; treat the interface as the test surface; one adapter is a hypothetical
+  seam, two make it real. Use its design-it-twice pattern to explore alternative
+  interfaces for a deepened module.
+- **Invalid solid, gate failure, wrong geometry, or slow build** → `diagnosing-bugs`.
+  No hypothesizing before a tight red-capable loop exists — here that is
+  `tests/check_geometry.py --keys <part>` (or `/preview` for viewer-only symptoms).
+  Then minimise, show 3–5 ranked falsifiable hypotheses before testing, probe one
+  variable at a time with tagged `[DEBUG-...]` logs, write the regression test at the
+  correct seam before the fix, and clean up instrumentation before declaring done.
+
 ## Rules for geometry changes
 
 1. **Plan interface impact first.** Most constants are interconnected (e.g. `CYL_DIA`,
