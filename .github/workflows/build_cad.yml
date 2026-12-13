@@ -11,7 +11,7 @@ permissions:
 jobs:
   build-step-files:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60  # perforated drum/screen make GLB tessellation + SVG hidden-line renders slow
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,7 +37,7 @@ jobs:
         run: python thresher_cad/export_step.py
       - name: Verify STEP outputs
         run: |
-          test "$(ls parts/*.step | wc -l)" -eq 17
+          test "$(ls parts/*.step | wc -l)" -eq 18
           test -s exports/MungbeanThresher_FullAssembly.step
           ls -lh parts/*.step exports/MungbeanThresher_FullAssembly.step
       - name: Upload Fabrication STEP Files
@@ -47,5 +47,29 @@ jobs:
           path: |
             parts/*.step
             exports/MungbeanThresher_FullAssembly.step
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build presentation exports (GLB + SVG)
+        env:
+          PYTHONPATH: thresher_cad
+        run: |
+          python thresher_cad/export_presentation_3d.py
+          python thresher_cad/export_cutaway_3d.py
+          python thresher_cad/render_views.py
+      - name: Verify presentation outputs
+        run: |
+          test -s exports/MungbeanThresher_3D_Presentation.glb
+          test -s exports/MungbeanThresher_Cutaway_3D.glb
+          test -s exports/MungbeanThresher_4View_Presentation.svg
+          test "$(ls exports/views/*.svg | wc -l)" -eq 4
+          ls -lh exports/*.glb exports/*.svg exports/views/*.svg
+      - name: Upload Presentation GLB/SVG Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: MungbeanThresher-Presentation-GLB-SVG
+          path: |
+            exports/*.glb
+            exports/*.svg
+            exports/views/*.svg
           if-no-files-found: error
           retention-days: 30
