@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "5a5fc9b0aa49ed74732ac51b7d40fba059019775",
+  "source_commit_at_generation": "e6ef6744dcbba51705e382558d436334c7196edb",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -314,7 +314,7 @@
       "builder": "winnowing_screen.build_winnowing_screen",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 245146.979,
+      "volume_mm3": 249355.952,
       "bbox_mm": {
         "min": [
           252.0,

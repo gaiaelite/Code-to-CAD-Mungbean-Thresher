@@ -59,17 +59,21 @@ def screen_mesh_holes():
     mesh_l = cfg.SCREEN_SLOPE_LEN - 2.0 * cfg.SCREEN_FRAME_W
     pitch = cfg.SCREEN_HOLE_PITCH
     row_dy = pitch * math.sin(math.radians(60.0))
+    # Centred, symmetric pattern; every hole circle stays >=2 mm inside the
+    # mesh edges (the original corner-origin loop let the top row break out).
+    edge_margin = 2.0
+    max_y = mesh_l / 2.0 - cfg.SCREEN_HOLE_DIA / 2.0 - edge_margin
+    max_x = mesh_w / 2.0 - cfg.SCREEN_HOLE_DIA / 2.0 - edge_margin
+    n_rows = int(2 * max_y / row_dy) + 1
     points = []
-    row = 0
-    y = -mesh_l / 2.0 + pitch / 2.0
-    while y < mesh_l / 2.0:
+    for row in range(n_rows):
+        y = (row - (n_rows - 1) / 2.0) * row_dy
         x_offset = (pitch / 2.0) if row % 2 else 0.0
-        x = -mesh_w / 2.0 + pitch / 2.0 + x_offset
-        while x < mesh_w / 2.0 - pitch / 4.0:
-            points.append((x, y))
-            x += pitch
-        y += row_dy
-        row += 1
+        n_cols = int(2 * max_x / pitch) + 1
+        for col in range(n_cols):
+            x = (col - (n_cols - 1) / 2.0) * pitch + x_offset
+            if abs(x) <= max_x:
+                points.append((x, y))
     return points
 
 
