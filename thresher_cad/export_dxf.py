@@ -1,4 +1,4 @@
-"""Phase 7 DXF flat-pattern exports for laser-cut plate parts.
+"""Phase 7 DXF flat-pattern exports for laser-cut plate/sheet parts.
 
 Writes clean 2D profiles (millimetres) for the pilot flat parts:
   dxf/EndCovers_20mm_55Bore_2x.dxf  one cover plate (qty 2), centre-origin:
@@ -6,6 +6,14 @@ Writes clean 2D profiles (millimetres) for the pilot flat parts:
   dxf/SurfaceTop_Punched.dxf        deck plate, corner-origin (matches CAD
                                     global X/Y): 1000x750 outline, 500x500
                                     cutout, 26 flange holes + 8 funnel holes
+  dxf/ExternalWalls_*.dxf           wall panels (front/back, side w/ bore),
+                                    flange rings, reinforcement plates
+  dxf/ExitFunnel_*.dxf              frustum trapezoids, baffle, bottom flange
+  dxf/WinnowingScreen_Mesh.dxf      perforated mesh infill (shared hole pattern)
+
+Panel files are centre-origin unless noted; quantities are in the filenames'
+printout / docs/bom.md. Trapezoid panels are per-panel blanks (butt-welded
+corners) derived from the loft dimensions in config.py.
 
 Cover bolt-hole angles (22.5 deg offset, 45 deg pitch) mirror drum.py.
 Deck hole positions come from cq_helpers (same source as the 3D builders),
@@ -19,7 +27,12 @@ import ezdxf
 from ezdxf import units
 
 import config as cfg
-from cq_helpers import rect_bolt_positions, rect_flange_bolt_positions
+from cq_helpers import (
+    exit_chute_offsets,
+    rect_bolt_positions,
+    rect_flange_bolt_positions,
+    screen_mesh_holes,
+)
 
 
 def _new_doc():
@@ -67,6 +80,126 @@ def export_deck_dxf(path: Path):
     return len(holes)
 
 
+def _rect(msp, w, h):
+    msp.add_lwpolyline(
+        [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)],
+        close=True, dxfattribs={"layer": "profile"},
+    )
+
+
+def _circle(msp, x, y, r):
+    msp.add_circle((x, y), radius=r, dxfattribs={"layer": "profile"})
+
+
+def _trapezoid(msp, bot_w, top_w, slant_h):
+    msp.add_lwpolyline(
+        [(-bot_w / 2, 0), (bot_w / 2, 0), (top_w / 2, slant_h), (-top_w / 2, slant_h)],
+        close=True, dxfattribs={"layer": "profile"},
+    )
+
+
+def export_walls_frontback_dxf(path):
+    # Front/back wall panel: corner-post notches leave X 10..990, top-bar
+    # notch leaves Z 1000..1490 (centred profile, qty 2)
+    doc, msp = _new_doc()
+    h = (cfg.H - cfg.T) - (cfg.CYL_CENTER_Z - cfg.CYL_DIA / 2.0)
+    _rect(msp, cfg.L - 20.0, h)
+    doc.saveas(path)
+    return 0
+
+
+def export_walls_side_dxf(path):
+    # Side wall panel (qty 2, mirrored): Y 10..740 x Z 1000..1490, Ø55 shaft
+    # bore + 4x Ø16 UCF bolt holes centred on the shaft (centred profile)
+    doc, msp = _new_doc()
+    h = (cfg.H - cfg.T) - (cfg.CYL_CENTER_Z - cfg.CYL_DIA / 2.0)
+    _rect(msp, cfg.W - 20.0, h)
+    _circle(msp, 0, 0, cfg.WALL_SHAFT_BORE_DIA / 2.0)
+    half = cfg.UCF_BOLT_SPACING / 2.0
+    for dy in (-half, half):
+        for dz in (-half, half):
+            _circle(msp, dy, dz, cfg.UCF_BOLT_HOLE_DIA / 2.0)
+    doc.saveas(path)
+    return 5
+
+
+def export_flange_ring_dxf(path):
+    # 1000x750 flange ring (floor: walls bottom/top + exit top, qty 3):
+    # outer 1000x750, inner 940x690, 26x Ø6.5 holes (centred profile)
+    doc, msp = _new_doc()
+    _rect(msp, cfg.L, cfg.W)
+    _rect(msp, cfg.L - 2 * cfg.SHEET_FLANGE_WIDTH, cfg.W - 2 * cfg.SHEET_FLANGE_WIDTH)
+    holes = rect_flange_bolt_positions()
+    for bx, by in holes:
+        _circle(msp, bx - cfg.L / 2.0, by - cfg.W / 2.0, cfg.FLANGE_BOLT_HOLE_DIA / 2.0)
+    doc.saveas(path)
+    return len(holes)
+
+
+def export_reinforcement_plate_dxf(path):
+    # Bearing reinforcement plate 200x200 (qty 2): Ø55 bore + 4x Ø16 holes
+    doc, msp = _new_doc()
+    _rect(msp, cfg.BEARING_PLATE_SIZE, cfg.BEARING_PLATE_SIZE)
+    _circle(msp, 0, 0, cfg.WALL_SHAFT_BORE_DIA / 2.0)
+    half = cfg.UCF_BOLT_SPACING / 2.0
+    for dy in (-half, half):
+        for dz in (-half, half):
+            _circle(msp, dy, dz, cfg.UCF_BOLT_HOLE_DIA / 2.0)
+    doc.saveas(path)
+    return 5
+
+
+def export_exit_panels_dxf(frontback_path, side_path):
+    doc, msp = _new_doc()
+    slant_fb = math.hypot(cfg.EXIT_CHUTE_H, (cfg.EXIT_CHUTE_TOP_OUT_Y - cfg.EXIT_CHUTE_BOT_Y) / 2.0)
+    _trapezoid(msp, cfg.EXIT_CHUTE_BOT_Y, cfg.EXIT_CHUTE_TOP_OUT_Y, slant_fb)
+    doc.saveas(frontback_path)
+    doc, msp = _new_doc()
+    slant_side = math.hypot(cfg.EXIT_CHUTE_H, (cfg.EXIT_CHUTE_TOP_OUT_X - cfg.EXIT_CHUTE_BOT_X) / 2.0)
+    _trapezoid(msp, cfg.EXIT_CHUTE_BOT_X, cfg.EXIT_CHUTE_TOP_OUT_X, slant_side)
+    doc.saveas(side_path)
+
+
+def export_exit_bottom_flange_dxf(path):
+    # Exit bottom flange ring matching hood top flange: outer 546x246,
+    # inner 496x196, 8x Ø6.5 on 523x223 pattern (centred profile)
+    doc, msp = _new_doc()
+    outer_w = cfg.ASPIRATOR_X + 2 * cfg.ASPIRATOR_THICK + 40.0
+    outer_h = cfg.ASPIRATOR_Y + 2 * cfg.ASPIRATOR_THICK + 40.0
+    _rect(msp, outer_w, outer_h)
+    _rect(msp, cfg.EXIT_CHUTE_BOT_X - 4.0, cfg.EXIT_CHUTE_BOT_Y - 4.0)
+    holes = rect_bolt_positions(0, 0, 523.0, 223.0)
+    for bx, by in holes:
+        _circle(msp, bx, by, cfg.FLANGE_BOLT_HOLE_DIA / 2.0)
+    doc.saveas(path)
+    return len(holes)
+
+
+def export_baffle_dxf(path):
+    # Internal baffle plate (qty 2, mirrored): trapezoid from bottom inner
+    # width to top inner width (shared offset solver), slant along the plate
+    _, _, _, top_in_y = exit_chute_offsets()
+    doc, msp = _new_doc()
+    slant = math.hypot(
+        cfg.EXIT_CHUTE_H, cfg.BAFFLE_LEFT_BOT_X - cfg.BAFFLE_LEFT_TOP_X
+    )
+    _trapezoid(msp, cfg.EXIT_CHUTE_BOT_Y, top_in_y, slant)
+    doc.saveas(path)
+
+
+def export_screen_mesh_dxf(path):
+    # Perforated mesh infill (centred): panel minus frame bars, shared hole pattern
+    doc, msp = _new_doc()
+    mesh_w = cfg.SCREEN_PANEL_W - 2 * cfg.SCREEN_FRAME_W
+    mesh_l = cfg.SCREEN_SLOPE_LEN - 2 * cfg.SCREEN_FRAME_W
+    _rect(msp, mesh_w, mesh_l)
+    holes = screen_mesh_holes()
+    for bx, by in holes:
+        _circle(msp, bx, by, cfg.SCREEN_HOLE_DIA / 2.0)
+    doc.saveas(path)
+    return len(holes)
+
+
 def export_all_dxf():
     repo_root = Path(__file__).resolve().parent.parent
     dxf_dir = repo_root / "dxf"
@@ -79,7 +212,31 @@ def export_all_dxf():
     deck_path = dxf_dir / "SurfaceTop_Punched.dxf"
     n = export_deck_dxf(deck_path)
     print(f"[OK] {deck_path} (outline + cutout + {n} holes)")
-    return cover_path, deck_path
+
+    panel_exports = [
+        ("ExternalWalls_FrontBackPanel.dxf", export_walls_frontback_dxf, "980x490 rect, qty 2"),
+        ("ExternalWalls_SidePanel.dxf", export_walls_side_dxf, "730x490 + bore + 4x Ø16, qty 2"),
+        ("FlangeRing_1000x750.dxf", export_flange_ring_dxf, "940x690 ring + 26 holes, qty 3"),
+        ("BearingReinforcementPlate.dxf", export_reinforcement_plate_dxf, "200x200 + bore + 4x Ø16, qty 2"),
+        ("ExitFunnel_BottomFlange.dxf", export_exit_bottom_flange_dxf, "496x196 ring + 8 holes, qty 1"),
+        ("ExitFunnel_Baffle.dxf", export_baffle_dxf, "trapezoid baffle, qty 2"),
+        ("WinnowingScreen_Mesh.dxf", export_screen_mesh_dxf, "perforated mesh infill, qty 1"),
+    ]
+    paths = [cover_path, deck_path]
+    for filename, fn, note in panel_exports:
+        p = dxf_dir / filename
+        extra = fn(p)
+        detail = f" + {extra} holes" if extra else ""
+        print(f"[OK] {p} ({note}{detail})")
+        paths.append(p)
+
+    fb_path = dxf_dir / "ExitFunnel_FrontBackPanel.dxf"
+    side_path = dxf_dir / "ExitFunnel_SidePanel.dxf"
+    export_exit_panels_dxf(fb_path, side_path)
+    print(f"[OK] {fb_path} (trapezoid 200->750, qty 2)")
+    print(f"[OK] {side_path} (trapezoid 500->1000, qty 2)")
+    paths += [fb_path, side_path]
+    return paths
 
 
 if __name__ == "__main__":
