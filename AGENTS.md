@@ -13,6 +13,11 @@ working in this repo; follow it before exploring from scratch.
   `__init__.py`; imports are flat (`import config as cfg`), so run scripts by path
   (`python thresher_cad/frame.py`) or put `thresher_cad/` on `PYTHONPATH`. Do not convert
   to a package without updating every import, exporter, command, and CI together.
+  Package conversion is deliberately deferred: the flat layout works at this size, and
+  the churn/risk is only justified if the module count or external consumers grow.
+- `thresher_cad/cq_helpers.py` — shared helpers (`angle_beam`, `to_shape`/`to_shapes`).
+  Do not copy helper implementations into builders; import from here. Builders return
+  `cq.Shape` objects (or tuples thereof).
 - `parts/*.step`, `exports/*` (STEP/GLB/SVG), `thresher_cad/freecad_live/*.brep` +
   `manifest.json`, and `live_preview.brep` are **generated outputs — never edit them by
   hand**. Regenerate them from code (see Commands).
@@ -72,8 +77,8 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
    check enforces it, along with no undefined `cfg.*` and no unused constants
    (allowlist: `SHAFT_DIA`, which derives `SHAFT_R` inside `config.py`).
 2. **Edit `config.py` + the one affected builder.** Preserve each `build_*()` return
-   tuple/order and the canonical part names above. Builders return a mix of
-   `cq.Workplane`, `cq.Compound`, and tuples — normalise with `.val()` when validating.
+   tuple/order and the canonical part names above. Builders return `cq.Shape` objects
+   (or tuples thereof); `cq_helpers.to_shapes()` normalises defensively if needed.
 3. **Verify numerically, every time:** shape is valid, volume > 0, bounding box sane.
    A script that merely exits 0 is not proof of correct geometry.
 4. **Then verify visually** in the OCP VS Code viewer or FreeCAD, and run
@@ -107,9 +112,10 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
 
 ## Known pitfalls
 
-- `frame.py` has two `__main__` blocks; the second writes `live_preview.brep` to a
-  hard-coded absolute Windows path. Prefer import-and-validate over script mode in
-  headless/CI contexts, and do not copy that absolute-path pattern into new code.
+- `live_preview.brep` at the repo root is a legacy artifact: `frame.py` no longer writes
+  it (its hard-coded absolute-path export was removed in Phase 6). For previews use
+  module `__main__` viewer blocks or `main_assembly.py` → `freecad_live/`. Prefer
+  import-and-validate over script mode in headless/CI contexts.
 - Pulley names match geometry: `PULLEY_OD = 300` (Ø300; owner decision A in Phase 5,
   renamed from stale 150mm names — geometry unchanged). Do not rename or resize the
   pulley without updating `assembly.py` PART_SPECS, `parts/` filenames, and the
