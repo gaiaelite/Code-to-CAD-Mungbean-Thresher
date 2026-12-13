@@ -1,9 +1,9 @@
 """Phase 0 baseline generator (read-only w.r.t. geometry).
 
-Builds every part in memory via the 11 builder modules, records per-part
-validity / solids / volume / bounding box, the config interface values, and
-the part-name lists used by main_assembly.py and the STEP/GLB exporters
-(canonical vs. presentation/cutaway aliases). Writes:
+Builds every part in memory via the assembly registry (PART_SPECS, grouped
+by builder), records per-part validity / solids / volume / bounding box, the
+config interface values, and the registry name profiles (canonical vs.
+presentation/cutaway aliases). Writes:
   tests/baseline_geometry.json  (machine-readable snapshot)
   tests/baseline_geometry.md    (human-readable table)
 
@@ -13,8 +13,6 @@ freecad_live/. Run from the repo root:
 """
 
 import argparse
-import ast
-import importlib
 import importlib.metadata
 import json
 import pathlib
@@ -28,24 +26,10 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 THRESHER_DIR = REPO_ROOT / "thresher_cad"
 sys.path.insert(0, str(THRESHER_DIR))
 
-import cadquery as cq  # noqa: E402
 import config as cfg  # noqa: E402
+from assembly import PART_SPECS, assembly_entries, to_shapes  # noqa: E402
 
-# Builder order and expected return counts. Flattened shapes are paired, in
-# order, with the canonical names parsed from main_assembly.py (17 total).
-BUILDERS = [
-    ("frame", "build_frame", 1),
-    ("surface_top", "build_surface_top", 1),
-    ("drum", "build_drum_assembly", 3),
-    ("bearings", "build_bearings", 1),
-    ("shaft_assembly", "build_shaft_assembly", 2),
-    ("funnel", "build_funnel", 1),
-    ("exit_funnel", "build_exit_funnel", 1),
-    ("external_walls", "build_external_walls", 1),
-    ("aspirator_hood", "build_aspirator_hood", 1),
-    ("cyclone_blower", "build_cyclone_blower", 2),
-    ("motor_mount", "build_motor_mount", 3),
-]
+# Builder groups are derived from PART_SPECS in main() (11 builders, 17 parts).
 
 INTERFACE_CONSTANTS = [
     "L", "W", "H", "TOP_THICK", "TOP_SURFACE_Z",
@@ -57,34 +41,6 @@ INTERFACE_CONSTANTS = [
     "EXIT_CHUTE_TOP_OUT_X", "EXIT_CHUTE_TOP_OUT_Y", "EXIT_CHUTE_BOT_X", "EXIT_CHUTE_BOT_Y",
     "BLOWER_DUCT_OD", "CYCLONE_OD",
 ]
-
-
-def to_shape(obj):
-    return obj.val() if isinstance(obj, cq.Workplane) else obj
-
-
-def to_shapes(result):
-    if isinstance(result, tuple):
-        return [to_shape(o) for o in result]
-    return [to_shape(result)]
-
-
-def extract_name_list(path):
-    """Largest list-of-tuples in a file whose 2nd element is a string literal."""
-    tree = ast.parse(path.read_text(encoding="utf-8"))
-    best = []
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.List):
-            continue
-        names = []
-        for elt in node.elts:
-            if isinstance(elt, ast.Tuple) and len(elt.elts) >= 2:
-                second = elt.elts[1]
-                if isinstance(second, ast.Constant) and isinstance(second.value, str):
-                    names.append(second.value)
-        if len(names) > len(best):
-            best = names
-    return best
 
 
 def r3(x):
@@ -124,41 +80,48 @@ def main():
 
     started = time.time()
 
-    canonical = extract_name_list(THRESHER_DIR / "main_assembly.py")
-    step_names = extract_name_list(THRESHER_DIR / "export_step.py")
-    presentation_names = extract_name_list(THRESHER_DIR / "export_presentation_3d.py")
-    cutaway_names = extract_name_list(THRESHER_DIR / "export_cutaway_3d.py")
+    # Name profiles from the registry (dummy shapes; only names are read).
+    dummy = {spec.key: None for spec in PART_SPECS}
+    canonical = [e.name for e in assembly_entries("canonical", parts=dummy)]
+    step_names = list(canonical)  # export_step consumes the canonical profile
+    presentation_names = [e.name for e in assembly_entries("presentation", parts=dummy)]
+    cutaway_names = [e.name for e in assembly_entries("cutaway", parts=dummy)]
+
+    # Group specs by builder (preserving registry order) so each builder is
+    # called once and one failing builder does not stop the others.
+    builder_groups = []
+    for spec in PART_SPECS:
+        if builder_groups and builder_groups[-1][0] is spec.builder:
+            builder_groups[-1][1].append(spec)
+        else:
+            builder_groups.append((spec.builder, [spec]))
 
     parts = []
     builder_errors = []
-    shape_cursor = 0
-    for module_name, fn_name, expected_count in BUILDERS:
+    for builder_fn, group_specs in builder_groups:
         t0 = time.time()
+        label = f"{builder_fn.__module__}.{builder_fn.__name__}"
         try:
-            module = importlib.import_module(module_name)
-            shapes = to_shapes(getattr(module, fn_name)())
+            shapes = to_shapes(builder_fn())
         except Exception:
             builder_errors.append({
-                "module": module_name,
-                "function": fn_name,
+                "module": builder_fn.__module__,
+                "function": builder_fn.__name__,
                 "error": traceback.format_exc(limit=8),
             })
-            print(f"ERROR {module_name}.{fn_name} failed (recorded, continuing)")
+            print(f"ERROR {label} failed (recorded, continuing)")
             continue
-        if len(shapes) != expected_count:
+        if len(shapes) != len(group_specs):
             builder_errors.append({
-                "module": module_name,
-                "function": fn_name,
-                "error": f"return count mismatch: expected {expected_count}, got {len(shapes)}",
+                "module": builder_fn.__module__,
+                "function": builder_fn.__name__,
+                "error": f"return count mismatch: expected {len(group_specs)}, got {len(shapes)}",
             })
-        for shape in shapes:
-            idx = shape_cursor
-            name = canonical[idx] if idx < len(canonical) else f"unnamed_{idx}"
-            record = shape_record(name, shape)
-            record["builder"] = f"{module_name}.{fn_name}"
+        for spec, shape in zip(group_specs, shapes):
+            record = shape_record(spec.name, shape)
+            record["builder"] = label
             parts.append(record)
-            shape_cursor += 1
-        print(f"built {module_name}.{fn_name}: {len(shapes)} shape(s) in {time.time() - t0:.1f}s")
+        print(f"built {label}: {len(shapes)} shape(s) in {time.time() - t0:.1f}s")
 
     if parts:
         envelope_min = [min(p["bbox_mm"]["min"][i] for p in parts) for i in range(3)]
@@ -182,8 +145,8 @@ def main():
         "units": "mm",
         "elapsed_seconds": r3(time.time() - started),
         "counts": {
-            "builders": len(BUILDERS),
-            "expected_parts": sum(c for _, _, c in BUILDERS),
+            "builders": len(builder_groups),
+            "expected_parts": len(PART_SPECS),
             "recorded_parts": len(parts),
             "valid_parts": sum(1 for p in parts if p["valid"]),
             "invalid_parts": [p["name"] for p in parts if not p["valid"]],
@@ -203,8 +166,8 @@ def main():
             "cutaway_aliases": cutaway_names,
             "cutaway_diffs_vs_canonical": alias_diff(cutaway_names),
             "render_views": {
-                "mode": "positional_shapes_no_names",
-                "note": "render_views.py assembles 17 shapes in builder order with no part names (shapes list).",
+                "mode": "registry_shapes_no_names",
+                "note": "render_views.py consumes build_parts().values() in registry order with no part names.",
             },
         },
         "builder_errors": builder_errors,
