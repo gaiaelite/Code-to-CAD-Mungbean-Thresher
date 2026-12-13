@@ -43,15 +43,13 @@ SPIKE_MARGIN = 75.0
 PULLEY_OD = 300.0
 PULLEY_THICK = 25.0
 
-# Pillow Blocks & Drop Prisms
+# Pillow Block Bearings
 PB_X_POSITIONS = [50.0, 950.0]
 PB_CENTER_H = 60.0
 PB_BASE_LEN = 180.0
 PB_BASE_W = 54.0
 PB_BASE_THICK = 18.0
 PB_HOUSING_OD = 108.0
-PB_DROP_LEN = 300.0
-PB_DROP_THICK = 10.0
 
 # ==========================================
 # DERIVED INTERFACE CONSTANTS (Do not edit)
