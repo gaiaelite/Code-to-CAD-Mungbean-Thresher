@@ -240,6 +240,22 @@ Mounts on two inclined rails welded inside the hood side walls
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
 
+## Amendment 12 — carriage integrated into main assembly (2026-12-13)
+
+The transport carriage (Amendment 11) is now part of the main assembly as
+three registry parts — `CarriageSubframe`, `TrailerWheels_560_2x`,
+`JackStands_4x` — taking the assembly to **21 parts / 13 builders**.
+`build_carriage()` now returns machine coordinates (geometry built in ground
+coordinates, translated −350 so the subframe docks under the unlifted frame
+at Z=0 and wheels/jacks extend to Z=−350), and `cq_helpers.to_shapes()`
+handles dict returns so one builder can register three parts. Consequences:
+main_assembly/FreeCAD manifest, STEP exports and CI counts (18→21) include
+the carriage; the geometry gate covers it (golden records added), and
+`check_variants.py` re-verifies it in machine coordinates (zero intersection
+vs frame, saddle-hole alignment, tongue-weight band). BOM carriage rows moved
+from the variant section to main bought/fabricated rows (massed total now
+≈512 kg excl. wheel/motor/blower bought masses).
+
 ## Amendment 11 — transport carriage (2026-12-13, grilling Q15–Q17)
 
 Detachable two-wheel carriage, front-towed (-Y), rigid axle, bolted subframe

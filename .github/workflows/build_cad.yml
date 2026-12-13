@@ -37,7 +37,7 @@ jobs:
         run: python thresher_cad/export_step.py
       - name: Verify STEP outputs
         run: |
-          test "$(ls parts/*.step | wc -l)" -eq 18
+          test "$(ls parts/*.step | wc -l)" -eq 21
           test -s exports/MungbeanThresher_FullAssembly.step
           ls -lh parts/*.step exports/MungbeanThresher_FullAssembly.step
       - name: Upload Fabrication STEP Files

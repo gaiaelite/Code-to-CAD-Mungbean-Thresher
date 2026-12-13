@@ -23,8 +23,9 @@ working in this repo; follow it before exploring from scratch.
   (interchangeable with the motor mount, never built into the main assembly).
   Verified by `tests/check_variants.py` (local + CI), which asserts validity, drive-plane
   alignment, and chain/belt engagement through the variant interfaces only.
-  `thresher_cad/carriage.py` is the same pattern for the detachable transport
-  carriage (ground coordinates, machine lifted +350; verified in check_variants).
+  `thresher_cad/carriage.py` began as the same standalone pattern for the detachable
+  transport carriage and was later integrated into the registry/main assembly
+  (machine coordinates: ground at Z=-350, verified in check_variants + gate).
 - `parts/*.step`, `exports/*` (STEP/GLB/SVG), `thresher_cad/freecad_live/*.brep` +
   `manifest.json`, and `live_preview.brep` are **generated outputs — never edit them by
   hand**. Regenerate them from code (see Commands).
@@ -48,6 +49,7 @@ working in this repo; follow it before exploring from scratch.
 | `winnowing_screen.py` | `build_winnowing_screen()` | `WinnowingScreen_500x200` |
 | `cyclone_blower.py` | `build_cyclone_blower()` | `CycloneSeparator_200mm`, `SuctionBlower_200mm` |
 | `motor_mount.py` | `build_motor_mount()` | `MotorMountBracket`, `MotorAndDrivePulley_75mm`, `VBelt_Drive` |
+| `carriage.py` | `build_carriage()` | `CarriageSubframe`, `TrailerWheels_560_2x`, `JackStands_4x` |
 
 Assembly wiring lives in **one registry**: `thresher_cad/assembly.py` (`PART_SPECS`)
 holds each part's builder, canonical name, CSS/RGBA colours, and legacy
@@ -73,7 +75,7 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
 ## OpenCode commands (`.opencode/commands/`)
 
 - `/preview <module>` — build one part, report validity/volume/bounding box, show in viewer.
-- `/check-geometry [module]` — read-only validation of one or all 18 shapes; no edits, no exports.
+- `/check-geometry [module]` — read-only validation of one or all 21 shapes; no edits, no exports.
 - `/export-all [step|presentation|cutaway|views]` — regenerate STEP/GLB/SVG outputs sequentially.
 
 ## Skill routing (Matt Pocock skills in `.agents/skills/`)
@@ -137,7 +139,7 @@ parameter tweaks go straight to `/preview` + gate):
 
 ## Geometry gate (tests/)
 
-- `tests/check_geometry.py` is the regression gate (local + CI): all 18 parts must be
+- `tests/check_geometry.py` is the regression gate (local + CI): all 21 parts must be
   valid solids with volume > 0, match `tests/golden_geometry.json` within 0.2% volume /
   0.1 mm bbox, and pass the interface assertions (shaft/bore/seal fits, pulley bbox Ø vs
   `PULLEY_OD`, funnel-on-deck contiguity, shaft-axis centring).
