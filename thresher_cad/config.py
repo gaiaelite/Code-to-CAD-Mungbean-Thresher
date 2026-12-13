@@ -91,6 +91,17 @@ CHUTE_SUPPORT_Z = 995.0  # Z of the perimeter support bars under the exit chute
 WALL_PANEL_THICK = 3.0
 WALL_SHAFT_BORE_DIA = 55.0
 
+# Winnowing Screen (static inclined panel inside aspirator hood, Phase 7)
+SCREEN_PANEL_W = 496.0     # Overall panel width (fits hood 500 mm inner width)
+SCREEN_SLOPE_LEN = 222.0   # Panel length along the 30-degree slope (front edge clears exit flange + inner wall)
+SCREEN_ANGLE_DEG = 30.0
+SCREEN_FRAME_W = 30.0      # Perimeter frame bar width
+SCREEN_MESH_THICK = 3.0
+SCREEN_HOLE_DIA = 6.0      # Mung beans are ~3-5 mm; 6 mm holes pass beans
+SCREEN_HOLE_PITCH = 9.0
+SCREEN_RAIL_W = 36.0       # Inclined support rails welded inside hood walls
+SCREEN_RAIL_THICK = 4.0
+
 # Aspirator Hood & Back Cyclone Brackets
 ASPIRATOR_X = 500.0
 ASPIRATOR_Y = 200.0

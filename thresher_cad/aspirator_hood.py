@@ -1,3 +1,5 @@
+import math
+
 import cadquery as cq
 import config as cfg
 from cq_helpers import rect_bolt_positions
@@ -41,6 +43,35 @@ def build_aspirator_hood() -> cq.Workplane:
             .extrude(thick + 4.0)
         )
         hood = hood.cut(bolt_hole)
+
+    # Inclined support rails for the winnowing screen, welded to the inner side
+    # walls under the panel side bars (4x M6 holes align with screen bolts).
+    _ang = math.radians(cfg.SCREEN_ANGLE_DEG)
+    _screen_cz = z_top - (cfg.SCREEN_SLOPE_LEN / 2.0) * math.sin(_ang)
+    _normal_off = -(cfg.SCREEN_MESH_THICK / 2.0 + cfg.SCREEN_RAIL_THICK / 2.0)
+    _rail_cy = cfg.W / 2.0 + _normal_off * math.sin(_ang)
+    _rail_cz = _screen_cz + _normal_off * math.cos(_ang)
+    _bolt_x_rel = cfg.SCREEN_PANEL_W / 2.0 - cfg.SCREEN_FRAME_W / 2.0
+    for _sign in (-1, 1):
+        _rail_x = cfg.L / 2.0 + _sign * (_bolt_x_rel + 5.0)
+        rail = (
+            cq.Workplane("XY")
+            .box(cfg.SCREEN_RAIL_W, cfg.SCREEN_SLOPE_LEN, cfg.SCREEN_RAIL_THICK)
+            .rotate((0, 0, 0), (1, 0, 0), -cfg.SCREEN_ANGLE_DEG)
+            .translate((_rail_x, _rail_cy, _rail_cz))
+        )
+        for _by in (-60.0, 60.0):
+            _cutter = (
+                cq.Workplane("XY")
+                .workplane(offset=-6.0)
+                .center(_sign * _bolt_x_rel, _by)
+                .circle(cfg.FLANGE_BOLT_HOLE_DIA / 2.0)
+                .extrude(12.0)
+                .rotate((0, 0, 0), (1, 0, 0), -cfg.SCREEN_ANGLE_DEG)
+                .translate((cfg.L / 2.0, cfg.W / 2.0, _screen_cz))
+            )
+            rail = rail.cut(_cutter)
+        hood = hood.union(rail)
 
     # 2. Front face (Y = 275 mm) open air-intake louver
     louver_w = box_x - 60.0  # 440.0 mm wide intake window

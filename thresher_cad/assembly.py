@@ -35,6 +35,7 @@ from funnel import build_funnel
 from motor_mount import build_motor_mount
 from shaft_assembly import build_shaft_assembly
 from surface_top import build_surface_top
+from winnowing_screen import build_winnowing_screen
 
 AssemblyEntry = namedtuple("AssemblyEntry", ["key", "shape", "name", "color"])
 
@@ -78,6 +79,8 @@ PART_SPECS = (
              (0.44, 0.50, 0.56, 0.25)),  # translucent in presentation so internals show
     PartSpec("aspirator_hood", "AspiratorHood_Z450_to_600", build_aspirator_hood, 0,
              "teal", (0.00, 0.50, 0.50, 1.0), "AspiratorHood", "AspiratorHood_Cutaway"),
+    PartSpec("winnowing_screen", "WinnowingScreen_500x200", build_winnowing_screen, 0,
+             "peru", (0.80, 0.52, 0.25, 1.0)),
     PartSpec("cyclone", "CycloneSeparator_200mm", build_cyclone_blower, 0,
              "mediumpurple", (0.58, 0.44, 0.86, 1.0), "CycloneSeparator"),
     PartSpec("blower", "SuctionBlower_200mm", build_cyclone_blower, 1,

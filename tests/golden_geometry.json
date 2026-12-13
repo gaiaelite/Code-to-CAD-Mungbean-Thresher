@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "d2e69e019105a82299eaa66bb13bde525aeaf389",
+  "source_commit_at_generation": "ea0aa6473dc15b18b60560bcd303fb4725b4d2d0",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -289,7 +289,7 @@
       "builder": "aspirator_hood.build_aspirator_hood",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 827686.857,
+      "volume_mm3": 885743.883,
       "bbox_mm": {
         "min": [
           227.0,
@@ -305,6 +305,31 @@
           546.0,
           356.0,
           200.0
+        ]
+      }
+    },
+    {
+      "key": "winnowing_screen",
+      "name": "WinnowingScreen_500x200",
+      "builder": "winnowing_screen.build_winnowing_screen",
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 245146.979,
+      "bbox_mm": {
+        "min": [
+          252.0,
+          278.121,
+          487.701
+        ],
+        "max": [
+          748.0,
+          471.879,
+          601.299
+        ],
+        "lengths": [
+          496.0,
+          193.758,
+          113.598
         ]
       }
     },
