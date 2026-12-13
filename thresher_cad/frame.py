@@ -7,7 +7,7 @@ from cq_helpers import angle_beam
 ANGLE_LEG = cfg.ANGLE_LEG
 
 
-def build_frame() -> cq.Compound:
+def build_frame(include_motor_mount: bool = True) -> cq.Compound:
     T = ANGLE_LEG
     bars = []
 
@@ -98,37 +98,40 @@ def build_frame() -> cq.Compound:
         )
 
     # 5. External Right (X = 1000 to 1340 mm) Motor Mount Vertical Support Legs
-    plat_len_x = cfg.MOTOR_PLAT_X
-    plat_wid_y = cfg.MOTOR_PLAT_Y
-    plat_z = cfg.MOTOR_PLAT_Z
-    motor_y = cfg.MOTOR_CENTER_Y
+    # (skipped for pedal/engine variant assemblies - motor-only protrusion)
+    if include_motor_mount:
+        # 5. External Right (X = 1000 to 1340 mm) Motor Mount Vertical Support Legs
+        plat_len_x = cfg.MOTOR_PLAT_X
+        plat_wid_y = cfg.MOTOR_PLAT_Y
+        plat_z = cfg.MOTOR_PLAT_Z
+        motor_y = cfg.MOTOR_CENTER_Y
 
-    motor_leg_x = cfg.L + plat_len_x - (T / 2.0)
-    motor_leg_h = plat_z - (T / 2.0)
-    y_arm_1 = motor_y - (plat_wid_y / 2.0) + (T / 2.0)
-    y_arm_2 = motor_y + (plat_wid_y / 2.0) - (T / 2.0)
+        motor_leg_x = cfg.L + plat_len_x - (T / 2.0)
+        motor_leg_h = plat_z - (T / 2.0)
+        y_arm_1 = motor_y - (plat_wid_y / 2.0) + (T / 2.0)
+        y_arm_2 = motor_y + (plat_wid_y / 2.0) - (T / 2.0)
 
-    for ay, y_dir in [(y_arm_1, "-"), (y_arm_2, "+")]:
-        # Vertical leg from floor (Z = 0) up to underside of motor platform
+        for ay, y_dir in [(y_arm_1, "-"), (y_arm_2, "+")]:
+            # Vertical leg from floor (Z = 0) up to underside of motor platform
+            bars.append(
+                angle_beam(T, T, motor_leg_h, "Z", ("+", y_dir)).translate(
+                    (motor_leg_x, ay, motor_leg_h / 2.0)
+                )
+            )
+            # X tie bar locking motor leg back to main frame (raised to Z=300 so
+            # the Phase 7 carriage wheel clears it in transport position)
+            bars.append(
+                angle_beam(plat_len_x - T, T, T, "X", (y_dir, "-")).translate(
+                    (cfg.L + (plat_len_x - T) / 2.0, ay, 300.0)
+                )
+            )
+
+        # Ground-level outer Y cross-bar tying both motor legs together
         bars.append(
-            angle_beam(T, T, motor_leg_h, "Z", ("+", y_dir)).translate(
-                (motor_leg_x, ay, motor_leg_h / 2.0)
+            angle_beam(T, plat_wid_y - 2.0 * T, T, "Y", ("+", "-")).translate(
+                (motor_leg_x, motor_y, T / 2.0)
             )
         )
-        # X tie bar locking motor leg back to main frame (raised to Z=300 so
-        # the Phase 7 carriage wheel clears it in transport position)
-        bars.append(
-            angle_beam(plat_len_x - T, T, T, "X", (y_dir, "-")).translate(
-                (cfg.L + (plat_len_x - T) / 2.0, ay, 300.0)
-            )
-        )
-
-    # Ground-level outer Y cross-bar tying both motor legs together
-    bars.append(
-        angle_beam(T, plat_wid_y - 2.0 * T, T, "Y", ("+", "-")).translate(
-            (motor_leg_x, motor_y, T / 2.0)
-        )
-    )
 
     # 6. Blower support rails under the blower base plate (Phase 7), welded to
     # the rear Z=1200 crossbar; top leg at Z=1200-1205 carries the base plate.

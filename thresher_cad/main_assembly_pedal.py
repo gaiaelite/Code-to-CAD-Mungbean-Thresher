@@ -12,6 +12,7 @@ staging) and shows the assembly in the OCP VS Code viewer if active.
 
 import os
 
+from frame import build_frame
 from main_assembly import build_entries, push_to_freecad
 from pedal_drive import build_pedal_drive
 
@@ -31,6 +32,13 @@ _PEDAL_PARTS = [
 def build_assembly_parts():
     pedal = build_pedal_drive()
     entries = build_entries(exclude=_EXCLUDE)
+    # Swap in the frame without the motor-only right-side protrusion;
+    # the main (motor) assembly keeps build_frame() default (with mount).
+    slim_frame = build_frame(include_motor_mount=False)
+    entries = [
+        (slim_frame if name == "SquareTubeFrame_WithBrackets" else shape, name, color)
+        for shape, name, color in entries
+    ]
     entries += [(pedal[key], name, color) for key, name, color in _PEDAL_PARTS]
     return entries
 
