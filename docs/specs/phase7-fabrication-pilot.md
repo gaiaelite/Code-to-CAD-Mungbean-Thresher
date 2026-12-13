@@ -239,3 +239,17 @@ Mounts on two inclined rails welded inside the hood side walls
 (hood +7.014% with rails/holes) via 4× M6 bolts perpendicular to the panel
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
+
+## Amendment 6 — cyclone/blower mount bolts (2026-12-13)
+
+- **Vortex flange joint:** Ø260×6 ring welded atop the vortex pipe, bolted
+  6× M8 (Ø9 holes, PCD230) to the blower base plate — the removable
+  cyclone↔blower joint. Cyclone +3.174% (ring), blower −0.019% (holes).
+- **Blower base to frame:** the 440×380 base plate previously overlapped the
+  rear crossbar by only a 10 mm strip and effectively floated. Two angle-bar
+  support rails (X=440/760, top leg Z=1200–1205) now weld to the rear
+  crossbar under the plate, with 4× M8 holes through plate + rail top legs.
+  Frame +3.231% (rails+holes), bbox unchanged.
+- Bolt-axis probes intersect zero material in cyclone/blower/frame at both
+  patterns. Cyclone body seams and support-ear welds remain welded permanent
+  structure per the joint philosophy.
