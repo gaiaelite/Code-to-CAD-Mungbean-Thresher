@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "68813cb0147b1800e51695ae95aeeeb3e1bc104a",
+  "source_commit_at_generation": "8f63f168a5cf5cfed6c2cfda91ccf444de08e586",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -185,7 +185,7 @@
     },
     {
       "key": "pulley",
-      "name": "Pulley_150mmOD_Outside",
+      "name": "Pulley_300mmOD_Outside",
       "builder": "shaft_assembly.build_shaft_assembly",
       "valid": true,
       "solids": 1,

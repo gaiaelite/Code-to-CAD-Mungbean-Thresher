@@ -227,7 +227,7 @@ def build_motor_mount():
         .union(motor_feet)
     )
 
-    # 3. V-Belt connecting Drive Pulley (75 mm) to Driven Drum Pulley (150 mm)
+    # 3. V-Belt connecting Drive Pulley (75 mm) to Driven Drum Pulley (300 mm)
     belt_x = pulley_x + (pulley_thick / 2.0) - 6.5
     belt_w = 13.0
     driven_r = cfg.PULLEY_OD / 2.0
