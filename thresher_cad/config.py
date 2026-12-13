@@ -9,7 +9,7 @@ H = 1500.0             # Frame Height (Z) = 1.5 m
 T = 10.0               # Square tube width = 10 mm
 ANGLE_LEG = 50.0       # Angle bar leg width (frame/motor members)
 ANGLE_THICK = 5.0      # Angle bar leg thickness = 5 mm
-TOP_THICK = 30.0       # Surface top thickness = 30 mm
+TOP_THICK = 20.0       # Surface top thickness = 20 mm plate (Phase 7 rationalisation)
 CUTOUT_SIZE = 500.0    # Center square cutout = 500 x 500 mm
 
 # Top Chute & Funnel
