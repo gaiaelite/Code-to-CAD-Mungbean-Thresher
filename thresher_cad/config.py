@@ -124,6 +124,17 @@ BLOWER_FLANGE_THICK = 6.0
 BLOWER_RAIL_XS = [440.0, 760.0]     # Frame support rails under blower base plate
 BLOWER_MOUNT_YS = [820.0, 1120.0]   # Blower base mounting-bolt Y positions (M8)
 
+# Pedal / Bicycle Drive Variant (Phase 7)
+PEDAL_CRANK_Y = 650.0      # Crank axle centre (global Y; axle along X at chain plane)
+PEDAL_CRANK_Z = 400.0
+PEDAL_CHAIN_RING_OD = 180.0  # 44T bicycle chainring nominal pitch diameter
+PEDAL_COG_OD = 56.0          # Drum-shaft cog (~12T with teeth envelope)
+PEDAL_CRANK_ARM = 170.0      # Standard bicycle crank arm length
+
+# Engine Drive Variant (Phase 7)
+ENGINE_SHAFT_Y = 460.0     # Engine crankshaft centre (global Y; shaft along X)
+ENGINE_SHAFT_Z = 430.0
+
 # Motor Mount & Drive
 MOTOR_PLAT_X = 340.0
 MOTOR_PLAT_Y = 350.0
