@@ -1,0 +1,258 @@
+{
+  ".agents/skills/codebase-design/agents/openai.yaml": {
+    "mtime": 1797128454.024402,
+    "seen": 1797142399.5591533,
+    "ast_hash": "e3ef79463bafe87b6c5d93099f6ec8dc",
+    "semantic_hash": "e3ef79463bafe87b6c5d93099f6ec8dc"
+  },
+  ".agents/skills/diagnosing-bugs/agents/openai.yaml": {
+    "mtime": 1797128454.02556,
+    "seen": 1797142399.5594406,
+    "ast_hash": "381dc5d9e4529e13f1a8fb0fb6e462e0",
+    "semantic_hash": "381dc5d9e4529e13f1a8fb0fb6e462e0"
+  },
+  ".agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh": {
+    "mtime": 1797128454.02656,
+    "seen": 1797142399.5596163,
+    "ast_hash": "798a4f0d6a526f8dda2494b6f6d39d79",
+    "semantic_hash": "798a4f0d6a526f8dda2494b6f6d39d79"
+  },
+  ".agents/skills/domain-modeling/agents/openai.yaml": {
+    "mtime": 1797128454.0289993,
+    "seen": 1797142399.559808,
+    "ast_hash": "2854fbe73ae3d34431029391c8319949",
+    "semantic_hash": "2854fbe73ae3d34431029391c8319949"
+  },
+  ".agents/skills/grilling/agents/openai.yaml": {
+    "mtime": 1797128454.0806553,
+    "seen": 1797142399.5599892,
+    "ast_hash": "5b52240bd2bcffc0cf2225da8343796c",
+    "semantic_hash": "5b52240bd2bcffc0cf2225da8343796c"
+  },
+  ".agents/skills/improve-codebase-architecture/agents/openai.yaml": {
+    "mtime": 1797128454.0349102,
+    "seen": 1797142399.560158,
+    "ast_hash": "e4832089249a15fe8d08d2512cce775f",
+    "semantic_hash": "e4832089249a15fe8d08d2512cce775f"
+  },
+  ".agents/skills/to-spec/agents/openai.yaml": {
+    "mtime": 1797128454.0474486,
+    "seen": 1797142399.5603373,
+    "ast_hash": "303abe92d1e7c947d1d36affacf18406",
+    "semantic_hash": "303abe92d1e7c947d1d36affacf18406"
+  },
+  ".github/workflows/build_cad.yml": {
+    "mtime": 1797138179.5132887,
+    "seen": 1797142399.5605338,
+    "ast_hash": "6638cf7ea523150fd958687619f9b725",
+    "semantic_hash": "6638cf7ea523150fd958687619f9b725"
+  },
+  ".vscode/settings.json": {
+    "mtime": 1796798607.952334,
+    "seen": 1797142399.5606968,
+    "ast_hash": "09ae509d67103988aae5dbc21bff830b",
+    "semantic_hash": "09ae509d67103988aae5dbc21bff830b",
+    "ast_empty": true
+  },
+  "skills-lock.json": {
+    "mtime": 1797128465.6262658,
+    "seen": 1797142399.5607004,
+    "ast_hash": "0f895190c3f529ccfabdd1955dea3778",
+    "semantic_hash": "0f895190c3f529ccfabdd1955dea3778",
+    "ast_empty": true
+  },
+  "tests/baseline_geometry.json": {
+    "mtime": 1797124582.9773066,
+    "seen": 1797142399.560703,
+    "ast_hash": "2b8ec87a987368fb18e54670130f46ce",
+    "semantic_hash": "2b8ec87a987368fb18e54670130f46ce",
+    "ast_empty": true
+  },
+  "tests/check_geometry.py": {
+    "mtime": 1797126829.4066222,
+    "seen": 1797142399.5607052,
+    "ast_hash": "93c04c7ec712fb83b5ba4dcf5bc06715",
+    "semantic_hash": "93c04c7ec712fb83b5ba4dcf5bc06715"
+  },
+  "tests/check_variants.py": {
+    "mtime": 1797139829.541212,
+    "seen": 1797142399.5608628,
+    "ast_hash": "a5320ee6609535eeddf0990cdf3c2ef5",
+    "semantic_hash": "a5320ee6609535eeddf0990cdf3c2ef5"
+  },
+  "tests/generate_baseline.py": {
+    "mtime": 1797125447.163436,
+    "seen": 1797142399.5610337,
+    "ast_hash": "760c9d7c1c5ad061e621ee5472327b1e",
+    "semantic_hash": "760c9d7c1c5ad061e621ee5472327b1e"
+  },
+  "tests/golden_geometry.json": {
+    "mtime": 1797138139.6769526,
+    "seen": 1797142399.5612986,
+    "ast_hash": "6c669d18094ea2b3135316986c1b9e08",
+    "semantic_hash": "6c669d18094ea2b3135316986c1b9e08",
+    "ast_empty": true
+  },
+  "thresher_cad/aspirator_hood.py": {
+    "mtime": 1797132619.9441264,
+    "seen": 1797142399.5613031,
+    "ast_hash": "1c0a2190bcfa511b249b600d8ca16dd4",
+    "semantic_hash": "1c0a2190bcfa511b249b600d8ca16dd4"
+  },
+  "thresher_cad/assembly.py": {
+    "mtime": 1797138054.9220333,
+    "seen": 1797142399.5615234,
+    "ast_hash": "52ef64bf7838120eaf60002bdd301d70",
+    "semantic_hash": "52ef64bf7838120eaf60002bdd301d70"
+  },
+  "thresher_cad/bearings.py": {
+    "mtime": 1797130822.0224879,
+    "seen": 1797142399.5617487,
+    "ast_hash": "45842c5d3a15e77cdb5e757e4efed149",
+    "semantic_hash": "45842c5d3a15e77cdb5e757e4efed149"
+  },
+  "thresher_cad/carriage.py": {
+    "mtime": 1797138049.2099576,
+    "seen": 1797142399.5619843,
+    "ast_hash": "ed5407e975af4ccd458ecbbaba59ec40",
+    "semantic_hash": "ed5407e975af4ccd458ecbbaba59ec40"
+  },
+  "thresher_cad/config.py": {
+    "mtime": 1797140261.8936353,
+    "seen": 1797142399.5622072,
+    "ast_hash": "0263675f21bf0800c62ff0d39f8c0e54",
+    "semantic_hash": "0263675f21bf0800c62ff0d39f8c0e54"
+  },
+  "thresher_cad/cq_helpers.py": {
+    "mtime": 1797138049.1608987,
+    "seen": 1797142399.5624552,
+    "ast_hash": "e2c4fc58c902a6a9d1723eaa943c1bfa",
+    "semantic_hash": "e2c4fc58c902a6a9d1723eaa943c1bfa"
+  },
+  "thresher_cad/cyclone_blower.py": {
+    "mtime": 1797133219.8111105,
+    "seen": 1797142399.562682,
+    "ast_hash": "8702d376426a421052e5046d3cb7a8ca",
+    "semantic_hash": "8702d376426a421052e5046d3cb7a8ca"
+  },
+  "thresher_cad/drum.py": {
+    "mtime": 1797130421.2997847,
+    "seen": 1797142399.5628464,
+    "ast_hash": "2fd58f58a2d472f27ee7153fbc20ed45",
+    "semantic_hash": "2fd58f58a2d472f27ee7153fbc20ed45"
+  },
+  "thresher_cad/engine_drive.py": {
+    "mtime": 1797137623.7222753,
+    "seen": 1797142399.5631244,
+    "ast_hash": "b6daadc0c6ac9f005bfa3e726953509a",
+    "semantic_hash": "b6daadc0c6ac9f005bfa3e726953509a"
+  },
+  "thresher_cad/exit_funnel.py": {
+    "mtime": 1797134594.1599689,
+    "seen": 1797142399.5633838,
+    "ast_hash": "66ffebd75b41feaf33c74f0300c967f8",
+    "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
+  },
+  "thresher_cad/export_bom.py": {
+    "mtime": 1797140270.4983585,
+    "seen": 1797142399.5635548,
+    "ast_hash": "fc61fe3b1e8099596007ef79549af5f8",
+    "semantic_hash": "fc61fe3b1e8099596007ef79549af5f8"
+  },
+  "thresher_cad/export_cutaway_3d.py": {
+    "mtime": 1797125381.0323308,
+    "seen": 1797142399.5637126,
+    "ast_hash": "ffdabb7ea59d5927949b20b56ce5cf40",
+    "semantic_hash": "ffdabb7ea59d5927949b20b56ce5cf40"
+  },
+  "thresher_cad/export_dxf.py": {
+    "mtime": 1797135538.23261,
+    "seen": 1797142399.5639026,
+    "ast_hash": "94527a13a32ab6860796e89704fed6fb",
+    "semantic_hash": "94527a13a32ab6860796e89704fed6fb"
+  },
+  "thresher_cad/export_presentation_3d.py": {
+    "mtime": 1797125364.6185217,
+    "seen": 1797142399.5640843,
+    "ast_hash": "1148ff66e7a44aa6adcedcf29fa62b61",
+    "semantic_hash": "1148ff66e7a44aa6adcedcf29fa62b61"
+  },
+  "thresher_cad/export_step.py": {
+    "mtime": 1797125330.521548,
+    "seen": 1797142399.5642447,
+    "ast_hash": "448d9751e7c3db81f0d68e517445c0ed",
+    "semantic_hash": "448d9751e7c3db81f0d68e517445c0ed"
+  },
+  "thresher_cad/external_walls.py": {
+    "mtime": 1797131874.547683,
+    "seen": 1797142399.564404,
+    "ast_hash": "96ceb59dd086f72ce43f0b5dcc9062ff",
+    "semantic_hash": "96ceb59dd086f72ce43f0b5dcc9062ff"
+  },
+  "thresher_cad/frame.py": {
+    "mtime": 1797139078.9750013,
+    "seen": 1797142399.5646067,
+    "ast_hash": "f10e34e5ef1c91e2445d08791bfe51db",
+    "semantic_hash": "f10e34e5ef1c91e2445d08791bfe51db"
+  },
+  "thresher_cad/funnel.py": {
+    "mtime": 1797131973.5507507,
+    "seen": 1797142399.5647666,
+    "ast_hash": "020c1f20f29025c41ca249e443932e23",
+    "semantic_hash": "020c1f20f29025c41ca249e443932e23"
+  },
+  "thresher_cad/main_assembly.py": {
+    "mtime": 1797138683.4488854,
+    "seen": 1797142399.5649168,
+    "ast_hash": "10243cc5f9df95a41d0d3d6a6a18abf7",
+    "semantic_hash": "10243cc5f9df95a41d0d3d6a6a18abf7"
+  },
+  "thresher_cad/main_assembly_engine.py": {
+    "mtime": 1797140830.195311,
+    "seen": 1797142399.5650682,
+    "ast_hash": "8799c668510620eab526d793764fc7e5",
+    "semantic_hash": "8799c668510620eab526d793764fc7e5"
+  },
+  "thresher_cad/main_assembly_pedal.py": {
+    "mtime": 1797139819.3101175,
+    "seen": 1797142399.5652206,
+    "ast_hash": "e9515a14f47c1c35c8a33bf5d6e9d779",
+    "semantic_hash": "e9515a14f47c1c35c8a33bf5d6e9d779"
+  },
+  "thresher_cad/motor_mount.py": {
+    "mtime": 1797130773.3624582,
+    "seen": 1797142399.5653694,
+    "ast_hash": "3bff690c8f01ed8352ad5569bdec5fb5",
+    "semantic_hash": "3bff690c8f01ed8352ad5569bdec5fb5"
+  },
+  "thresher_cad/pedal_drive.py": {
+    "mtime": 1797140261.9446507,
+    "seen": 1797142399.565519,
+    "ast_hash": "fbe8c084adf0e60a4d55f1d34f603ac4",
+    "semantic_hash": "fbe8c084adf0e60a4d55f1d34f603ac4"
+  },
+  "thresher_cad/render_views.py": {
+    "mtime": 1797125351.334104,
+    "seen": 1797142399.565669,
+    "ast_hash": "420524a608b453609401f3341db6096b",
+    "semantic_hash": "420524a608b453609401f3341db6096b"
+  },
+  "thresher_cad/shaft_assembly.py": {
+    "mtime": 1797130773.3639636,
+    "seen": 1797142399.5658212,
+    "ast_hash": "6a199df9ad6c77b739e47532f1828e7b",
+    "semantic_hash": "6a199df9ad6c77b739e47532f1828e7b"
+  },
+  "thresher_cad/surface_top.py": {
+    "mtime": 1797131973.6306183,
+    "seen": 1797142399.5659711,
+    "ast_hash": "221114d63e063ee145f605673e2821e8",
+    "semantic_hash": "221114d63e063ee145f605673e2821e8"
+  },
+  "thresher_cad/winnowing_screen.py": {
+    "mtime": 1797134594.1599689,
+    "seen": 1797142399.5661216,
+    "ast_hash": "41ec091906747ab64a4a6f1974869dfb",
+    "semantic_hash": "41ec091906747ab64a4a6f1974869dfb"
+  }
+}

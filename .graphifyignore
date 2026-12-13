@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+parts/
+exports/
+dxf/
+thresher_cad/freecad_live/
+thresher_cad/freecad_live_pedal/
+thresher_cad/freecad_live_engine/
+live_preview.brep
+graphify-out/
+*.glb
+*.step
+*.brep
