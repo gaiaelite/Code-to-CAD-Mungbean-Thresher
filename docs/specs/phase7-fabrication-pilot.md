@@ -240,6 +240,23 @@ Mounts on two inclined rails welded inside the hood side walls
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
 
+## Amendment 11 — transport carriage (2026-12-13, grilling Q15–Q17)
+
+Detachable two-wheel carriage, front-towed (-Y), rigid axle, bolted subframe
+(machine operates at floor level; carriage lifts it +350 mm for transport).
+Placement from computed mass properties: total ≈501 kg, CG (582, 480, 1074);
+axle at Y=555 (75 mm behind CG → ~31 kg tongue at the Y=-650 coupler);
+Ø560 wheels at X=-120/+1120 clear frame, motor legs, and pulley.
+Subframe: bearer rails bolted to frame bottom beams (new Ø13 saddle holes,
+frame −0.022%), transverse axle beam, A-frame drawbar, 50 mm coupler, and
+four screw jack stands for parking. The frame motor tie bar was raised
+Z=25→300 for wheel clearance (pedal stand arch and engine block repositioned
+to match — all variant intersections re-verified zero). Verified by the
+carriage section of `tests/check_variants.py` (validity, zero intersection vs
+lifted frame, saddle-hole alignment probe, tongue-weight band). Rise before
+towing: jacks modeled in parked position. Mudguards/lighting/registration
+for road use remain future work; farm/low-speed transport only.
+
 ## Amendment 10 — drum flat pattern + perforation spec (2026-12-13)
 
 The drum shell's fabrication perforation is defined by DXF, not by the CAD

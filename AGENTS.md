@@ -23,6 +23,8 @@ working in this repo; follow it before exploring from scratch.
   (interchangeable with the motor mount, never built into the main assembly).
   Verified by `tests/check_variants.py` (local + CI), which asserts validity, drive-plane
   alignment, and chain/belt engagement through the variant interfaces only.
+  `thresher_cad/carriage.py` is the same pattern for the detachable transport
+  carriage (ground coordinates, machine lifted +350; verified in check_variants).
 - `parts/*.step`, `exports/*` (STEP/GLB/SVG), `thresher_cad/freecad_live/*.brep` +
   `manifest.json`, and `live_preview.brep` are **generated outputs — never edit them by
   hand**. Regenerate them from code (see Commands).
