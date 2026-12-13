@@ -74,7 +74,8 @@ EXIT_CHUTE_TOP_OUT_X = 1000.0
 EXIT_CHUTE_TOP_OUT_Y = 750.0
 EXIT_CHUTE_BOT_X = 500.0
 EXIT_CHUTE_BOT_Y = 200.0
-EXIT_CHUTE_THICK = 10.0
+EXIT_CHUTE_THICK = 3.0
+SHEET_FLANGE_WIDTH = 30.0  # Inward flange/stiffener ring width (walls + exit chute)
 EXIT_CHUTE_H = 400.0
 
 BAFFLE_LEFT_TOP_X = 125.0
@@ -85,7 +86,7 @@ BAFFLE_THICK = 3.0
 CHUTE_SUPPORT_Z = 995.0  # Z of the perimeter support bars under the exit chute
 
 # Upper Frame External Walls (Z = 1000 to 1500 mm)
-WALL_PANEL_THICK = 10.0
+WALL_PANEL_THICK = 3.0
 WALL_SHAFT_BORE_DIA = 55.0
 
 # Aspirator Hood & Back Cyclone Brackets

@@ -62,6 +62,20 @@ def build_external_walls() -> cq.Shape:
     )
     walls = walls.cut(top_bar_cut)
 
+    # Bottom/top inward flange rings (Phase 7: 3 mm sheet stiffeners; the bottom
+    # ring stacks on the exit chute's top rim flange at Z=1000, the top ring
+    # meets the deck underside at Z=1500)
+    for ring_z in (z_bottom, z_top - thick):
+        ring_outer = cq.Workplane("XY").box(cfg.L, cfg.W, thick).translate(
+            (cfg.L / 2.0, cfg.W / 2.0, ring_z + thick / 2.0)
+        )
+        ring_inner = cq.Workplane("XY").box(
+            cfg.L - 2.0 * cfg.SHEET_FLANGE_WIDTH,
+            cfg.W - 2.0 * cfg.SHEET_FLANGE_WIDTH,
+            thick + 2.0,
+        ).translate((cfg.L / 2.0, cfg.W / 2.0, ring_z + thick / 2.0))
+        walls = walls.union(ring_outer.cut(ring_inner))
+
     # Cut the 4x Ø16 UCF210 flange-bolt holes per end wall (through wall + plate,
     # square pattern 111 mm centred on the shaft). The shaft bore above (Ø55)
     # already passes through the reinforcement plates.

@@ -73,7 +73,7 @@ PART_SPECS = (
              "coral", (1.00, 0.50, 0.31, 1.0), "FeedHopper_Top"),
     PartSpec("exit_funnel", "ExitFunnel_1000x750_to_500x200", build_exit_funnel, 0,
              "darkorange", (1.00, 0.55, 0.00, 1.0), "ExitChute_WithBaffles", "ExitChute_Cutaway"),
-    PartSpec("external_walls", "ExternalWalls_10mm", build_external_walls, 0,
+    PartSpec("external_walls", "ExternalWalls_3mm", build_external_walls, 0,
              "slategray", (0.44, 0.50, 0.56, 1.0), "ExternalWalls_Translucent", "ExternalWalls_Cutaway",
              (0.44, 0.50, 0.56, 0.25)),  # translucent in presentation so internals show
     PartSpec("aspirator_hood", "AspiratorHood_Z450_to_600", build_aspirator_hood, 0,

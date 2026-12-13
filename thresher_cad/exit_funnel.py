@@ -94,6 +94,18 @@ def build_exit_funnel() -> cq.Shape:
         trimmed_baffle = raw_baffle.intersect(inner_void)
         chute = chute.union(trimmed_baffle)
 
+    # Top rim flange ring (Phase 7: 3 mm sheet stiffener/joint face at Z=1000,
+    # stacks under the walls' bottom flange ring; bolt pattern is a follow-on detail)
+    rim_outer = cq.Workplane("XY").box(top_out_x, top_out_y, thick).translate(
+        (cfg.L / 2.0, cfg.W / 2.0, drum_bottom_z - thick / 2.0)
+    )
+    rim_inner = cq.Workplane("XY").box(
+        top_out_x - 2.0 * cfg.SHEET_FLANGE_WIDTH,
+        top_out_y - 2.0 * cfg.SHEET_FLANGE_WIDTH,
+        thick + 2.0,
+    ).translate((cfg.L / 2.0, cfg.W / 2.0, drum_bottom_z - thick / 2.0))
+    chute = chute.union(rim_outer.cut(rim_inner))
+
     # Notch the 4 corners so the chute fits around the 4 vertical frame legs
     for cx in [cfg.T / 2.0, cfg.L - cfg.T / 2.0]:
         for cy in [cfg.T / 2.0, cfg.W - cfg.T / 2.0]:
