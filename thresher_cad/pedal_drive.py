@@ -114,11 +114,11 @@ def build_pedal_drive():
     rear_hub = rear_hub.union(cluster).union(output)
 
     # --- Bicycle trainer module: frame tubes + BB shell + stands + saddle/bar
-    cx = 1085.0  # bike centre plane (frame tubes)
+    cx = 1085.0  # bike centre plane (frame tubes); bike reversed to face +Y
     bb = (cx, _BB_Y, _BB_Z)
-    head_bot = (cx, 330.0, 800.0)
-    head_top = (cx, 300.0, 900.0)
-    seat_top = (cx, 860.0, 880.0)
+    head_bot = (cx, 1340.0, 800.0)
+    head_top = (cx, 1370.0, 900.0)
+    seat_top = (cx, 810.0, 880.0)
     hub_l = (cx - 65.0, _HUB_Y, _HUB_Z)
     hub_r = (cx + 65.0, _HUB_Y, _HUB_Z)
     trainer = _annulus_x(1040.0, 90.0, 27.0, 12.0, _BB_Y, _BB_Z)  # BB shell
@@ -130,16 +130,16 @@ def build_pedal_drive():
         (seat_top, hub_l, 8.0), (seat_top, hub_r, 8.0),   # seat stays
         ((cx - 45.0, _BB_Y, _BB_Z), hub_l, 8.0),          # chain stays
         ((cx + 45.0, _BB_Y, _BB_Z), hub_r, 8.0),
-        (head_bot, (cx, 150.0, 250.0), 14.0),             # fork
-        (seat_top, (cx, 880.0, 940.0), 12.0),             # seat post
-        (head_top, (cx, 270.0, 980.0), 12.0),             # stem
+        (head_bot, (cx, 1520.0, 250.0), 14.0),            # fork
+        (seat_top, (cx, 790.0, 940.0), 12.0),             # seat post (saddle front side)
+        (head_top, (cx, 1400.0, 980.0), 12.0),            # stem
     ]:
         trainer = trainer.union(_tube(p1, p2, r))
     # (handlebar omitted from the envelope: it would foul the frame chute-
     # support bar at X=1000; the stem stub above marks the bar clamp point)
     trainer = trainer.union(
-        cq.Workplane("XY").box(140.0, 260.0, 40.0).translate((cx, 890.0, 960.0))
-    )  # saddle
+        cq.Workplane("XY").box(140.0, 260.0, 40.0).translate((cx, 780.0, 960.0))
+    )  # saddle (front side of BB, bike reversed)
 
     # Stands: BB pedestal, rear-dropout plates, front-axle post; bolted feet
     trainer = trainer.union(
@@ -160,10 +160,10 @@ def build_pedal_drive():
         foot = cq.Workplane("XY").box(70.0, 260.0, 6.0).translate((plate_x, _HUB_Y, 3.0))
         trainer = trainer.union(plate).union(foot)
     trainer = trainer.union(
-        cq.Workplane("XY").box(50.0, 50.0, 250.0).translate((cx, 150.0, 125.0))
+        cq.Workplane("XY").box(50.0, 50.0, 250.0).translate((cx, 1520.0, 125.0))
     )
     trainer = trainer.union(
-        cq.Workplane("XY").box(140.0, 140.0, 6.0).translate((cx, 150.0, 3.0))
+        cq.Workplane("XY").box(140.0, 140.0, 6.0).translate((cx, 1520.0, 3.0))
     )
 
     # --- Chains: stage 1 bike chain (crank -> cluster), stage 2 (output -> cog)
