@@ -26,8 +26,9 @@ working in this repo; follow it before exploring from scratch.
   `thresher_cad/carriage.py` began as the same standalone pattern for the detachable
   transport carriage and was later integrated into the registry/main assembly
   (machine coordinates: ground at Z=-350, verified in check_variants + gate).
-  Operating variant assemblies: `thresher_cad/main_assembly_pedal.py` (18 parts:
-  base machine minus motor trio/pulley/carriage + pedal parts) and
+  Operating variant assemblies: `thresher_cad/main_assembly_pedal.py` (20 parts:
+  base machine minus motor trio/pulley/carriage + two-stage bicycle-trainer
+  pedal parts) and
   `main_assembly_engine.py` (19 parts: minus motor trio/carriage + engine parts,
   driven pulley retained), reusing `main_assembly.build_entries/push_to_freecad`
   and pushing to their own `freecad_live_pedal|engine/` staging folders. Both

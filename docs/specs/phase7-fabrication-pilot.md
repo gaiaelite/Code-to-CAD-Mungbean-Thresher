@@ -240,6 +240,21 @@ Mounts on two inclined rails welded inside the hood side walls
 through the side bars; bolt probes clear both parts, zero intersection
 volume vs hood. Assembly is now 18 parts (12 builders).
 
+## Amendment 14 — two-stage pedal drive via bicycle trainer (2026-12-13)
+
+Owner clarification: the **rear bicycle hub sprocket drives the drum**, via a
+detachable stationary-bicycle trainer module. The pedal variant is now
+two-stage: pedals/44T chainring at the BB (620, 550) → bike chain → 16T
+cluster cog on the rear hub (1050, 450) → coaxial 24T output sprocket →
+drive chain → 12T drum-shaft cog — overall 5.5× (≈385 rpm at 70 rpm
+cadence, verified in the variant gate). The trainer module (frame tubes,
+BB pedestal, dropout plates with Ø20 bores, front stand, saddle/stem
+envelopes; handlebar omitted — it fouls the frame support bar) is
+floor-bolted and fully detachable; the drum cog moved to the output plane
+X=1102. Pedal assembly is now 20 parts. Verified: both chains engage their
+sprockets (probe intersections), hub coaxial with configured centre,
+trainer clears the slim frame, ratio in band.
+
 ## Amendment 13 — slim frame for pedal/engine assemblies (2026-12-13)
 
 The motor-only right-side frame protrusion (Section 5: legs at X=1315, tie
