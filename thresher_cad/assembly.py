@@ -22,6 +22,8 @@ from typing import Callable, Iterable, Optional
 
 import cadquery as cq
 
+from cq_helpers import to_shape, to_shapes  # noqa: F401  (re-exported)
+
 from aspirator_hood import build_aspirator_hood
 from bearings import build_bearings
 from cyclone_blower import build_cyclone_blower
@@ -91,14 +93,7 @@ PART_SPECS = (
 PROFILES = ("canonical", "presentation", "cutaway")
 
 
-def to_shape(obj) -> cq.Shape:
-    return obj.val() if isinstance(obj, cq.Workplane) else obj
-
-
-def to_shapes(result) -> list:
-    if isinstance(result, tuple):
-        return [to_shape(o) for o in result]
-    return [to_shape(result)]
+# to_shape/to_shapes are imported from cq_helpers (top of file) and re-exported here for compatibility.
 
 
 def _expected_counts(specs) -> Counter:
