@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "c06ba99ef5da11a0f10e4cc5c687f03a6b282d9d",
+  "source_commit_at_generation": "fa9875e29382005f8289c6ce102406344060eccc",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -189,7 +189,7 @@
       "builder": "shaft_assembly.build_shaft_assembly",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 1636969.143,
+      "volume_mm3": 1683845.62,
       "bbox_mm": {
         "min": [
           1060.0,
@@ -414,7 +414,7 @@
       "builder": "motor_mount.build_motor_mount",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 5508771.998,
+      "volume_mm3": 5519443.584,
       "bbox_mm": {
         "min": [
           1055.0,
@@ -439,7 +439,7 @@
       "builder": "motor_mount.build_motor_mount",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 264410.625,
+      "volume_mm3": 110454.702,
       "bbox_mm": {
         "min": [
           1064.0,
@@ -447,12 +447,12 @@
           802.5
         ],
         "max": [
-          1081.0,
+          1073.7,
           525.0,
           1400.0
         ],
         "lengths": [
-          17.0,
+          9.7,
           300.0,
           597.5
         ]

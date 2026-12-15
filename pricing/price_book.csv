@@ -20,7 +20,7 @@ Bought,flange_bearings,UCF210 50 mm flange bearing,unit,1000.00,indicative (comm
 Bought,pulley,1A V-belt pulley 250-300 mm cast iron,unit,1150.00,indicative (off-the-shelf B-section Ø300),2026-12-15,Use 300 mm - a 250 mm pulley gives 540 rpm (outside TB17 window)
 Bought,motor_unit,Electric motor 3HP 4-pole,unit,12000.00,indicative (Meiho/Mitsubishi range),2026-12-15,VFD 1800 rpm -> drum 450 rpm; Ø28 shaft
 Bought,motor_unit,Drive pulley 75 mm,unit,500.00,indicative,2026-12-15,Bore Ø28 for the motor shaft
-Bought,v_belt,V-belt SPZ ~1449 mm,unit,345.00,indicative (Section B 240-450),2026-12-15,Standard B57 (1448 mm) matches the computed pitch
+Bought,v_belt,V-belt SPZ 1450,unit,345.00,indicative,2026-12-15,SPZ section fits the Ø75 sheave (min ~63 mm); Totaline SPZ reference was 1035
 Bought,blower,Suction blower 200 mm 1HP,unit,5000.00,indicative (local centrifugal blower 3500-6800),2026-12-15,Local exhaust blower or laser-cut impeller + rolled volute + 0.75-1 HP motor
 Bought,control_enclosure,IP54/55 ventilated cabinet + 1.5-2.2 kW VFD + EMI filter + pot + E-stop,unit,29000.00,indicative (owner range 25500-32500),2026-12-15,
 Material,jack_stands,2 in / 1-1/4 in BI pipe + plate,kg,58.00,indicative retail,2026-12-15,Fabricated in-house; Acme rod/nut priced separately

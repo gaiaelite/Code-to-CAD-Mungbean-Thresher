@@ -166,8 +166,8 @@ MOTOR_PLATE_THICK = 6.0
 MOTOR_CENTER_Y = 435.0
 MOTOR_SHAFT_Z = 840.0
 DRIVE_PULLEY_OD = 75.0
-V_BELT_WIDTH = 17.0   # B-section belt top width
-V_BELT_DEPTH = 11.0   # B-section belt height = pulley groove depth
+V_BELT_WIDTH = 9.7   # SPZ belt top width
+V_BELT_DEPTH = 8.0   # SPZ belt height = pulley groove depth
 
 # Drive speeds: PHILMECH Technical Bulletin 17 found 450 rpm the preferred
 # mungbean shelling-drum speed. The 75/300 mm pulleys give a 4:1 reduction,

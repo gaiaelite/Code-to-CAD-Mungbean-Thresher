@@ -81,9 +81,9 @@
     "semantic_hash": "760c9d7c1c5ad061e621ee5472327b1e"
   },
   "tests/golden_geometry.json": {
-    "mtime": 1797318888.5608234,
-    "seen": 1797319046.4215462,
-    "ast_hash": "0ace5eca6323930ff8f5691716d0aea7",
+    "mtime": 1797329067.1936586,
+    "seen": 1797329218.3559425,
+    "ast_hash": "e1a7e567ae71ac2c35d240f4773cce29",
     "semantic_hash": ""
   },
   "thresher_cad/aspirator_hood.py": {
@@ -111,9 +111,9 @@
     "semantic_hash": ""
   },
   "thresher_cad/config.py": {
-    "mtime": 1797328608.1537056,
-    "seen": 1797328831.3485029,
-    "ast_hash": "4420e4fc870288cce163adc0f3f66223",
+    "mtime": 1797329010.4621155,
+    "seen": 1797329218.3559499,
+    "ast_hash": "2aef5cb328c63f75e66a63be64f55ad8",
     "semantic_hash": ""
   },
   "thresher_cad/cq_helpers.py": {
@@ -141,9 +141,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797328806.5402095,
-    "seen": 1797328831.3485124,
-    "ast_hash": "8b87cfc1f13351ce3fa2284c9c645fbd",
+    "mtime": 1797329010.4621155,
+    "seen": 1797329218.3559585,
+    "ast_hash": "18f028e23b605fb54138676c61582a5b",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -333,9 +333,9 @@
     "semantic_hash": ""
   },
   "docs/bom.md": {
-    "mtime": 1797328828.7223501,
-    "seen": 1797328831.3485706,
-    "ast_hash": "b478fb18ac48ffffde6ecae4738a9805",
+    "mtime": 1797329134.386246,
+    "seen": 1797329218.3560076,
+    "ast_hash": "26af2a576dc496767666bba0d26972f9",
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
