@@ -22,9 +22,7 @@ Bought,motor_unit,Electric motor 3HP 4-pole,unit,12000.00,indicative (Meiho/Mits
 Bought,motor_unit,Drive pulley 75 mm,unit,500.00,indicative,2026-12-15,Bore Ø28 for the motor shaft
 Bought,v_belt,V-belt SPZ ~1449 mm,unit,345.00,indicative (Section B 240-450),2026-12-15,Standard B57 (1448 mm) matches the computed pitch
 Bought,blower,Suction blower 200 mm 1HP,unit,5000.00,indicative (local centrifugal blower 3500-6800),2026-12-15,Local exhaust blower or laser-cut impeller + rolled volute + 0.75-1 HP motor
-Bought,control_enclosure,Enclosure 400x300x150,unit,4000.00,indicative,2026-12-15,
-Bought,control_enclosure,VFD 2.2 kW,unit,10000.00,indicative (Shopee),2026-12-15,
-Bought,control_enclosure,Breakers/contactor/E-stop/wiring,unit,6000.00,indicative,2026-12-15,
+Bought,control_enclosure,IP54/55 ventilated cabinet + 1.5-2.2 kW VFD + EMI filter + pot + E-stop,unit,29000.00,indicative (owner range 25500-32500),2026-12-15,
 Material,jack_stands,2 in / 1-1/4 in BI pipe + plate,kg,58.00,indicative retail,2026-12-15,Fabricated in-house; Acme rod/nut priced separately
 Bought,trailer_wheels,Trailer wheel assembly,unit,2125.00,indicative (local 13 in set 3700-4800/pair),2026-12-15,13 in tire-and-rim with 4-stud stub hub - confirm local quote
 Fastener,fastener_m6,M6 bolt+nut+washer set,unit,8.00,indicative,2026-12-15,
@@ -34,6 +32,6 @@ Fastener,fastener_m14,M14 bolt+nut+washer set,unit,45.00,indicative,2026-12-15,
 Hardware,hw_key_drum,Keystock 14x9x40,unit,60.00,indicative,2026-12-15,
 Hardware,hw_key_motor,Keystock 8x7x25,unit,35.00,indicative,2026-12-15,
 Hardware,hw_acme_rod,Tr20x4 Acme rod 400 mm + nut,unit,600.00,indicative,2026-12-15,
-Hardware,hw_cable_input,Power cable 3Cx6 mm2 + plug,unit,850.00,indicative,2026-12-15,
-Hardware,hw_cable_blower,Blower cable 3Cx2.5 mm2,unit,160.00,indicative,2026-12-15,
-Hardware,hw_cable_vfd,VFD-to-motor shielded cable 3Cx4 mm2 + 2 glands,unit,370.00,indicative,2026-12-15,Glands at enclosure and motor terminal box
+Hardware,hw_cable_input,Power cable 3Cx4 mm2 + 20 A plug,unit,850.00,indicative,2026-12-15,
+Hardware,hw_cable_blower,Blower cable 3Cx1.5 mm2,unit,160.00,indicative,2026-12-15,
+Hardware,hw_cable_vfd,VFD-to-motor shielded cable 3Cx2.5 mm2 + 2 glands,unit,370.00,indicative,2026-12-15,Glands at enclosure and motor terminal box

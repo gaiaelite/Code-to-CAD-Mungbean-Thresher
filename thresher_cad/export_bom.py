@@ -156,13 +156,15 @@ def part_rows(golden_by_key, book):
         "motor_bracket": ("Mild steel", "Angle bar + slotted base plate assembly (in frame-style construction)",
                           1, STEEL, "Paint", "Motor slides in slots for belt tensioning"),
         "motor_unit": ("Bought electric motor (envelope modeled)",
-                        f"4-pole 60 Hz induction motor (Ø28 shaft) + Ø{cfg.DRIVE_PULLEY_OD:.0f} drive pulley",
+                        f"2 HP ({cfg.MOTOR_POWER_KW:.1f} kW) inverter-duty 3-ph squirrel-cage motor, 4-pole, "
+                        f"220/380-400 V + Ø{cfg.DRIVE_PULLEY_OD:.0f} drive pulley",
                         1, None, "-",
-                        f"VFD set to {cfg.MOTOR_RPM:.0f} rpm -> drum {cfg.DRUM_RPM:.0f} rpm "
-                        f"(target {cfg.DRUM_TARGET_RPM:.0f} rpm per TB17; drive ratio {cfg.DRIVE_RATIO:.0f}:1). "
-                        f"At {cfg.MOTOR_RPM_FULL_LOAD:.0f} rpm full load the drum turns "
-                        f"{cfg.MOTOR_RPM_FULL_LOAD / cfg.DRIVE_RATIO:.1f} rpm. Rating selected at purchase; "
-                        "pulley in envelope volume, not massed"),
+                        f"VFD 35-60 Hz -> motor ~{cfg.MOTOR_RPM * 35 / 60:.0f}-{cfg.MOTOR_RPM:.0f} rpm -> drum "
+                        f"~{cfg.DRUM_RPM * 35 / 60:.0f}-{cfg.DRUM_RPM:.0f} rpm "
+                        f"(target {cfg.DRUM_TARGET_RPM:.0f} rpm per TB17 at 60 Hz; drive ratio {cfg.DRIVE_RATIO:.0f}:1; "
+                        f"35 Hz floor is the soft-start/jog setting). At {cfg.MOTOR_RPM_FULL_LOAD:.0f} rpm full load "
+                        f"the drum turns {cfg.MOTOR_RPM_FULL_LOAD / cfg.DRIVE_RATIO:.1f} rpm. "
+                        "Pulley in envelope volume, not massed"),
         "carriage_subframe": ("Mild steel", "50x50x5 angle subframe + Ø50 solid axle + stub spindles + coupler plate/socket",
                               1, STEEL, "Paint", "Bearer rails bolted to frame bottom beams (4x M12 saddle bolts + spacers); 50mm ball coupler at Y=-650"),
         "trailer_wheels": ("Rubber tyre, steel rim/hub", "Ø610 (13 in) 6.00-13 tire-and-rim, 4-stud hub (bought)",
@@ -180,9 +182,10 @@ def part_rows(golden_by_key, book):
         "feed_throat_grate": ("Mild steel", "Bar grate: 6x6 bars at 6 mm clear gap (G3) in 25 mm frame",
                               1, STEEL, "Bare / galvanised (feed contact)",
                               "Bolted inside funnel throat above deck cutout; pods pass 6 mm slots, hands/tools blocked - confirm pod sample passes before batch"),
-        "control_enclosure": ("Bought enclosure + devices (envelope modeled)", "400x300x150 enclosure + door, disconnect lever, E-stop, glands; local motor disconnect box",
+        "control_enclosure": ("Bought enclosure + devices (envelope modeled)",
+                              "IP54/55 ventilated cabinet + 1.5-2.2 kW VFD, EMI filter, potentiometer, E-stop, glands; local motor disconnect box",
                               1, None, "IP54+ dust-rated enclosure",
-                              "Envelope only - internals (isolator, drum starter/VFD, blower starter, interlock blower-before-drum), ratings and cables selected at installation; mass TBD"),
+                              "Envelope only - internals (VFD, isolator, blower starter, interlock blower-before-drum), ratings and cables selected at installation; mass TBD"),
     }
 
     rows = []
@@ -292,8 +295,8 @@ def hardware_rows(book):
     Cable sizes come from the 3 HP (2.2 kW) drum-motor rating at 230 V
     (FLC = P / (V x pf x eff)); re-check when the motor is selected.
     """
-    motor_kw = 2.2  # 3 HP drum motor (rating confirmed at purchase)
-    flc_a = motor_kw * 1000.0 / (230.0 * 0.85 * 0.85)  # ~13 A, single-phase 230 V
+    motor_kw = cfg.MOTOR_POWER_KW  # 2 HP inverter-duty drum motor
+    flc_a = motor_kw * 1000.0 / (230.0 * 0.85 * 0.85)  # ~9 A, single-phase 230 V
 
     def row(key, item, qty, material, spec, notes):
         r = {"key": key, "section": "Hardware", "item": item, "qty": qty, "material": material,
@@ -309,12 +312,12 @@ def hardware_rows(book):
             "8 x 7 mm, 25 mm long", "Drive pulley hub keyway modeled; shaft keyseat machined at fit-up"),
         row("hw_acme_rod", "Ø20 trapezoidal (Tr20x4) Acme rod + nut", 4, "Steel, zinc-plated",
             "Tr20x4, 400 mm rod + nut per jack", "For the 4 fabricated jack stands"),
-        row("hw_cable_input", "Power cable 3Cx6 mm² + 30 A plug", 1, "Flexible copper cable",
-            "3C x 6 mm², 5 m + plug", "Control-enclosure supply (both motors + VFD)"),
-        row("hw_cable_vfd", "VFD-to-drum-motor cable 3Cx4 mm² shielded + glands", 1, "Shielded copper cable",
-            "3C x 4 mm², 3 m + 2 glands", f"Single drum-motor feed from the VFD output, FLC ~{flc_a:.1f} A at 3 HP/230 V"),
-        row("hw_cable_blower", "Blower cable 3Cx2.5 mm²", 1, "Flexible copper cable",
-            "3C x 2.5 mm², 3 m + glands", "Blower motor feed (1 HP)"),
+        row("hw_cable_input", "Power cable 3Cx4 mm² + 20 A plug", 1, "Flexible copper cable",
+            "3C x 4 mm², 5 m + plug", "Control-enclosure supply (both motors + VFD)"),
+        row("hw_cable_vfd", "VFD-to-drum-motor cable 3Cx2.5 mm² shielded + glands", 1, "Shielded copper cable",
+            "3C x 2.5 mm², 3 m + 2 glands", f"Single drum-motor feed from the VFD output, FLC ~{flc_a:.1f} A at 2 HP/230 V"),
+        row("hw_cable_blower", "Blower cable 3Cx1.5 mm²", 1, "Flexible copper cable",
+            "3C x 1.5 mm², 3 m + glands", "Blower motor feed (1 HP)"),
     ]
 
 

@@ -111,9 +111,9 @@
     "semantic_hash": ""
   },
   "thresher_cad/config.py": {
-    "mtime": 1797318201.223815,
-    "seen": 1797319046.4215622,
-    "ast_hash": "bf31cc763dda9b592357f5d1b9bfa193",
+    "mtime": 1797328608.1537056,
+    "seen": 1797328831.3485029,
+    "ast_hash": "4420e4fc870288cce163adc0f3f66223",
     "semantic_hash": ""
   },
   "thresher_cad/cq_helpers.py": {
@@ -141,9 +141,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797318258.3138564,
-    "seen": 1797319046.42158,
-    "ast_hash": "4f5162402404f9458614669fe9d5de96",
+    "mtime": 1797328806.5402095,
+    "seen": 1797328831.3485124,
+    "ast_hash": "8b87cfc1f13351ce3fa2284c9c645fbd",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -333,9 +333,9 @@
     "semantic_hash": ""
   },
   "docs/bom.md": {
-    "mtime": 1797318956.1405585,
-    "seen": 1797319046.4216833,
-    "ast_hash": "1006f0796761afd02e49f41a6afe974c",
+    "mtime": 1797328828.7223501,
+    "seen": 1797328831.3485706,
+    "ast_hash": "b478fb18ac48ffffde6ecae4738a9805",
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
@@ -417,9 +417,9 @@
     "semantic_hash": ""
   },
   "tests/check_mungbean.py": {
-    "mtime": 1797306779.2448382,
-    "seen": 1797306995.9493682,
-    "ast_hash": "f2992e43e23ca27ffed2d4421d3ad160",
+    "mtime": 1797328636.673924,
+    "seen": 1797328831.3484924,
+    "ast_hash": "0e4eac4b0345afd04d035281667cd463",
     "semantic_hash": ""
   },
   ".opencode/commands/check-mungbean.md": {

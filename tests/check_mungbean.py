@@ -129,6 +129,9 @@ def main():
     print("\n  Reference values:")
     info("threshing moisture (wb)", f"{THRESH_MOISTURE_WB[0]:.1f}-{THRESH_MOISTURE_WB[1]:.1f} %")
     info("whole-bean terminal velocity", f"{TERMINAL_VELOCITY_WHOLE:.2f} m/s (cleaning air)")
+    info("drum speed range",
+         f"VFD 35-60 Hz -> ~{cfg.DRUM_TARGET_RPM * 35 / 60:.0f}-{cfg.DRUM_TARGET_RPM:.0f} rpm "
+         f"(350 rpm at ~46.7 Hz; 60 Hz = 450 rpm)")
     info("drum shell speed at target", f"{math.pi * cfg.CYL_DIA / 1000.0 * cfg.DRUM_TARGET_RPM / 60:.2f} m/s")
     info("bean sizes (L x W x T)",
          "; ".join(f"{k} {v[0]:.2f} x {v[1]:.2f} x {v[2]:.2f}" for k, v in BEAN_DIMS.items()))

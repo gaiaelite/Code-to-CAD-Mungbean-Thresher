@@ -175,6 +175,7 @@ V_BELT_DEPTH = 11.0   # B-section belt height = pulley groove depth
 # (VFD setpoint; a full-load 1750 rpm motor gives 437.5 rpm, within TB17's window).
 MOTOR_RPM = 1800.0           # 4-pole 60 Hz synchronous speed (VFD setpoint)
 MOTOR_RPM_FULL_LOAD = 1750.0  # Typical 4-pole induction-motor full-load speed
+MOTOR_POWER_KW = 1.5        # 2 HP inverter-duty motor (VFD 1.5-2.2 kW)
 DRUM_TARGET_RPM = 450.0      # TB17 preferred shelling-drum speed
 DRIVE_RATIO = PULLEY_OD / DRIVE_PULLEY_OD  # 4:1 reduction
 DRUM_RPM = MOTOR_RPM / DRIVE_RATIO         # 450 rpm at the synchronous setpoint
