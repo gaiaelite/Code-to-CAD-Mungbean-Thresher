@@ -51,9 +51,9 @@ funnel, aspirator hood (budget version), winnowing screen (budget shaker), drive
 station is a small switch box with one rotary switch, an E-stop and a single
 gland - no separate local motor disconnect.
 Left out of this profile: transport carriage (`carriage_subframe`, wheels, jack
-stands), the cyclone separator, the suction blower, the shaft-end guard, the Acme
-jack hardware and the blower cable. The frame override drops the rear structure
-and blower rails
+stands), the cyclone separator and the suction blower (the patent feature,
+deferred), the shaft-end guard, the Acme jack hardware and the blower cable. The
+frame override drops the rear structure and blower rails
 (`build_frame(include_blower_supports=False, include_rear_supports=False)`). The
 machine is stationary and blocks/stands can hold the frame.
 

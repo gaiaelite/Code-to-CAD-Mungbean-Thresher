@@ -48,12 +48,14 @@ One machine, three build levels. The budget build is the field prototype, the
 standard build is constructed from its findings, and premium materials are used
 only once the standard is proven:
 
-1. **Budget** (~PHP 35k) — stationary test mule: no carriage/cyclone/blower,
-   cam-shaken Ø6 screen, basic VFD. Built first and tested in the field.
+1. **Budget** (~PHP 35k) — stationary test mule: no carriage/cyclone/blower
+   (the patent feature is deferred), cam-shaken Ø6 screen, basic VFD. Built
+   first and tested in the field.
 2. **Findings** — test results tabulated and analysed (shelling efficiency,
    kernel damage, throughput, losses, bridging, wear).
 3. **Standard** (~PHP 66k) — full machine, mid-market bought units, revised
-   from the findings.
+   from the findings; the first build carrying the cyclone +
+   negative-pressure blower patent feature.
 4. **Premium** (~PHP 100k, tag `premium-v1`) — premium materials and finish.
 
 Outputs: premium `docs/bom.*`; standard `docs/standard/*`; budget

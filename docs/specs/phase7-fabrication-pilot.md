@@ -545,3 +545,12 @@ Profiles: export_bom.py --profile {premium,standard,budget}; the budget also
 drives main_assembly.py/export_step.py --profile budget and
 render_views.py --profile budget --dims. All three BOMs are gated by
 tests/check_bom_cost.py.
+
+## Amendment 24 - cyclone + negative-pressure blower as the patent feature (2026-12-15)
+
+The cyclone separator together with the negative-pressure suction blower is the
+design's differentiating patent feature. It is deliberately absent from the
+budget build, which is field-tested first; the standard build is the first to
+carry it once the findings are analysed, and the premium build then adds premium
+materials and finish. The GitHub repository is private and for developer use, so
+the documentation may name the feature openly pending any filing.

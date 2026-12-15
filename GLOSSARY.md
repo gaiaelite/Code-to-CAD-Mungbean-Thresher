@@ -159,13 +159,13 @@ _Public wording_: The screen the beans land on while the husks are blown away.
 _Avoid_: Screen mesh, mesh sheet (those name only its infill)
 
 **Cyclone Separator**:
-The rear-mounted cyclone that spins the husk-laden air so husks drop downward while cleaned air passes up to the **Suction Blower**.
+The rear-mounted cyclone that spins the husk-laden air so husks drop downward while cleaned air passes up to the **Suction Blower**; with the blower it forms the **Patent Feature**.
 _Canonical part_: `CycloneSeparator_200mm`
 _Public wording_: The round separator that catches the husks out of the air.
 _Avoid_: Cyclone alone when the whole cyclone-and-blower assembly is meant, blower
 
 **Suction Blower**:
-The top-mounted bought fan unit that exhausts cleaned air from the **Cyclone Separator**, completing the suction path of **Pneumatic Husk Separation**.
+The top-mounted bought fan unit that exhausts cleaned air from the **Cyclone Separator**, completing the suction path of **Pneumatic Husk Separation**; with the cyclone it forms the **Patent Feature**.
 _Canonical part_: `SuctionBlower_200mm`
 _Public wording_: The fan that pulls air through the machine and blows the husks out.
 _Avoid_: Cyclone, suction fan (prose only)
@@ -257,12 +257,16 @@ The first, lowest-cost build (~PHP 35k), field-tested as the actual prototype: s
 _Public wording_: The cheap first machine that gets tested in the field.
 
 **Standard Build**:
-The full machine (~PHP 66k) with mid-market bought units, constructed after the **Budget Build** field findings are tabulated and analysed.
+The full machine (~PHP 66k) with mid-market bought units, constructed after the **Budget Build** field findings are tabulated and analysed; the first build carrying the **Patent Feature**.
 _Public wording_: The complete machine built from what the field test taught us.
 
 **Premium Build**:
 The high-specification machine (~PHP 100k, tag `premium-v1`) using premium materials and bought units, chosen only once the **Standard Build** proves the design.
 _Public wording_: The best-quality version, built once the design is proven.
+
+**Patent Feature**:
+The distinguishing mechanism of the design - the **Cyclone Separator** plus negative-pressure **Suction Blower** - deliberately deferred from the **Budget Build** and first carried by the **Standard Build**.
+_Public wording_: The special part of the design that makes this machine different, kept out of the cheap first build.
 
 ### Fabrication and verification
 

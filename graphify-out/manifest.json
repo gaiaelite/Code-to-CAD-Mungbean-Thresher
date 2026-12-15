@@ -308,15 +308,15 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797342094.1463957,
-    "seen": 1797342168.931863,
-    "ast_hash": "3da69cf56ddd4f036ba39788ccc9e781",
+    "mtime": 1797342725.714661,
+    "seen": 1797342763.2809312,
+    "ast_hash": "f210195a3102fa4d1990ead9c8f05ab5",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797342118.4410913,
-    "seen": 1797342168.9318666,
-    "ast_hash": "c016e63779fcebb684face891a53dfba",
+    "mtime": 1797342725.730994,
+    "seen": 1797342763.2809355,
+    "ast_hash": "aa0d2c9352d065cd4d92d3bd9f1db58f",
     "semantic_hash": ""
   },
   "docs/archive/README.md": {
@@ -338,9 +338,9 @@
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
-    "mtime": 1797342149.765381,
-    "seen": 1797342168.9318748,
-    "ast_hash": "97dabe0c53f7e40090d472bb98f39bdb",
+    "mtime": 1797342748.3851597,
+    "seen": 1797342763.280946,
+    "ast_hash": "95eaf7f62df7c0bfc1a99534513ac5b5",
     "semantic_hash": ""
   },
   "requirements.txt": {
@@ -356,9 +356,9 @@
     "semantic_hash": ""
   },
   "GLOSSARY.md": {
-    "mtime": 1797342135.23635,
-    "seen": 1797342168.931865,
-    "ast_hash": "b5b58dd35e06d172d167bc75590dccde",
+    "mtime": 1797342725.8287022,
+    "seen": 1797342763.2809336,
+    "ast_hash": "06e078677ee78f60a524c8e2b38bd75a",
     "semantic_hash": ""
   },
   "tests/check_carriage.py": {
@@ -434,9 +434,9 @@
     "semantic_hash": ""
   },
   "docs/budget-prototype.md": {
-    "mtime": 1797340929.9090288,
-    "seen": 1797340954.661529,
-    "ast_hash": "25c63d640eb3f9b18be6fde5a67140b5",
+    "mtime": 1797342748.0506997,
+    "seen": 1797342763.2809427,
+    "ast_hash": "ed664aa348ac9a90f32de880d4a44e48",
     "semantic_hash": ""
   },
   "docs/budget/bom.md": {
@@ -458,9 +458,9 @@
     "semantic_hash": ""
   },
   "docs/standard-prototype.md": {
-    "mtime": 1797340929.912534,
-    "seen": 1797340954.661533,
-    "ast_hash": "bfe4c0bd7bb611bc6cb74ba3d00ab58b",
+    "mtime": 1797342748.081467,
+    "seen": 1797342763.2809477,
+    "ast_hash": "d6ca51bc1d834bcc35fd3ca11bb050dd",
     "semantic_hash": ""
   },
   "docs/standard/bom.md": {

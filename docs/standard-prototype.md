@@ -17,8 +17,10 @@ targeting the PHP 70,000 ceiling. It sits between the budget test mule
 | `pricing/labor_model_standard.csv` | 20 h welder, 8 h machinist, 10 h assembly, 2 h paint |
 
 The assembly is the same full geometry as premium (`freecad_live/`), so no
-separate staging is needed. The premium BOM (`docs/bom.*`) and the budget BOM
-(`docs/budget/*`) are separate profiles and are never overwritten.
+separate staging is needed. The standard build is the first to carry the
+cyclone + negative-pressure blower **patent feature**, included here after the
+budget field findings are analysed. The premium BOM (`docs/bom.*`) and the
+budget BOM (`docs/budget/*`) are separate profiles and are never overwritten.
 
 ## Tier comparison
 | | Budget | **Standard** | Premium |
