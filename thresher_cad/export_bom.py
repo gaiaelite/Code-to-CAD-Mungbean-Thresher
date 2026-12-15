@@ -33,6 +33,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import config as cfg  # noqa: E402
 from assembly import PART_SPECS  # noqa: E402
+from budget_profile import BUDGET_EXCLUDE_BOM  # noqa: E402
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 GOLDEN = REPO_ROOT / "tests" / "golden_geometry.json"
@@ -333,13 +334,21 @@ def _rel(path):
 
 def main():
     parser = argparse.ArgumentParser(description="Generate the BOM and fabrication cost.")
-    parser.add_argument("--prices", default=str(PRICE_BOOK), help="price-book CSV (default: pricing/price_book.csv)")
-    parser.add_argument("--labor", default=str(LABOR_MODEL), help="labor-model CSV (default: pricing/labor_model.csv)")
-    parser.add_argument("--out-dir", default=str(REPO_ROOT / "docs"), help="output directory (default: docs/)")
-    parser.add_argument("--exclude", default="", help="comma-separated BOM keys to leave out (e.g. carriage_subframe)")
-    parser.add_argument("--title", default="Bill of Materials — Mungbean Thresher (Phase 7)",
-                        help="Markdown title")
+    parser.add_argument("--profile", choices=["premium", "budget"], default="premium",
+                        help="premium = docs/bom.* (tag premium-v1); budget = docs/budget/* (PHP 40k)")
+    parser.add_argument("--prices", default=None, help="price-book CSV (default: pricing/price_book.csv)")
+    parser.add_argument("--labor", default=None, help="labor-model CSV (default: pricing/labor_model.csv)")
+    parser.add_argument("--out-dir", default=None, help="output directory (default: docs/)")
+    parser.add_argument("--exclude", default=None, help="comma-separated BOM keys to leave out")
+    parser.add_argument("--title", default=None, help="Markdown title")
     args = parser.parse_args()
+    budget = args.profile == "budget"
+    args.prices = args.prices or str((PRICING_DIR / "price_book_budget.csv") if budget else PRICE_BOOK)
+    args.labor = args.labor or str((PRICING_DIR / "labor_model_budget.csv") if budget else LABOR_MODEL)
+    args.out_dir = args.out_dir or str((REPO_ROOT / "docs" / "budget") if budget else (REPO_ROOT / "docs"))
+    args.exclude = args.exclude if args.exclude is not None else (",".join(BUDGET_EXCLUDE_BOM) if budget else "")
+    args.title = args.title or ("Budget Prototype BOM (PHP 40k)" if budget
+                                else "Bill of Materials — Mungbean Thresher (Phase 7)")
     excluded = {k.strip() for k in args.exclude.split(",") if k.strip()}
 
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))

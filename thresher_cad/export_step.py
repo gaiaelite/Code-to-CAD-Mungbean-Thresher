@@ -1,3 +1,4 @@
+import argparse
 import time
 from pathlib import Path
 
@@ -35,5 +36,32 @@ def export_all_step():
     print(f"Done in {elapsed:.1f}s!")
 
 
+def export_budget_step():
+    """Budget-profile assembly STEP only (no per-part files, no premium overwrite)."""
+    from budget_profile import BUDGET_EXCLUDE_PARTS
+    from main_assembly import _to_rgb_float, build_entries
+
+    start_time = time.time()
+    repo_root = Path(__file__).resolve().parent.parent
+    out_path = repo_root / "exports" / "budget" / "MungbeanThresher_BudgetAssembly.step"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    print("Building budget assembly (PHP 40k profile)...")
+    entries = build_entries(exclude=BUDGET_EXCLUDE_PARTS)
+    assy = cq.Assembly(name="MungbeanThresher_BudgetAssembly")
+    for shape, name, color in entries:
+        assy.add(shape, name=name, color=cq.Color(*_to_rgb_float(color)))
+    assy.save(str(out_path))
+    print(f"Exported {len(entries)}-part budget assembly to: {out_path}")
+    print(f"Done in {time.time() - start_time:.1f}s!")
+
+
 if __name__ == "__main__":
-    export_all_step()
+    parser = argparse.ArgumentParser(description="Export STEP files for the main assembly.")
+    parser.add_argument("--profile", choices=["premium", "budget"], default="premium",
+                        help="premium = all parts + full assembly; budget = PHP 40k assembly only")
+    args = parser.parse_args()
+    if args.profile == "budget":
+        export_budget_step()
+    else:
+        export_all_step()

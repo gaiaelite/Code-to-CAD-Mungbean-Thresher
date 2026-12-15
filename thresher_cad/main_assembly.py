@@ -71,14 +71,14 @@ def build_entries(exclude=()):
     ]
 
 
-def assemble_machine():
-    # Build all parts through the assembly registry (thresher_cad/assembly.py),
+def assemble_machine(exclude=(), out_subdir="freecad_live"):
+    # Build parts through the assembly registry (thresher_cad/assembly.py),
     # which owns the builder wiring, canonical names, and colours.
-    assembly_parts = build_entries()
+    assembly_parts = build_entries(exclude=exclude)
 
-    # 1. Push all 18 named & colored parts to FreeCAD
+    # 1. Push the named & colored parts to FreeCAD staging
     project_dir = os.path.dirname(os.path.abspath(__file__))
-    push_to_freecad(assembly_parts, os.path.join(project_dir, "freecad_live"))
+    push_to_freecad(assembly_parts, os.path.join(project_dir, out_subdir))
 
     # 2. Also display in VS Code OCP CAD Viewer if active
     try:
@@ -96,4 +96,15 @@ def assemble_machine():
 
 
 if __name__ == "__main__":
-    assemble_machine()
+    import argparse
+
+    from budget_profile import BUDGET_EXCLUDE_PARTS
+
+    parser = argparse.ArgumentParser(description="Push the main assembly to FreeCAD staging.")
+    parser.add_argument("--profile", choices=["premium", "budget"], default="premium",
+                        help="premium = full assembly into freecad_live/; budget = PHP 40k subset into freecad_live_budget/")
+    args = parser.parse_args()
+    if args.profile == "budget":
+        assemble_machine(exclude=BUDGET_EXCLUDE_PARTS, out_subdir="freecad_live_budget")
+    else:
+        assemble_machine()

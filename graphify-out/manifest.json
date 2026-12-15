@@ -141,9 +141,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797332177.701148,
-    "seen": 1797332267.761729,
-    "ast_hash": "69609dda73f20aee1fc5e14c1bc7a362",
+    "mtime": 1797332815.6568274,
+    "seen": 1797332986.0239372,
+    "ast_hash": "c983814363602aeb80c1881f36c28d4e",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -165,10 +165,10 @@
     "semantic_hash": "1148ff66e7a44aa6adcedcf29fa62b61"
   },
   "thresher_cad/export_step.py": {
-    "mtime": 1797125330.521548,
-    "seen": 1797142399.5642447,
-    "ast_hash": "448d9751e7c3db81f0d68e517445c0ed",
-    "semantic_hash": "448d9751e7c3db81f0d68e517445c0ed"
+    "mtime": 1797332791.0075655,
+    "seen": 1797332986.0239434,
+    "ast_hash": "0b1b8c4874755a11004b68ac2793cca1",
+    "semantic_hash": ""
   },
   "thresher_cad/external_walls.py": {
     "mtime": 1797131874.547683,
@@ -189,9 +189,9 @@
     "semantic_hash": "020c1f20f29025c41ca249e443932e23"
   },
   "thresher_cad/main_assembly.py": {
-    "mtime": 1797296503.5171657,
-    "seen": 1797297625.5215764,
-    "ast_hash": "4e94e1893e1cd602496a23d0b7497267",
+    "mtime": 1797332791.0075655,
+    "seen": 1797332986.0239532,
+    "ast_hash": "9ffc25c7335c8a32f70cc16b0a5cb272",
     "semantic_hash": ""
   },
   "thresher_cad/motor_mount.py": {
@@ -435,15 +435,27 @@
     "semantic_hash": ""
   },
   "docs/budget-prototype.md": {
-    "mtime": 1797332245.0464015,
-    "seen": 1797332267.7617803,
-    "ast_hash": "579c183526f6d4333a4ea1c658b2e786",
+    "mtime": 1797332961.534313,
+    "seen": 1797332986.023991,
+    "ast_hash": "df5555d1144bf226376f8e1fe940b3b1",
     "semantic_hash": ""
   },
   "docs/budget/bom.md": {
-    "mtime": 1797332195.729062,
-    "seen": 1797332267.761782,
-    "ast_hash": "20ba946bcc076d3e9b6cabca1ce68361",
+    "mtime": 1797332832.1849563,
+    "seen": 1797332986.0239925,
+    "ast_hash": "8977c6a65911f074a90bded4d2f67214",
+    "semantic_hash": ""
+  },
+  "thresher_cad/budget_profile.py": {
+    "mtime": 1797332790.9240184,
+    "seen": 1797332986.0239236,
+    "ast_hash": "114fc6ac5cca41d79bcc6a72c4212828",
+    "semantic_hash": ""
+  },
+  "thresher_cad/freecad_live_budget/manifest.json": {
+    "mtime": 1797332867.3290899,
+    "seen": 1797332986.023948,
+    "ast_hash": "ff75e9ceb9cbb90bde9d058294426f8d",
     "semantic_hash": ""
   }
 }
