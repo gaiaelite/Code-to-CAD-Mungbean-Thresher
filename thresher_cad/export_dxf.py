@@ -1,7 +1,7 @@
 """Phase 7 DXF flat-pattern exports for laser-cut plate/sheet parts.
 
 Writes clean 2D profiles (millimetres) for the pilot flat parts:
-  dxf/EndCovers_20mm_55Bore_2x.dxf  one cover plate (qty 2), centre-origin:
+  dxf/EndCovers_6mm_Seal68_2x.dxf  one cover plate (qty 2), centre-origin:
                                     Ø540 outer, Ø55 bore, 8x Ø9 on PCD510
   dxf/SurfaceTop_Punched.dxf        deck plate, corner-origin (matches CAD
                                     global X/Y): 1000x750 outline, 500x500
@@ -281,9 +281,9 @@ def export_all_dxf():
     dxf_dir = repo_root / "dxf"
     dxf_dir.mkdir(parents=True, exist_ok=True)
 
-    cover_path = dxf_dir / "EndCovers_20mm_55Bore_2x.dxf"
+    cover_path = dxf_dir / "EndCovers_6mm_Seal68_2x.dxf"
     n = export_cover_dxf(cover_path)
-    print(f"[OK] {cover_path} ({n} circles: outer + bore + {n - 2} bolt holes, qty 2)")
+    print(f"[OK] {cover_path} ({n} circles: outer + boss hole + {n - 2} bolt holes, qty 2)")
 
     deck_path = dxf_dir / "SurfaceTop_Punched.dxf"
     n = export_deck_dxf(deck_path)
