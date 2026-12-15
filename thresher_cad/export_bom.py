@@ -1,9 +1,11 @@
 """Generate the fabrication BOM from the golden geometry + config.
 
-Outputs docs/bom.md and docs/bom.csv. Volumes/solids come from
-tests/golden_geometry.json (gate-verified, so the BOM cannot drift from the
-geometry the gate checks); dimensions/thicknesses come from config.py.
-Variant kits (pedal/engine) are built live for their masses.
+Outputs docs/bom.md and docs/bom.csv for the MAIN ELECTRIC-MOTOR assembly
+only. Volumes/solids come from tests/golden_geometry.json (gate-verified, so
+the BOM cannot drift from the geometry the gate checks);
+dimensions/thicknesses come from config.py. Pedal/engine prime-mover
+prototypes are incubated in prototypes/phase2_variants/ (Phase 2 testing)
+and are intentionally NOT listed here.
 
 Masses: mild steel 7850 kg/m3, cast iron 7200, PTFE 2200, rubber 1200.
 Bought-unit envelope solids (motor, blower) are not density-multiplied -
@@ -39,7 +41,7 @@ def belt_pitch_length(cy1, cz1, r1, cy2, cz2, r2):
 
 
 def part_rows(golden_by_key):
-    """Fabricated/bought rows for the 18 registry parts, in registry order."""
+    """Fabricated/bought rows for the 21 registry parts, in registry order."""
     angle_area = 2 * cfg.ANGLE_LEG * cfg.ANGLE_THICK - cfg.ANGLE_THICK ** 2  # 475 mm2
     frame_vol = golden_by_key["frame"]["volume_mm3"]
     angle_len_m = frame_vol / angle_area / 1000.0
@@ -139,59 +141,6 @@ def fastener_rows():
     ]
 
 
-def variant_rows():
-    from engine_drive import build_engine_drive
-    from pedal_drive import build_pedal_drive
-
-    rows = []
-    pedal = build_pedal_drive()
-    rows.append({"section": "Variant: pedal", "item": "Pedal crankset (chainring Ø180, 170 mm arms, pedals)",
-                 "qty": 1, "material": "Bicycle components (alloy/steel)",
-                 "stock_or_spec": "44T chainring, BB axle, bought pedals",
-                 "unit_mass_kg": None, "total_mass_kg": None, "finish": "-",
-                 "notes": f"Envelope volume {pedal['pedal_crankset'].Volume():.0f} mm3 (steel density not applicable)"})
-    def _pitch_r(teeth):
-        return 12.7 / (2 * math.sin(math.pi / teeth))
-
-    rows.append({"section": "Variant: pedal", "item": "Bicycle trainer module (frame + stands)",
-                 "qty": 1, "material": "Mild steel", "stock_or_spec": "Ø32 frame tubes, 6 mm plate stands (envelope modeled)",
-                 "unit_mass_kg": pedal["bicycle_trainer"].Volume() * STEEL,
-                 "total_mass_kg": pedal["bicycle_trainer"].Volume() * STEEL, "finish": "Paint",
-                 "notes": "Detachable stationary-bike module; floor-bolted feet, BB pedestal, dropout plates"})
-    rows.append({"section": "Variant: pedal", "item": "Rear hub assembly (hub + cluster + output sprocket)",
-                 "qty": 1, "material": "Steel (bought hub/cluster)", "stock_or_spec": f"Cluster {cfg.PEDAL_CLUSTER_TEETH}T + output {cfg.PEDAL_OUTPUT_TEETH}T sprockets",
-                 "unit_mass_kg": None, "total_mass_kg": None, "finish": "-",
-                 "notes": "Coaxial on hub axle at Y620/Z450 (bike reversed, seat front side); overall ratio 5.5x (~385 rpm at 70 rpm cadence)"})
-    rows.append({"section": "Variant: pedal", "item": "Bicycle chain + drive chain",
-                 "qty": "1 + 1", "material": "Steel chain",
-                 "stock_or_spec": f"Stage 1 ~{belt_pitch_length(cfg.PEDAL_BB_Y, cfg.PEDAL_BB_Z, _pitch_r(cfg.PEDAL_CHAIN_RING_TEETH), cfg.PEDAL_HUB_Y, cfg.PEDAL_HUB_Z, _pitch_r(cfg.PEDAL_CLUSTER_TEETH)):.0f} mm, stage 2 ~{belt_pitch_length(cfg.PEDAL_HUB_Y, cfg.PEDAL_HUB_Z, _pitch_r(cfg.PEDAL_OUTPUT_TEETH), cfg.W/2, cfg.CYL_CENTER_Z, _pitch_r(12)):.0f} mm",
-                 "unit_mass_kg": None, "total_mass_kg": None, "finish": "-",
-                 "notes": "Standard bicycle chain lengths (pitch 12.7)"})
-    rows.append({"section": "Variant: pedal", "item": "Drum cog + adapter hub",
-                 "qty": 1, "material": "Steel",
-                 "stock_or_spec": f"Cog Ø{cfg.PEDAL_COG_OD:.0f} (~12T) on Ø70 adapter hub",
-                 "unit_mass_kg": pedal["drum_sprocket"].Volume() * STEEL,
-                 "total_mass_kg": pedal["drum_sprocket"].Volume() * STEEL, "finish": "Paint",
-                 "notes": "Replaces driven pulley in pedal mode (same shaft stub/plane)"})
-
-    engine = build_engine_drive()
-    rows.append({"section": "Variant: engine", "item": "Engine mount (rails + slotted plate + feet)",
-                 "qty": 1, "material": "Mild steel", "stock_or_spec": "Angle rails + 8 mm slotted plate",
-                 "unit_mass_kg": engine["engine_mount"].Volume() * STEEL,
-                 "total_mass_kg": engine["engine_mount"].Volume() * STEEL, "finish": "Paint",
-                 "notes": "Rails weld to frame right bottom beam; slots along Y for belt tensioning"})
-    rows.append({"section": "Variant: engine", "item": "Engine (GX-class, envelope modeled)",
-                 "qty": 1, "material": "Bought engine", "stock_or_spec": "Placeholder envelope 190x300x410 mm + tank",
-                 "unit_mass_kg": None, "total_mass_kg": None, "finish": "-",
-                 "notes": "Select actual engine at purchase; shaft centre Y460/Z430, Ø20 stub"})
-    rows.append({"section": "Variant: engine", "item": "V-belt (engine)",
-                 "qty": 1, "material": "Rubber/fabric", "stock_or_spec": "Same section as motor belt",
-                 "unit_mass_kg": engine["drive_belt"].Volume() * RUBBER,
-                 "total_mass_kg": engine["drive_belt"].Volume() * RUBBER, "finish": "-",
-                 "notes": f"Pitch length ~{belt_pitch_length(cfg.W/2, cfg.CYL_CENTER_Z, cfg.PULLEY_OD/2, cfg.ENGINE_SHAFT_Y, cfg.ENGINE_SHAFT_Z, cfg.DRIVE_PULLEY_OD/2):.0f} mm (computed)"})
-    return rows
-
-
 def main():
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
     golden_by_key = {p["key"]: p for p in golden["parts"]}
@@ -202,7 +151,7 @@ def main():
     except Exception:
         commit = "unknown"
 
-    rows = part_rows(golden_by_key) + fastener_rows() + variant_rows()
+    rows = part_rows(golden_by_key) + fastener_rows()  # main electric-motor assembly only
 
     docs_dir = REPO_ROOT / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
@@ -225,8 +174,12 @@ def main():
         f"(source commit `{commit}` at generation) + `config.py`. Regenerate after any "
         "intentional geometry change (golden update) — do not hand-edit.",
         "",
+        "**Scope: main electric-motor assembly only** (21 registry parts + fasteners). "
+        "Pedal/engine prime-mover prototypes are incubated for Phase 2 prototype "
+        "testing in `prototypes/phase2_variants/` and are not included in this BOM.",
+        "",
         "Masses: mild steel 7850 kg/m³, cast iron 7200, PTFE 2200, rubber 1200, "
-        "from modeled material volumes. Bought-unit envelopes (motor, blower, engine) "
+        "from modeled material volumes. Bought-unit envelopes (motor, blower) "
         "are **not** density-multiplied — see notes. All dimensions mm unless noted.",
         "",
     ]
@@ -254,7 +207,7 @@ def main():
     lines.append("## Notes")
     lines.append("")
     lines.append(f"- Fabricated + bought massed items total ≈ **{fabricated:.1f} kg** "
-                 "(excludes motor/blower/engine bought-unit masses, marked TBD).")
+                 "(excludes motor/blower bought-unit masses, marked TBD).")
     lines.append("- Frame angle-bar figure is a volume/section estimate — confirm against "
                  "the frame cut list before batch cutting (add cutting allowance + welds).")
     lines.append("- Drum mesh holes (Ø0.5 in CAD) are nominal for visual/perforation effect; "

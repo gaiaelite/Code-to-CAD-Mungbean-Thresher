@@ -8,7 +8,7 @@ This machine separates mung beans from dry pods and dust in five stages:
 2. **Mechanical Threshing (`drum.py`, `shaft_assembly.py`, `bearings.py`):** A `50 mm` rotating shaft with 6 radial rows of `150 mm` spikes shatters dry pods inside a `500 mm` diameter perforated drum (fabrication perforation Ø6 on the DXF flat pattern; CAD mesh is nominal), sealed at both ends with PTFE rotary shaft seals and supported by UCF210 flange bearings bolted to reinforced end walls.
 3. **Gravity Discharge & Dust Isolation (`exit_funnel.py`, `external_walls.py`):** Enclosed upper side walls contain airborne dust while shelled beans drop through a tapered bottom chute (`1000 x 750 mm` to `500 x 200 mm`). Angled internal baffles separate shaft-seal dust from the center bean stream.
 4. **Pneumatic Husk Separation (`winnowing_screen.py`, `aspirator_hood.py`, `cyclone_blower.py`):** Below the exit chute (`Z = 450` to `600 mm`), beans land on a static inclined winnowing screen (framed Ø6-perforated panel) inside the aspirator hood; a cross-flow pulls intake air across the falling beans into a `200 mm` duct. A rear-mounted cyclone drops husks downward while the top `200 mm` centrifugal blower exhausts clean air.
-5. **Structural Frame & Drive (`frame.py`, `motor_mount.py`, `pedal_drive.py`, `engine_drive.py`, `carriage.py`):** A 50x50x5 angle-bar steel frame with dedicated floor-standing support legs carries the main drum, rear cyclone/blower assembly, and a right-side slotted motor mount driving the drum pulley via V-belt. Pedal/bicycle and engine drive adapters (standalone variant builders) dock onto the same drive interface — see `main_assembly_pedal.py` / `main_assembly_engine.py` for complete operating assemblies in those configurations — and a detachable two-wheel transport carriage (integrated as the final three assembly parts) bolts under the frame for towing.
+5. **Structural Frame & Drive (`frame.py`, `motor_mount.py`, `carriage.py`):** A 50x50x5 angle-bar steel frame with dedicated floor-standing support legs carries the main drum, rear cyclone/blower assembly, and a right-side slotted electric-motor mount driving the drum pulley via V-belt (the main assembly prime mover). A detachable two-wheel transport carriage (integrated as the final three assembly parts) bolts under the frame for towing. Pedal/bicycle and engine prime-mover prototypes are **incubated for Phase 2 prototype testing** in `prototypes/phase2_variants/` — see that README; they are not part of the main build, CI, BOM, or exports.
 
 ## Project Structure
 ```text
@@ -28,16 +28,15 @@ Code-to-CAD-Mungbean-Thresher/
 │   ├── cyclone_blower.py    # 200 mm cyclone separator and top-mounted suction fan
 │   ├── motor_mount.py       # Slotted motor platform, drive pulley, and V-belt
 │   ├── carriage.py          # Detachable two-wheel transport carriage (integrated)
-│   ├── pedal_drive.py       # Pedal/bicycle drive variant (standalone adapter)
-│   ├── engine_drive.py      # Engine drive variant (standalone adapter)
 │   ├── assembly.py          # Single registry: builders, names, colours (21 parts)
 │   ├── cq_helpers.py        # Shared angle-bar / shape / bolt-pattern helpers
 │   ├── export_step.py       # STEP exports (parts/ + full assembly)
 │   ├── export_dxf.py        # Laser-cut DXF flat patterns (dxf/)
 │   ├── export_bom.py        # BOM generation (docs/bom.md/.csv)
-│   ├── main_assembly_pedal.py   # Pedal-drive operating assembly (20 parts)
-│   ├── main_assembly_engine.py  # Engine-drive operating assembly (22 parts)
-│   └── main_assembly.py     # Master assembly script combining all 21 components
+│   └── main_assembly.py     # Master assembly (electric motor, 21 components)
+├── prototypes/
+│   └── phase2_variants/     # INCUBATED Phase 2 prototypes: pedal + engine drives
+│                            #   (frozen; excluded from CI/BOM/exports — see its README)
 ├── parts/                   # Individual exported component CAD files (STEP)
 ├── exports/                 # Full assembly exports (STEP / GLB / SVG)
 ├── dxf/                     # Laser-cut flat patterns (covers, deck, panels, drum shell)
@@ -57,16 +56,19 @@ Code-to-CAD-Mungbean-Thresher/
    python thresher_cad/frame.py
    python thresher_cad/main_assembly.py
    ```
-5. **Verify** (geometry gate + drive-variant gate) and **export** fabrication files:
+5. **Verify** (geometry + carriage gates) and **export** fabrication files
+   (all for the main electric-motor assembly):
    ```powershell
    python tests/check_geometry.py
-   python tests/check_variants.py
+   python tests/check_carriage.py
    python thresher_cad/export_step.py   # STEP files
    python thresher_cad/export_dxf.py    # laser-cut DXF flat patterns
-   python thresher_cad/export_bom.py    # docs/bom.md/.csv
+   python thresher_cad/export_bom.py    # docs/bom.md/.csv (main assembly only)
    ```
-   Variant operating assemblies: `python thresher_cad/main_assembly_pedal.py` /
-   `python thresher_cad/main_assembly_engine.py` (own staging folders, OCP viewer push).
+   Archived Phase 2 prototype operating assemblies (pedal 20 parts / engine
+   22 parts; own staging folders, OCP viewer push):
+   `python prototypes/phase2_variants/main_assembly_pedal.py` /
+   `python prototypes/phase2_variants/main_assembly_engine.py`.
 
 ## Fabrication Package
 
@@ -75,7 +77,8 @@ Code-to-CAD-Mungbean-Thresher/
 - **STEP files:** `parts/` (per-part) + `exports/MungbeanThresher_FullAssembly.step`; presentation GLB/SVG in `exports/`
 - **Design spec & decisions:** `docs/specs/phase7-fabrication-pilot.md` (fabrication detailing, amendments 1–10); superseded layout proposal archived at `docs/archive/v0.1.txt`
 - **Glossary:** `GLOSSARY.md` — canonical machine, variant, and fabrication terms, each with a plain-language public wording
-- **CI** (`.github/workflows/build_cad.yml`) re-runs the geometry + variant gates and rebuilds/uploads STEP and GLB/SVG artifacts on every push/PR
+- **Phase 2 prototypes (incubated):** `prototypes/phase2_variants/` — pedal/engine prime movers, frozen for prototype testing; excluded from CI, gates, BOM and exports (restore instructions in its README)
+- **CI** (`.github/workflows/build_cad.yml`) re-runs the geometry + carriage gates and rebuilds/uploads STEP and GLB/SVG artifacts on every push/PR (main electric-motor assembly)
 
 ## OpenCode Commands
 

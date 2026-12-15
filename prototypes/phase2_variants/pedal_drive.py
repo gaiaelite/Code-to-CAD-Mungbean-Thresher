@@ -1,4 +1,6 @@
-"""Pedal / bicycle drive variant (Phase 7, Amendment 14 two-stage drive).
+"""PHASE 2 PROTOTYPE — INCUBATED/FROZEN (see prototypes/phase2_variants/README.md).
+
+Pedal / bicycle drive variant (Phase 7, Amendment 14 two-stage drive).
 
 A detachable stationary-bicycle trainer module (bicycle frame triangle on
 floor stands, wheel removed) carries the crankset and rear hub. Stage 1:
@@ -6,10 +8,18 @@ floor stands, wheel removed) carries the crankset and rear hub. Stage 1:
 24T output sprocket coaxial on the rear hub -> chain to the 12T drum cog on
 the drum shaft stub. Overall ratio (44/16)x(24/12) = 5.5x (~385 rpm drum
 speed at a 70 rpm cadence). Not part of the main assembly - build/verify
-standalone (tests/check_variants.py) or via main_assembly_pedal.py.
+standalone (prototypes/phase2_variants/check_variants.py) or via
+main_assembly_pedal.py (same folder). Incubated for Phase 2 prototype testing:
+excluded from CI, the main geometry gate, BOM and exports; do not edit for
+main-assembly changes.
 """
 
 import math
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "thresher_cad"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import cadquery as cq
 import config as cfg

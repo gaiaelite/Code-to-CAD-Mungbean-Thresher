@@ -124,6 +124,8 @@ BLOWER_FLANGE_THICK = 6.0
 BLOWER_RAIL_XS = [440.0, 760.0]     # Frame support rails under blower base plate
 BLOWER_MOUNT_YS = [820.0, 1120.0]   # Blower base mounting-bolt Y positions (M8)
 
+# ARCHIVED Phase 2 prototype constants (incubated in prototypes/phase2_variants/;
+# NOT used by the main electric-motor assembly; allowlisted in the geometry gate).
 # Pedal / Bicycle Drive Variant (Phase 7): detachable stationary-bike module,
 # two-stage chain drive (crank -> rear hub cluster -> output sprocket -> drum cog)
 PEDAL_BB_Y = 1050.0        # Bottom-bracket (crank axle) centre, global Y (bike reversed: faces +Y)
@@ -137,7 +139,7 @@ PEDAL_OUTPUT_TEETH = 24    # Hub output sprocket driving the drum chain
 PEDAL_COG_OD = 56.0          # Drum-shaft cog (~12T with teeth envelope)
 PEDAL_CRANK_ARM = 170.0      # Standard bicycle crank arm length
 
-# Engine Drive Variant (Phase 7)
+# Engine Drive Variant (Phase 7, archived Phase 2 prototype — see above)
 ENGINE_SHAFT_Y = 460.0     # Engine crankshaft centre (global Y; shaft along X)
 ENGINE_SHAFT_Z = 430.0
 

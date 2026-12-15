@@ -418,3 +418,18 @@ rows. Regenerate after every intentional golden update; do not hand-edit.
 - Bolt-axis probes intersect zero material in cyclone/blower/frame at both
   patterns. Cyclone body seams and support-ear welds remain welded permanent
   structure per the joint philosophy.
+
+
+## Amendment 17 — pedal/engine prototypes incubated for Phase 2 (2026-12-15)
+
+Owner decision: the main assembly is the **electric-motor configuration only**
+for now. The pedal (bicycle-trainer, Amendment 14/15) and engine (Amendment 7/16)
+prime-mover prototypes are isolated — frozen — under
+prototypes/phase2_variants/ for **Phase 2 prototype testing**, excluded from
+CI, 	ests/check_geometry.py, docs/bom.md/.csv, and all exports. Their
+PEDAL_*/ENGINE_* constants remain in config.py (gate-allowlisted) so the
+frozen code still runs standalone from the archive folder; restore instructions
+are in prototypes/phase2_variants/README.md. The transport carriage is NOT
+part of the incubation: it stays integrated in the main assembly, with its
+checks split into the active 	ests/check_carriage.py (replacing the CI
+variant step). No geometry changed by this isolation — golden file untouched.

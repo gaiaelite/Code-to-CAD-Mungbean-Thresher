@@ -1,4 +1,4 @@
-"""Phase 7 drive-variant gate (pedal + engine adapters).
+"""PHASE 2 PROTOTYPE — INCUBATED/FROZEN. Phase 7 drive-variant gate (pedal + engine adapters).
 
 The pedal and engine drive variants are standalone builders (not part of the
 main assembly registry - they are interchangeable alternatives to the motor
@@ -13,14 +13,17 @@ interfaces only:
     centre and its belt clears the engine envelope.
 
 Exit 0 = pass, 1 = failure. Run from the repo root:
-  .\\.venv\\Scripts\\python.exe tests\\check_variants.py
+  .\\.venv\\Scripts\\python.exe prototypes\\phase2_variants\\check_variants.py
+Incubated for Phase 2 prototype testing: NOT run in CI (the carriage section
+below now also lives in the active tests/check_carriage.py gate).
 """
 
 import pathlib
 import sys
 import time
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "thresher_cad"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "thresher_cad"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import cadquery as cq  # noqa: E402
 import config as cfg  # noqa: E402

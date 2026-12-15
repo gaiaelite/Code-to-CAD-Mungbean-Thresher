@@ -4,8 +4,10 @@ parts/
 exports/
 dxf/
 thresher_cad/freecad_live/
-thresher_cad/freecad_live_pedal/
-thresher_cad/freecad_live_engine/
+prototypes/phase2_variants/freecad_live_pedal/
+prototypes/phase2_variants/freecad_live_engine/
+# Archived Phase 2 pedal/engine prototypes: excluded from the main graph
+prototypes/
 live_preview.brep
 graphify-out/
 *.glb

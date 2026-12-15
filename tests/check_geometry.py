@@ -66,7 +66,11 @@ def shape_record(spec, shape):
     }
 
 
-UNUSED_CONFIG_ALLOWLIST = {"SHAFT_DIA"}  # used in config.py:62 to derive SHAFT_R
+UNUSED_CONFIG_ALLOWLIST = {"SHAFT_DIA"}  # used in config.py to derive SHAFT_R
+# PEDAL_*/ENGINE_* are the archived Phase 2 variants
+# (prototypes/phase2_variants/): intentionally unused by main thresher_cad/*.py,
+# kept in config.py so the frozen prototypes still run. See prototypes README.
+ARCHIVED_VARIANT_PREFIXES = ("PEDAL_", "ENGINE_")
 
 
 def static_config_checks():
@@ -96,7 +100,8 @@ def static_config_checks():
                 referenced.add(node.args[1].value)
                 if node.func.id == "getattr":
                     failures.append(f"{path.name}:{node.lineno}: getattr(cfg, {node.args[1].value!r}, ...) still used; use cfg.{node.args[1].value} directly")
-    unused = sorted(defined - referenced - UNUSED_CONFIG_ALLOWLIST)
+    archived = {k for k in defined if k.startswith(ARCHIVED_VARIANT_PREFIXES)}
+    unused = sorted(defined - referenced - UNUSED_CONFIG_ALLOWLIST - archived)
     if unused:
         failures.append(f"unused config constants (wire in or remove): {unused}")
     return failures

@@ -3,8 +3,9 @@
 Front-towed (toward -Y/operator side), rigid axle, bolt-on subframe. The
 carriage lifts the machine by CARRIAGE_LIFT (350 mm) for transport; all
 carriage geometry here is in GROUND coordinates (machine frame bottom at
-Z=CARRIAGE_LIFT). Not part of the main assembly - interchangeable transport
-accessory, verified standalone by tests/check_variants.py.
+Z=CARRIAGE_LIFT). Integrated in the main electric-motor assembly registry;
+verified by tests/check_carriage.py (pedal/engine prototypes are archived
+separately in prototypes/phase2_variants/).
 
 Returns are in MACHINE coordinates (frame bottom at Z=0, ground at
 Z=-CARRIAGE_LIFT) so the carriage integrates into the main assembly under

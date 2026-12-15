@@ -1,4 +1,6 @@
-"""Main assembly with the gasoline/diesel engine prime mover (Phase 7 variant).
+"""PHASE 2 PROTOTYPE — INCUBATED/FROZEN (see prototypes/phase2_variants/README.md).
+
+Main assembly with the gasoline/diesel engine prime mover (Phase 7 variant).
 
 Operating configuration: the registry machine without the motor trio
 (motor bracket/unit/V-belt). The Ø300 driven pulley stays (the engine belt
@@ -9,11 +11,17 @@ the right wheel (top at Z=210 machine coords) fouls the low engine mount/
 envelope - the engine unit must be removed from its plate before towing
 with the carriage (see spec Amendment 16).
 
-Pushes BREPs to freecad_live_engine/ (separate from the main freecad_live/
-staging) and shows the assembly in the OCP VS Code viewer if active.
+Pushes BREPs to freecad_live_engine/ in this folder (separate from the main
+freecad_live/ staging) and shows the assembly in the OCP VS Code viewer if
+active. Incubated for Phase 2 prototype testing: excluded from CI/main gate.
 """
 
 import os
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "thresher_cad"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from engine_drive import build_engine_drive
 from frame import build_frame

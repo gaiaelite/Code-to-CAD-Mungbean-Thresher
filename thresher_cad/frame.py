@@ -98,7 +98,8 @@ def build_frame(include_motor_mount: bool = True) -> cq.Compound:
         )
 
     # 5. External Right (X = 1000 to 1340 mm) Motor Mount Vertical Support Legs
-    # (skipped for pedal/engine variant assemblies - motor-only protrusion)
+    # (skipped for the archived pedal/engine prototype assemblies in
+    # prototypes/phase2_variants/ - motor-only protrusion)
     if include_motor_mount:
         # 5. External Right (X = 1000 to 1340 mm) Motor Mount Vertical Support Legs
         plat_len_x = cfg.MOTOR_PLAT_X

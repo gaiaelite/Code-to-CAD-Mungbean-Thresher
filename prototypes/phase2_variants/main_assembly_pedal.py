@@ -1,4 +1,6 @@
-"""Main assembly with the pedal/bicycle prime mover (Phase 7 variant).
+"""PHASE 2 PROTOTYPE — INCUBATED/FROZEN (see prototypes/phase2_variants/README.md).
+
+Main assembly with the pedal/bicycle prime mover (Phase 7 variant).
 
 Operating configuration: the registry machine without the motor trio
 (motor bracket/unit/V-belt), without the driven pulley (replaced by the
@@ -7,11 +9,17 @@ on its frame posts, bicycle trainer feet on the floor), and with the slim
 frame (no motor protrusion). The two-stage pedal drive parts from
 pedal_drive.py are appended in their place: 14 base + 6 pedal = 20 parts.
 
-Pushes BREPs to freecad_live_pedal/ (separate from the main freecad_live/
-staging) and shows the assembly in the OCP VS Code viewer if active.
+Pushes BREPs to freecad_live_pedal/ in this folder (separate from the main
+freecad_live/ staging) and shows the assembly in the OCP VS Code viewer if
+active. Incubated for Phase 2 prototype testing: excluded from CI/main gate.
 """
 
 import os
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "thresher_cad"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from frame import build_frame
 from main_assembly import build_entries, push_to_freecad

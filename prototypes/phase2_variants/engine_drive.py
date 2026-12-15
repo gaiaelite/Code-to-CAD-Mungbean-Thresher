@@ -1,4 +1,6 @@
-"""Gasoline/diesel engine drive variant (Phase 7, interface per spec Q8/Q9).
+"""PHASE 2 PROTOTYPE — INCUBATED/FROZEN (see prototypes/phase2_variants/README.md).
+
+Gasoline/diesel engine drive variant (Phase 7, interface per spec Q8/Q9).
 
 Interchangeable with the motor variant: a small engine (GX-class envelope)
 sits on a slotted mount plate carried by extension rails welded to the
@@ -6,10 +8,18 @@ frame's right bottom beam, its crankshaft along X in the common belt plane
 (X=1060-1085, same as the driven pulley), driving the drum shaft by V-belt.
 Tensioning is by sliding the engine in its mount slots (along Y) with jack
 bolts. Not part of the main assembly - build/verify standalone
-(tests/check_variants.py) or swap in place of the motor mount.
+(prototypes/phase2_variants/check_variants.py) or swap in place of the motor
+mount. Incubated for Phase 2 prototype testing: excluded from CI, the main
+geometry gate, BOM and exports; do not edit for main-assembly changes.
 The engine block/tank/starter are a bought-unit envelope for fit checking,
 like the motor envelope in motor_mount.py.
 """
+
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "thresher_cad"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import cadquery as cq
 import config as cfg

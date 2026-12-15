@@ -27,10 +27,12 @@ jobs:
         env:
           PYTHONPATH: thresher_cad
         run: python tests/check_geometry.py
-      - name: Check drive variants (pedal + engine adapters)
+      - name: Check transport carriage (main assembly)
         env:
           PYTHONPATH: thresher_cad
-        run: python tests/check_variants.py
+        run: python tests/check_carriage.py
+      # Pedal/engine drive prototypes are incubated in
+      # prototypes/phase2_variants/ (Phase 2 testing) — deliberately not run in CI.
       - name: Build STEP files (per-part + full assembly)
         env:
           PYTHONPATH: thresher_cad

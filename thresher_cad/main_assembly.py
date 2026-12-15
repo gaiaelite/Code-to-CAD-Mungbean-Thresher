@@ -58,9 +58,10 @@ def push_to_freecad(assembly_parts: list[tuple], out_dir: str) -> None:
 def build_entries(exclude=()):
     """Registry parts as (shape, canonical name, CSS colour) triples.
 
-    `exclude` holds registry keys to skip (drive-variant assemblies in
-    main_assembly_pedal.py / main_assembly_engine.py swap the motor trio
-    for their own drive parts)."""
+    `exclude` holds registry keys to skip. The main assembly is the
+    electric-motor configuration with no exclusions; the archived Phase 2
+    pedal/engine prototype assemblies (prototypes/phase2_variants/) use this
+    to swap the motor trio for their own drive parts."""
     excluded = set(exclude)
     parts = build_parts(keys=[s.key for s in PART_SPECS if s.key not in excluded])
     return [
