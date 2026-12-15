@@ -166,6 +166,18 @@ def interface_checks(parts, bbox_tol):
         add("seal od (bbox Y/Z) == cover bore dia",
             approx(bb.ylen, cfg.COVER_BORE_DIA, bbox_tol) and approx(bb.zlen, cfg.COVER_BORE_DIA, bbox_tol),
             f"bbox {bb.ylen:.1f} x {bb.zlen:.1f} vs bore {cfg.COVER_BORE_DIA}")
+    # Safety guards (2026-12-15): must enclose without fouling rotating parts.
+    for gkey, rkey in [("belt_guard", "pulley"), ("belt_guard", "v_belt"),
+                       ("belt_guard", "motor_unit"), ("belt_guard", "motor_bracket"),
+                       ("shaft_end_guard", "spiked_shaft")]:
+        if gkey in parts and rkey in parts:
+            vol = parts[gkey].intersect(parts[rkey]).Volume()
+            add(f"{gkey} clears {rkey}",
+                approx(vol, 0.0, 0.5), f"intersect {vol:.1f} mm3")
+    if "feed_throat_grate" in parts and "surface_top" in parts:
+        add("feed grate above deck (grate zmin > deck zmax)",
+            bbox("feed_throat_grate").zmin > bbox("surface_top").zmax,
+            f"grate zmin {bbox('feed_throat_grate').zmin:.1f} vs deck zmax {bbox('surface_top').zmax:.1f}")
     return results
 
 

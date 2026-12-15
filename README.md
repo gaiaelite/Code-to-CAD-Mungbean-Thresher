@@ -8,7 +8,7 @@ This machine separates mung beans from dry pods and dust in five stages:
 2. **Mechanical Threshing (`drum.py`, `shaft_assembly.py`, `bearings.py`):** A `50 mm` rotating shaft with 6 radial rows of `150 mm` spikes shatters dry pods inside a `500 mm` diameter perforated drum (fabrication perforation Ø6 on the DXF flat pattern; CAD mesh is nominal), sealed at both ends with PTFE rotary shaft seals and supported by UCF210 flange bearings bolted to reinforced end walls.
 3. **Gravity Discharge & Dust Isolation (`exit_funnel.py`, `external_walls.py`):** Enclosed upper side walls contain airborne dust while shelled beans drop through a tapered bottom chute (`1000 x 750 mm` to `500 x 200 mm`). Angled internal baffles separate shaft-seal dust from the center bean stream.
 4. **Pneumatic Husk Separation (`winnowing_screen.py`, `aspirator_hood.py`, `cyclone_blower.py`):** Below the exit chute (`Z = 450` to `600 mm`), beans land on a static inclined winnowing screen (framed Ø6-perforated panel) inside the aspirator hood; a cross-flow pulls intake air across the falling beans into a `200 mm` duct. A rear-mounted cyclone drops husks downward while the top `200 mm` centrifugal blower exhausts clean air.
-5. **Structural Frame & Drive (`frame.py`, `motor_mount.py`, `carriage.py`):** A 50x50x5 angle-bar steel frame with dedicated floor-standing support legs carries the main drum, rear cyclone/blower assembly, and a right-side slotted electric-motor mount driving the drum pulley via V-belt (the main assembly prime mover). A detachable two-wheel transport carriage (integrated as the final three assembly parts) bolts under the frame for towing. Pedal/bicycle and engine prime-mover prototypes are **incubated for Phase 2 prototype testing** in `prototypes/phase2_variants/` — see that README; they are not part of the main build, CI, BOM, or exports.
+5. **Structural Frame & Drive (`frame.py`, `motor_mount.py`, `carriage.py`):** A 50x50x5 angle-bar steel frame with dedicated floor-standing support legs carries the main drum, rear cyclone/blower assembly, and a right-side slotted electric-motor mount driving the drum pulley via V-belt (the main assembly prime mover). A detachable two-wheel transport carriage (integrated as assembly parts) bolts under the frame for towing. Safety guards enclose rotating parts (`guards.py`): a mixed mesh/solid belt guard (≤12 mm fab mesh, removable solid service panel), a left shaft-end cup, and a 6 mm-gap feed-throat bar grate; electrical controls are modeled as an envelope (`controls.py`, front-left enclosure + motor disconnect). Assembly total: 25 parts. Pedal/bicycle and engine prime-mover prototypes are **incubated for Phase 2 prototype testing** in `prototypes/phase2_variants/` — see that README; they are not part of the main build, CI, BOM, or exports.
 
 ## Project Structure
 ```text
@@ -28,12 +28,14 @@ Code-to-CAD-Mungbean-Thresher/
 │   ├── cyclone_blower.py    # 200 mm cyclone separator and top-mounted suction fan
 │   ├── motor_mount.py       # Slotted motor platform, drive pulley, and V-belt
 │   ├── carriage.py          # Detachable two-wheel transport carriage (integrated)
-│   ├── assembly.py          # Single registry: builders, names, colours (21 parts)
+│   ├── assembly.py          # Single registry: builders, names, colours (25 parts)
 │   ├── cq_helpers.py        # Shared angle-bar / shape / bolt-pattern helpers
 │   ├── export_step.py       # STEP exports (parts/ + full assembly)
 │   ├── export_dxf.py        # Laser-cut DXF flat patterns (dxf/)
 │   ├── export_bom.py        # BOM generation (docs/bom.md/.csv)
-│   └── main_assembly.py     # Master assembly (electric motor, 21 components)
+│   ├── guards.py            # Safety guards: belt guard, shaft cup, feed grate
+│   ├── controls.py          # Control enclosure + disconnects (envelope)
+│   └── main_assembly.py     # Master assembly (electric motor, 25 components)
 ├── prototypes/
 │   └── phase2_variants/     # INCUBATED Phase 2 prototypes: pedal + engine drives
 │                            #   (frozen; excluded from CI/BOM/exports — see its README)
@@ -89,8 +91,8 @@ Full operating instructions live in `AGENTS.md`.
 | Command | Usage | What it does |
 |---|---|---|
 | `/preview` | `/preview <module>` | Build one part (e.g. `drum`, `frame`, `cyclone_blower`) in script mode for the OCP VS Code viewer, then validate it in memory. Reports validity, solids, volume (mm3), bounding box, and elapsed time. Does not edit source files. |
-| `/check-geometry` | `/check-geometry [module]` | Read-only validation. With no argument, builds all 13 builders / 21 shapes and reports validity, volume, bounding box, plus interface numbers from `config.py`. Runs as a background subagent; edits and exports nothing. |
-| `/export-all` | `/export-all [step\|presentation\|cutaway\|views]` | Regenerates exports sequentially and verifies each output by fresh modification time and non-zero size. With no argument, runs all four stages: `step` (21 `parts/*.step` + full assembly STEP), `presentation` (GLB), `cutaway` (cutaway GLB), `views` (4-view SVG sheet). Overwrites generated files in `parts/` and `exports/`. |
+| `/check-geometry` | `/check-geometry [module]` | Read-only validation. With no argument, builds all 15 builders / 25 shapes and reports validity, volume, bounding box, plus interface numbers from `config.py`. Runs as a background subagent; edits and exports nothing. |
+| `/export-all` | `/export-all [step\|presentation\|cutaway\|views]` | Regenerates exports sequentially and verifies each output by fresh modification time and non-zero size. With no argument, runs all four stages: `step` (25 `parts/*.step` + full assembly STEP), `presentation` (GLB), `cutaway` (cutaway GLB), `views` (4-view SVG sheet). Overwrites generated files in `parts/` and `exports/`. |
 
 Examples:
 
@@ -112,4 +114,3 @@ Direct shell equivalents (Windows, project venv):
 > Maintenance: when a command in `.opencode/commands/` is added, renamed, or
 > removed, update the table above in the same commit so these notes stay current.
 
-dec 13

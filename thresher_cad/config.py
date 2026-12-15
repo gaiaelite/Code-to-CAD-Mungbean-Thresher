@@ -160,3 +160,31 @@ MOTOR_PLATE_THICK = 6.0
 MOTOR_CENTER_Y = 435.0
 MOTOR_SHAFT_Z = 840.0
 DRIVE_PULLEY_OD = 75.0
+
+# Safety Guards (owner decisions: style D mixed mesh/solid, S1 belt aperture,
+# G3 feed-throat bar grate 6 mm gap, removable solid belt-service panel)
+GUARD_FRAME_W = 25.0         # Guard panel border/frame bar width
+GUARD_PANEL_THICK = 4.0      # Mesh lattice / solid panel thickness
+GUARD_MESH_APERTURE = 12.0   # FABRICATION expanded-mesh aperture max (S1, <=12 mm);
+                             # CAD lattice pitch is 4x this (nominal, like drum mesh)
+GUARD_MESH_BAR = 6.0         # CAD lattice bar width
+GUARD_BELT_X0 = 1040.0       # Belt guard envelope (clears 300/75 mm pulleys + V-belt)
+GUARD_BELT_X1 = 1140.0
+GUARD_BELT_Y0 = 195.0
+GUARD_BELT_Y1 = 625.0
+GUARD_BELT_Z0 = 755.0
+GUARD_BELT_Z1 = 1425.0
+GUARD_SHAFT_END_X = -155.0   # Left shaft-end cup: closed end / open (bearing) end X
+GUARD_SHAFT_OPEN_X = -62.0
+GUARD_SHAFT_OD = 120.0       # Cup outside diameter (shaft stub Ø50 + clearance)
+FEED_GRATE_GAP = 6.0         # G3: clear gap between grate bars (pods pass, hands/tools blocked)
+FEED_GRATE_BAR_W = 6.0       # Grate bar width (Y); pitch = gap + bar width
+FEED_GRATE_Z = 1545.0        # Grate underside Z (inside funnel, above deck top Z=1520)
+
+# Electrical Controls (envelope model: front-left enclosure + motor disconnect)
+CONTROL_ENC_W = 400.0        # Main enclosure size (X x Y-depth x Z-height)
+CONTROL_ENC_D = 150.0
+CONTROL_ENC_H = 300.0
+CONTROL_ENC_CX = 300.0       # Enclosure centre (front-left post, door facing -Y)
+CONTROL_ENC_CY = -95.0
+CONTROL_ENC_CZ = 1200.0

@@ -188,6 +188,42 @@
         0.549,
         0.0
       ]
+    },
+    {
+      "name": "BeltGuard_MainDrive",
+      "file": "BeltGuard_MainDrive.brep",
+      "color": [
+        1.0,
+        0.549,
+        0.0
+      ]
+    },
+    {
+      "name": "ShaftEndGuard_Left",
+      "file": "ShaftEndGuard_Left.brep",
+      "color": [
+        1.0,
+        0.549,
+        0.0
+      ]
+    },
+    {
+      "name": "FeedThroatGrate_G3",
+      "file": "FeedThroatGrate_G3.brep",
+      "color": [
+        0.8549,
+        0.6471,
+        0.1255
+      ]
+    },
+    {
+      "name": "ControlEnclosureAndDisconnects",
+      "file": "ControlEnclosureAndDisconnects.brep",
+      "color": [
+        0.2745,
+        0.5098,
+        0.7059
+      ]
     }
   ]
 }

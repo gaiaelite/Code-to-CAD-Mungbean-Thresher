@@ -41,7 +41,7 @@ def belt_pitch_length(cy1, cz1, r1, cy2, cz2, r2):
 
 
 def part_rows(golden_by_key):
-    """Fabricated/bought rows for the 21 registry parts, in registry order."""
+    """Fabricated/bought rows for the 25 registry parts, in registry order."""
     angle_area = 2 * cfg.ANGLE_LEG * cfg.ANGLE_THICK - cfg.ANGLE_THICK ** 2  # 475 mm2
     frame_vol = golden_by_key["frame"]["volume_mm3"]
     angle_len_m = frame_vol / angle_area / 1000.0
@@ -95,6 +95,18 @@ def part_rows(golden_by_key):
                         4, STEEL, "Paint", "Parked position modeled (feet at ground Z=-350); raise before towing"),
         "v_belt": ("Rubber/fabric V-belt", None, 1, RUBBER, "-",
                    f"Pitch length ~{belt_pitch_length(cfg.W/2, cfg.CYL_CENTER_Z, cfg.PULLEY_OD/2, cfg.MOTOR_CENTER_Y, cfg.MOTOR_SHAFT_Z, cfg.DRIVE_PULLEY_OD/2):.0f} mm (computed)"),
+        "belt_guard": ("Mild steel", "25x25x3 angle frame + expanded-mesh faces (aperture <=12 mm, S1) + removable solid service panel 4 mm (motor cutout)",
+                       1, STEEL, "Safety yellow / paint",
+                       "CAD lattice is nominal (pitch 48); fabricate mesh <=12 mm aperture. Bolted (6x M6 panel + skid fixings) to motor baseplate; open machine side clears UCF210"),
+        "shaft_end_guard": ("Mild steel", "3 mm rolled cup Ø120 + mounting flange ring (plate)",
+                            1, STEEL, "Safety yellow / paint",
+                            "Encloses left shaft stub (ends X-125); ring bolts to bearing flange face, 4x M8 holes"),
+        "feed_throat_grate": ("Mild steel", "Bar grate: 6x6 bars at 6 mm clear gap (G3) in 25 mm frame",
+                              1, STEEL, "Bare / galvanised (feed contact)",
+                              "Bolted inside funnel throat above deck cutout; pods pass 6 mm slots, hands/tools blocked - confirm pod sample passes before batch"),
+        "control_enclosure": ("Bought enclosure + devices (envelope modeled)", "400x300x150 enclosure + door, disconnect lever, E-stop, glands; local motor disconnect box",
+                              1, None, "IP54+ dust-rated enclosure",
+                              "Envelope only - internals (isolator, drum starter/VFD, blower starter, interlock blower-before-drum), ratings and cables selected at installation; mass TBD"),
     }
 
     rows = []
@@ -130,8 +142,8 @@ def fastener_rows():
 
     flange_holes = 26  # per 1000x750 joint (cq_helpers.rect_flange_bolt_positions)
     return [
-        row("M6 hex bolt + nut + washer sets", flange_holes * 2 + 8 + 8 + 4,
-            "ISO coarse M6", "Walls-exit 26 + walls-deck 26 + funnel-deck 8 + hood-exit 8 + screen 4"),
+        row("M6 hex bolt + nut + washer sets", flange_holes * 2 + 8 + 8 + 4 + 14,
+            "ISO coarse M6", "Walls-exit 26 + walls-deck 26 + funnel-deck 8 + hood-exit 8 + screen 4 + guards/grate/enclosure 14"),
         row("M8 hex bolt + nut + washer sets", 8 * 2 + 6 + 4,
             "ISO coarse M8 (Ø9 clearance holes modeled)", "End covers 8x2 + vortex flange 6 + blower-to-rails 4"),
         row("M12 hex bolt + nut + washer sets (+spacer sleeves)", 4,
@@ -174,7 +186,7 @@ def main():
         f"(source commit `{commit}` at generation) + `config.py`. Regenerate after any "
         "intentional geometry change (golden update) — do not hand-edit.",
         "",
-        "**Scope: main electric-motor assembly only** (21 registry parts + fasteners). "
+        "**Scope: main electric-motor assembly only** (25 registry parts + fasteners). "
         "Pedal/engine prime-mover prototypes are incubated for Phase 2 prototype "
         "testing in `prototypes/phase2_variants/` and are not included in this BOM.",
         "",

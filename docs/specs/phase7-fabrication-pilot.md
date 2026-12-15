@@ -433,3 +433,20 @@ are in prototypes/phase2_variants/README.md. The transport carriage is NOT
 part of the incubation: it stays integrated in the main assembly, with its
 checks split into the active 	ests/check_carriage.py (replacing the CI
 variant step). No geometry changed by this isolation — golden file untouched.
+
+
+## Amendment 18 — safety guards + control enclosure (2026-12-15)
+
+Owner decisions: guard style **D (mixed)** — fixed faces expanded-mesh lattice
+on 25 mm border frame (fabrication aperture <=12 mm, S1; CAD lattice nominal
+pitch 48), outer belt-service panel **solid + removable/bolted** (motor cutout,
+6x M6 holes); feed throat **G3 bar grate, 6 mm clear gap** (confirmed OK);
+left shaft stub cup guard; electrical controls modeled as envelope
+(controls.py: front-left 400x300x150 enclosure at (300,-95,1200) with door,
+disconnect lever, E-stop, glands + right-post motor disconnect). New parts:
+BeltGuard_MainDrive, ShaftEndGuard_Left, FeedThroatGrate_G3,
+ControlEnclosureAndDisconnects (21 -> 25 parts). Gate gains guard-clearance
+interfaces (belt guard vs pulley/V-belt/motor/bracket = 0 mm3, shaft guard vs
+shaft = 0, grate above deck). Golden delta additive only (existing 21 parts
++0.000%); BOM 29 rows, massed total 535.9 kg. Electrical internals/ratings
+remain installation-selected (envelope model, like motor/blower).

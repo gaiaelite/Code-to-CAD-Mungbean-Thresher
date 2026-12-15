@@ -32,7 +32,9 @@ from drum import build_drum_assembly
 from exit_funnel import build_exit_funnel
 from external_walls import build_external_walls
 from frame import build_frame
+from controls import build_controls
 from funnel import build_funnel
+from guards import build_guards
 from motor_mount import build_motor_mount
 from shaft_assembly import build_shaft_assembly
 from surface_top import build_surface_top
@@ -100,6 +102,17 @@ PART_SPECS = (
              "black", (0.10, 0.10, 0.10, 1.0)),
     PartSpec("jack_stands", "JackStands_4x", build_carriage, 2,
              "darkorange", (1.0, 0.55, 0.0, 1.0)),
+    # Safety guards + electrical controls (2026-12-15): style D mixed
+    # mesh/solid belt guard, shaft-end cup, G3 feed-throat bar grate,
+    # control enclosure envelope. Guards builder returns a 3-tuple.
+    PartSpec("belt_guard", "BeltGuard_MainDrive", build_guards, 0,
+             "darkorange", (1.0, 0.55, 0.0, 1.0)),
+    PartSpec("shaft_end_guard", "ShaftEndGuard_Left", build_guards, 1,
+             "darkorange", (1.0, 0.55, 0.0, 1.0)),
+    PartSpec("feed_throat_grate", "FeedThroatGrate_G3", build_guards, 2,
+             "goldenrod", (0.85, 0.65, 0.13, 1.0)),
+    PartSpec("control_enclosure", "ControlEnclosureAndDisconnects", build_controls, 0,
+             "steelblue", (0.27, 0.51, 0.71, 1.0)),
 )
 
 PROFILES = ("canonical", "presentation", "cutaway")

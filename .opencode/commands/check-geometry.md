@@ -5,7 +5,7 @@ subagent: true
 ---
 
 Validate thresher geometry. $ARGUMENTS optionally names one module (e.g. `drum`) to
-validate only that module; with no argument, validate **all 13 builders / 21 shapes**.
+validate only that module; with no argument, validate **all 15 builders / 25 shapes**.
 
 Hard constraints: do not edit, create, or delete any project files. Do not run
 `main_assembly.py` or any exporter (they write to `freecad_live/`, `parts/`, `exports/`).

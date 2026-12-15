@@ -59,6 +59,8 @@ working in this repo; follow it before exploring from scratch.
 | `cyclone_blower.py` | `build_cyclone_blower()` | `CycloneSeparator_200mm`, `SuctionBlower_200mm` |
 | `motor_mount.py` | `build_motor_mount()` | `MotorMountBracket`, `MotorAndDrivePulley_75mm`, `VBelt_Drive` |
 | `carriage.py` | `build_carriage()` | `CarriageSubframe`, `TrailerWheels_560_2x`, `JackStands_4x` |
+| `guards.py` | `build_guards()` | `BeltGuard_MainDrive`, `ShaftEndGuard_Left`, `FeedThroatGrate_G3` |
+| `controls.py` | `build_controls()` | `ControlEnclosureAndDisconnects` |
 
 Assembly wiring lives in **one registry**: `thresher_cad/assembly.py` (`PART_SPECS`)
 holds each part's builder, canonical name, CSS/RGBA colours, and legacy
@@ -84,13 +86,13 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
   (+ archived `check_variants.py` there)
 - DXF flat patterns: `export_dxf.py` → `dxf/` · BOM (main electric-motor only):
   `export_bom.py` → `docs/bom.md/.csv`
-- Gates: `tests/check_geometry.py` (21 parts) and `tests/check_carriage.py` (carriage)
+- Gates: `tests/check_geometry.py` (25 parts) and `tests/check_carriage.py` (carriage)
 - Prefer the slash commands below over typing these by hand.
 
 ## OpenCode commands (`.opencode/commands/`)
 
 - `/preview <module>` — build one part, report validity/volume/bounding box, show in viewer.
-- `/check-geometry [module]` — read-only validation of one or all 21 shapes; no edits, no exports.
+- `/check-geometry [module]` — read-only validation of one or all 25 shapes; no edits, no exports.
 - `/export-all [step|presentation|cutaway|views]` — regenerate STEP/GLB/SVG outputs sequentially.
 
 ## Skill routing (Matt Pocock skills in `.agents/skills/`)
@@ -154,10 +156,13 @@ parameter tweaks go straight to `/preview` + gate):
 
 ## Geometry gate (tests/)
 
-- `tests/check_geometry.py` is the regression gate (local + CI): all 21 parts must be
+- `tests/check_geometry.py` is the regression gate (local + CI): all 25 parts must be
   valid solids with volume > 0, match `tests/golden_geometry.json` within 0.2% volume /
   0.1 mm bbox, and pass the interface assertions (shaft/bore/seal fits, pulley bbox Ø vs
-  `PULLEY_OD`, funnel-on-deck contiguity, shaft-axis centring).
+  `PULLEY_OD`, funnel-on-deck contiguity, shaft-axis centring, guard clearances vs
+  pulley/belt/motor/shaft). Guards (style D: ≤12 mm fab mesh/S1, removable solid belt
+  panel, G3 6 mm feed grate) + control enclosure added 2026-12-15 — golden delta is
+  additive only (21 existing parts +0.000%).
 - Run it before requesting exports: `.\.venv\Scripts\python.exe tests\check_geometry.py`
   (add `--keys cyclone,pulley` for a fast subset while iterating).
 - Regenerate the golden file **only** for intentional geometry changes, via
