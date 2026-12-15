@@ -357,9 +357,9 @@
     "semantic_hash": ""
   },
   "GLOSSARY.md": {
-    "mtime": 1797165863.8675203,
-    "seen": 1797165874.558571,
-    "ast_hash": "7a83d7e50d7f4da6ee2ee584d73ac10a",
+    "mtime": 1797307539.3746364,
+    "seen": 1797307570.0817447,
+    "ast_hash": "46bdd4c2a17a5267a213158c0b66684f",
     "semantic_hash": ""
   },
   "tests/check_carriage.py": {

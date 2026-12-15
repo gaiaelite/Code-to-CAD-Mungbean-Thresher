@@ -17,11 +17,13 @@ _Avoid_: Mungbean thresher in prose (the one-word spelling is kept only in canon
 The harvested crop the **Mung Bean Thresher** processes; in this project the beans are the cleaned output, and the dry pods are the input material.
 _Public wording_: The beans at the end of the process, ready after the pods are opened and the husks removed.
 _Also called_: munggo (local name for the crop, as used in project writing)
+_Profile (rrl)_: kernel 5.3-5.7 mm long and 4.2-4.5 mm wide/thick (PHILMECH TB17, Kusapo and Kintab); mean ~4.9 mm, up to 6.4 mm at 12.8 % moisture (UPLB sheller study)
 
 **Pod**:
 The dry outer casing harvested with the beans still inside it, before **Threshing** frees them.
 _Public wording_: The dried shell that has to be opened to get the beans out.
 _Avoid_: Shell, pod husk
+_Profile (rrl)_: 76-90 mm long and 4.5-5.8 mm across (TB17); ~82 mm x 5.6 mm and 0.83 g each (UPLB)
 
 **Husk**:
 The light remains of the **Pod** after the beans are freed, separated from the **Bean Stream** by airflow rather than by hand sorting.
@@ -42,6 +44,34 @@ _Public wording_: Letting the wind carry the light husks away while the heavier 
 **Pneumatic Husk Separation**:
 The air-driven separation stage below the **Exit Funnel**, where a cross-flow of intake air pulls husks from the falling **Bean Stream** toward the **Cyclone Separator** while cleaned air leaves through the **Suction Blower**.
 _Public wording_: Using airflow inside the machine to blow the husks away from the beans.
+
+**Bean-to-Pod Ratio**:
+The mass fraction of bean in harvested pods - 0.41-0.42 for the Philippine varieties - which sets the best possible shelling recovery.
+_Public wording_: How much of the pod weight comes out as beans.
+
+**Terminal Velocity**:
+The air speed at which a component stops falling: whole bean ~10.8 m/s, **Husk** ~7.5 m/s, cracked bean ~4.3 m/s, dust and impurities ~1.3 m/s - the design basis for **Winnowing** airflow.
+_Public wording_: The air speed that lifts each kind of material, so husks blow away and beans fall.
+
+**Threshing Moisture**:
+The moisture window, 8.8-10.7 % wet basis, where shelling efficiency is highest and kernel damage lowest; drier pods are more brittle, wetter kernels crush.
+_Public wording_: How dry the pods should be before threshing.
+
+**Drum Speed**:
+The rotational speed of the **Drum** at its shaft. PHILMECH TB17 found 450 rpm best for mung bean shelling; this design targets 450 rpm through the 4:1 **V-Belt** drive with the **VFD** trimming the **Drive Motor** to 1800 rpm.
+_Public wording_: How fast the threshing chamber spins.
+
+**Peripheral Speed (Tip Speed)**:
+The linear speed of the spike tips, pi x diameter x rpm / 60 - the size-independent way to compare drum settings (TB17 tested 7.3-9.4 m/s; this machine runs 8.25 m/s at 450 rpm).
+_Public wording_: How fast the spikes move past the pods.
+
+**VFD (Variable Frequency Drive)**:
+The motor controller that trims the **Drive Motor** to its setpoint - here 1800 rpm, giving 450 rpm at the drum through the 4:1 drive (a full-load 1750 rpm motor gives 437.5 rpm).
+_Public wording_: The speed control that lets the motor run at exactly the right speed.
+
+**MOG (Material Other Than Grain)**:
+Everything harvested besides the bean - stems, leaves, pod pieces - which the machine must feed and separate; combine-harvested mung bean can exceed 50 % MOG.
+_Public wording_: Everything in the harvest that is not the bean.
 
 **Post-harvest Loss**:
 Crop lost, spoiled, or left unusable between harvest and final yield — through delay, damage, moisture exposure, or pods never properly threshed — the loss this machine exists to reduce.
@@ -260,6 +290,10 @@ _Public wording_: The approved reference design the machine is checked against.
 _Avoid_: Baseline (the frozen historical snapshot)
 
 **Baseline**:
-The frozen Phase 0 snapshot of the geometry at the start of fabrication detailing — a historical record, not the current reference the **Geometry Gate** uses.
+The frozen Phase 0 snapshot of the geometry at the start of fabrication detailing - a historical record, not the current reference the **Geometry Gate** uses.
 _Public wording_: The original frozen snapshot from the first phase of the design.
 _Avoid_: Golden geometry
+
+**Mungbean Profile Gate**:
+The check that the machine's openings and drive match the mung bean physical profile - drum perforation, feed-throat grate, winnowing screen, drum annulus, and the 450 rpm drive.
+_Public wording_: The automatic check that the machine suits the bean it was built for.
