@@ -29,12 +29,18 @@ def frame_overrides():
     return {"frame": build_frame(include_blower_supports=False, include_rear_supports=False)}
 
 
-def budget_volume_overrides():
-    """Actual budget frame volume, so the BOM mass is not overstated by the
-    members removed from the budget frame (the BOM otherwise uses premium golden)."""
-    from frame import build_frame
+def hood_overrides():
+    """Budget hood: no blower duct/collar, closed back with a pod chute."""
+    from aspirator_hood import build_budget_aspirator_hood
 
-    return {"frame": build_frame(include_blower_supports=False, include_rear_supports=False).Volume()}
+    return {"aspirator_hood": build_budget_aspirator_hood()}
+
+
+def screen_overrides():
+    """Budget screen: sliding Ø6 tray driven by a cam on the drum shaft."""
+    from winnowing_screen import build_budget_winnowing_screen
+
+    return {"winnowing_screen": build_budget_winnowing_screen()}
 
 
 def control_overrides():
@@ -43,3 +49,18 @@ def control_overrides():
     from controls import build_budget_controls
 
     return {"control_enclosure": build_budget_controls()}
+
+
+def assembly_overrides():
+    """All budget-only shape overrides, merged."""
+    return {**frame_overrides(), **hood_overrides(), **screen_overrides(), **control_overrides()}
+
+
+def budget_volume_overrides():
+    """Actual budget volumes, so the BOM mass is not overstated by members that
+    differ from the premium golden (trimmed frame, simplified hood, shaken screen)."""
+    return {
+        "frame": frame_overrides()["frame"].Volume(),
+        "aspirator_hood": hood_overrides()["aspirator_hood"].Volume(),
+        "winnowing_screen": screen_overrides()["winnowing_screen"].Volume(),
+    }

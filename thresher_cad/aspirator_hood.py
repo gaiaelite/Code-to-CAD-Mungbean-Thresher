@@ -153,6 +153,58 @@ def build_aspirator_hood() -> cq.Workplane:
     return hood.union(trans_outer.cut(trans_inner)).union(pipe_collar).val()
 
 
+def build_budget_aspirator_hood():
+    """Budget-only hood (no aspiration): the Ø200 duct transition and blower
+    collar are removed, the back port is closed, and a sloping pod-discharge
+    chute plus a push-rod slot are added. Premium geometry is unchanged."""
+    thick = cfg.ASPIRATOR_THICK
+    box_x, box_y, box_h = cfg.ASPIRATOR_X, cfg.ASPIRATOR_Y, cfg.ASPIRATOR_H
+    z_top = cfg.CYL_CENTER_Z - (cfg.CYL_DIA / 2.0) - cfg.EXIT_CHUTE_H
+    center_z = z_top - (box_h / 2.0)
+    y_back_inner = cfg.W / 2.0 + box_y / 2.0
+    y_back_outer = y_back_inner + thick
+
+    hood = cq.Workplane(obj=build_aspirator_hood())
+
+    # 1. Remove the duct transition + blower collar beyond the back face
+    hood = hood.cut(
+        cq.Workplane("XY")
+        .box(400.0, 300.0, 400.0)
+        .translate((cfg.L / 2.0, y_back_outer + 150.0, center_z))
+    )
+    # 2. Close the old round-duct port with a back plate
+    hood = hood.union(
+        cq.Workplane("XY")
+        .box(box_x, thick, box_h)
+        .translate((cfg.L / 2.0, y_back_inner + thick / 2.0, center_z))
+    )
+    # 3. Pod discharge opening at the screen's back edge
+    pod_w, pod_z0, pod_z1 = 260.0, 460.0, 530.0
+    hood = hood.cut(
+        cq.Workplane("XY")
+        .box(pod_w, thick + 12.0, pod_z1 - pod_z0)
+        .translate((cfg.L / 2.0, y_back_inner + thick / 2.0, (pod_z0 + pod_z1) / 2.0))
+    )
+    # 4. Pod chute: floor + side walls, sloping down and back
+    chute = (
+        cq.Workplane("XY").box(pod_w, 160.0, 6.0)
+        .union(cq.Workplane("XY").box(6.0, 160.0, 60.0).translate((pod_w / 2.0 - 3.0, 0, 30.0)))
+        .union(cq.Workplane("XY").box(6.0, 160.0, 60.0).translate((-(pod_w / 2.0 - 3.0), 0, 30.0)))
+    )
+    hood = hood.union(
+        chute.rotate((0, 0, 0), (1, 0, 0), -20.0)
+        .translate((cfg.L / 2.0, y_back_outer + 65.0, pod_z0 - 18.0))
+    )
+    # 5. Side slot for the shaker push rod
+    hood = hood.cut(
+        cq.Workplane("XY")
+        .box(10.0, 40.0, 50.0)
+        .translate((cfg.L / 2.0 - box_x / 2.0 - 1.5, 378.0, 550.0))
+    )
+
+    return hood.val()
+
+
 if __name__ == "__main__":
     from ocp_vscode import show, Camera
     show(

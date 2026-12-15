@@ -29,3 +29,4 @@ Hardware,hw_key_motor,Keystock 8x7x25,unit,30.00,budget estimate,2026-12-15,
 Hardware,hw_cable_input,Power cable 3Cx4 mm2 + plug,unit,700.00,budget estimate,2026-12-15,
 Hardware,hw_cable_vfd,VFD-to-motor cable 3Cx2.5 mm2 + glands,unit,280.00,budget estimate,2026-12-15,
 Hardware,hw_cable_blower,Blower cable 3Cx1.5 mm2,unit,120.00,budget estimate,2026-12-15,
+Hardware,hw_shaker,Shaker rod ends + return spring,unit,300.00,budget estimate,2026-12-15,2x M10 rod ends + spring for the oscillating screen

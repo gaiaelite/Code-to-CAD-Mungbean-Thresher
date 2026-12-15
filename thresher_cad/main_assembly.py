@@ -102,7 +102,7 @@ def assemble_machine(exclude=(), out_subdir="freecad_live", overrides=None):
 if __name__ == "__main__":
     import argparse
 
-    from budget_profile import BUDGET_EXCLUDE_PARTS, control_overrides, frame_overrides
+    from budget_profile import BUDGET_EXCLUDE_PARTS, assembly_overrides
 
     parser = argparse.ArgumentParser(description="Push the main assembly to FreeCAD staging.")
     parser.add_argument("--profile", choices=["premium", "budget"], default="premium",
@@ -110,6 +110,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.profile == "budget":
         assemble_machine(exclude=BUDGET_EXCLUDE_PARTS, out_subdir="freecad_live_budget",
-                         overrides={**frame_overrides(), **control_overrides()})
+                         overrides=assembly_overrides())
     else:
         assemble_machine()

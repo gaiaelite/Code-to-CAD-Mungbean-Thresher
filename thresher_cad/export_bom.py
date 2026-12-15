@@ -291,14 +291,15 @@ def cost_summary(rows, assumptions, labor):
     return lines, totals
 
 
-def hardware_rows(book):
+def hardware_rows(book, include_shaker=False):
     """Explicit hardware/electrical lines: keys, Acme rods, power cables.
 
-    Cable sizes come from the 3 HP (2.2 kW) drum-motor rating at 230 V
+    Cable sizes come from the motor rating at 230 V
     (FLC = P / (V x pf x eff)); re-check when the motor is selected.
+    include_shaker adds the budget shaker linkage hardware.
     """
-    motor_kw = cfg.MOTOR_POWER_KW  # 2 HP inverter-duty drum motor
-    flc_a = motor_kw * 1000.0 / (230.0 * 0.85 * 0.85)  # ~9 A, single-phase 230 V
+    motor_kw = cfg.MOTOR_POWER_KW  # inverter-duty drum motor
+    flc_a = motor_kw * 1000.0 / (230.0 * 0.85 * 0.85)  # single-phase 230 V
 
     def row(key, item, qty, material, spec, notes):
         r = {"key": key, "section": "Hardware", "item": item, "qty": qty, "material": material,
@@ -307,7 +308,7 @@ def hardware_rows(book):
         _apply_cost(r, book)
         return r
 
-    return [
+    rows = [
         row("hw_key_drum", "Keystock 14x9x40 (Ø50 shaft)", 1, "AISI 1045 keystock",
             "14 x 9 mm, 40 mm long", "Driven pulley hub keyway modeled; shaft keyseat machined at fit-up"),
         row("hw_key_motor", "Keystock 8x7x25 (Ø28 motor shaft)", 1, "AISI 1045 keystock",
@@ -317,10 +318,14 @@ def hardware_rows(book):
         row("hw_cable_input", "Power cable 3Cx4 mm² + 20 A plug", 1, "Flexible copper cable",
             "3C x 4 mm², 5 m + plug", "Control-enclosure supply (both motors + VFD)"),
         row("hw_cable_vfd", "VFD-to-drum-motor cable 3Cx2.5 mm² shielded + glands", 1, "Shielded copper cable",
-            "3C x 2.5 mm², 3 m + 2 glands", f"Single drum-motor feed from the VFD output, FLC ~{flc_a:.1f} A at 2 HP/230 V"),
+            "3C x 2.5 mm², 3 m + 2 glands", f"Single drum-motor feed from the VFD output, FLC ~{flc_a:.1f} A at {motor_kw * 1000 / 746:.0f} HP/230 V"),
         row("hw_cable_blower", "Blower cable 3Cx1.5 mm²", 1, "Flexible copper cable",
             "3C x 1.5 mm², 3 m + glands", "Blower motor feed (1 HP)"),
     ]
+    if include_shaker:
+        rows.append(row("hw_shaker", "Shaker rod ends + return spring", 1, "Steel rod ends",
+                        "2x M10 rod ends + spring", "Cam-driven oscillating screen linkage (budget)"))
+    return rows
 
 
 def _rel(path):
@@ -368,7 +373,8 @@ def main():
     except Exception:
         commit = "unknown"
 
-    rows = [r for r in part_rows(golden_by_key, book) + fastener_rows(book) + hardware_rows(book)
+    rows = [r for r in part_rows(golden_by_key, book) + fastener_rows(book)
+            + hardware_rows(book, include_shaker=budget)
             if r["key"] not in excluded]  # main electric-motor assembly only
     priced = sum(1 for r in rows if r["line_cost_php"] is not None)
     if priced == 0:
