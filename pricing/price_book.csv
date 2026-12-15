@@ -1,0 +1,33 @@
+﻿section,bom_key,component,basis,unit_price_php,source,as_of,notes
+Material,frame,Mild steel angle/plate/sheet,kg,58.00,indicative retail,2026-12-15,Web range 32-70 PHP/kg - replace with supplier quote
+Material,surface_top,Mild steel plate 20 mm,kg,58.00,indicative retail,2026-12-15,
+Material,drum,Mild steel sheet + rings,kg,58.00,indicative retail,2026-12-15,
+Material,end_covers,Mild steel plate 20 mm,kg,58.00,indicative retail,2026-12-15,
+Material,spiked_shaft,EN8/MS shaft + spikes,kg,58.00,indicative retail,2026-12-15,
+Material,funnel,Mild steel sheet 3 mm,kg,58.00,indicative retail,2026-12-15,
+Material,exit_funnel,Mild steel sheet 3 mm,kg,58.00,indicative retail,2026-12-15,
+Material,external_walls,Mild steel sheet 3 mm,kg,58.00,indicative retail,2026-12-15,
+Material,aspirator_hood,Mild steel sheet 3 mm,kg,58.00,indicative retail,2026-12-15,
+Material,winnowing_screen,Mild steel frame + perforated sheet,kg,58.00,indicative retail,2026-12-15,
+Material,cyclone,Mild steel sheet 3 mm,kg,58.00,indicative retail,2026-12-15,
+Material,motor_bracket,Mild steel angle,kg,58.00,indicative retail,2026-12-15,
+Material,carriage_subframe,Mild steel angle 50x50x5,kg,58.00,indicative retail,2026-12-15,
+Material,belt_guard,Mild steel angle + mesh + plate,kg,58.00,indicative retail,2026-12-15,
+Material,shaft_end_guard,Mild steel cup + ring,kg,58.00,indicative retail,2026-12-15,
+Material,feed_throat_grate,Mild steel bars,kg,58.00,indicative retail,2026-12-15,
+Bought,shaft_seals,Standard shaft seal 50x68x8,unit,317.07,owner quote,2026-12-15,Actual 50x68x8 vs modeled 55 OD x 20 W - cover bore/pocket change needs approval
+Bought,flange_bearings,UCF210 50 mm flange bearing,unit,2500.00,indicative (RS PH 3567 / USD 33-55),2026-12-15,Confirm local supplier quote
+Bought,pulley,1A V-belt pulley 250-300 mm cast iron,unit,2000.00,owner quote,2026-12-15,Use 300 mm - a 250 mm pulley gives 540 rpm (outside TB17 window)
+Bought,motor_unit,Electric motor 3HP 4-pole,unit,12000.00,indicative (Meiho/Mitsubishi range),2026-12-15,VFD 1800 rpm -> drum 450 rpm
+Bought,motor_unit,Drive pulley 75 mm,unit,500.00,indicative,2026-12-15,TBD
+Bought,v_belt,V-belt SPZ ~1449 mm,unit,1300.00,indicative (Totaline SPZ),2026-12-15,Confirm length after final pulleys
+Bought,blower,Suction blower 200 mm 1HP,unit,15000.00,indicative (Showa/Carousell),2026-12-15,Select at purchase
+Bought,control_enclosure,Enclosure 400x300x150,unit,4000.00,indicative,2026-12-15,
+Bought,control_enclosure,VFD 2.2 kW,unit,10000.00,indicative (Shopee),2026-12-15,
+Bought,control_enclosure,Breakers/contactor/E-stop/wiring,unit,6000.00,indicative,2026-12-15,
+Bought,jack_stands,Mechanical screw jack,unit,2800.00,indicative (Wadfow),2026-12-15,
+Bought,trailer_wheels,Trailer wheel assembly,unit,4000.00,indicative (USD 35-76),2026-12-15,CAD Ã˜560 vs 5.70-8 Ã˜457 - re-quote
+Fastener,fastener_m6,M6 bolt+nut+washer set,unit,8.00,indicative,2026-12-15,
+Fastener,fastener_m8,M8 bolt+nut+washer set,unit,12.00,indicative,2026-12-15,
+Fastener,fastener_m12,M12 bolt+nut+washer set,unit,25.00,indicative,2026-12-15,
+Fastener,fastener_m14,M14 bolt+nut+washer set,unit,45.00,indicative,2026-12-15,

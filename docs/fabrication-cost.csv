@@ -1,0 +1,23 @@
+category,item,basis,qty,unit_price_php,amount_php
+Fabricated material,Mild steel,kg,500.25,58.00,29014.77
+Bought,RotaryShaftSeals_PTFE_55OD_50ID_2x,unit,2,317.07,634.14
+Bought,FlangeBearings_UCF210_2x,unit,2,2500.00,5000.00
+Bought,Pulley_300mmOD_Outside,unit,1,2000.00,2000.00
+Bought,SuctionBlower_200mm,unit,1,15000.00,15000.00
+Bought,MotorAndDrivePulley_75mm,unit,1,12500.00,12500.00
+Bought,VBelt_Drive,unit,1,1300.00,1300.00
+Bought,TrailerWheels_560_2x,unit,2,4000.00,8000.00
+Bought,JackStands_4x,unit,4,2800.00,11200.00
+Bought,ControlEnclosureAndDisconnects,unit,1,20000.00,20000.00
+Fasteners,M6 hex bolt + nut + washer sets,set,86,8.00,688.00
+Fasteners,M8 hex bolt + nut + washer sets,set,26,12.00,312.00
+Fasteners,M12 hex bolt + nut + washer sets (+spacer sleeves),set,4,25.00,100.00
+Fasteners,M14 hex bolt + nut + washer sets,set,8,45.00,360.00
+Consumables,10% of fabricated material,,,,2901.48
+Labor,welder,hour,30.00,80.00,2400.00
+Labor,machinist,hour,8.00,80.00,640.00
+Labor,assembly,hour,15.00,60.00,900.00
+Labor,painter,hour,4.00,60.00,240.00
+Subtotal,,,,,113190.39
+Overhead + contingency,10%,,,,11319.04
+TOTAL FABRICATION COST,,,,,124509.43

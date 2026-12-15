@@ -1,0 +1,9 @@
+parameter,value,unit,source,notes
+machine_life_hours,,h,,Depreciation basis
+capacity_kg_per_h,,kg/h,,From threshing test
+seasons_per_year,2,seasons,,Mungbean after rice
+yield_kg_per_ha,700,kg/ha,Domingo 2023,Area-based use
+farmgate_price_php_per_kg,70,PHP/kg,Domingo 2023,Crop value
+custom_threshing_rate_php_per_kg,,PHP/kg,Quote,Alternative cost to farmer
+maintenance_pct_per_year,10,%,Assumption,
+salvage_value_php,,PHP,Assumption,

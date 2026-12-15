@@ -35,6 +35,7 @@ jobs:
         env:
           PYTHONPATH: thresher_cad
         run: python tests/check_mungbean.py
+      - name: Check fabrication cost (pricing inputs vs generated BOM)
       # Pedal/engine drive prototypes are incubated in
       # prototypes/phase2_variants/ (Phase 2 testing) — deliberately not run in CI.
       - name: Build STEP files (per-part + full assembly)

@@ -42,9 +42,9 @@
     "semantic_hash": "303abe92d1e7c947d1d36affacf18406"
   },
   ".github/workflows/build_cad.yml": {
-    "mtime": 1797306803.067308,
-    "seen": 1797306995.9493556,
-    "ast_hash": "5c6cf8793d2c19ed64979c0c7f484db6",
+    "mtime": 1797311318.7558656,
+    "seen": 1797311484.2115693,
+    "ast_hash": "f39a09374a94c90bbd0a13d9b59e48c4",
     "semantic_hash": ""
   },
   ".vscode/settings.json": {
@@ -141,9 +141,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797306730.351183,
-    "seen": 1797306995.9493885,
-    "ast_hash": "a7ef4b718fe3ed1734eef960dab4087d",
+    "mtime": 1797311224.191697,
+    "seen": 1797311484.211672,
+    "ast_hash": "9c428be82e149dd58f70d55257f04e62",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -309,9 +309,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797306803.0807648,
-    "seen": 1797306995.949433,
-    "ast_hash": "9ec935cd66b6d6be30119ed822209627",
+    "mtime": 1797311318.7568648,
+    "seen": 1797311484.2118225,
+    "ast_hash": "8a8e99948ecb570d12ae405021e27a6a",
     "semantic_hash": ""
   },
   "README.md": {
@@ -333,9 +333,9 @@
     "semantic_hash": ""
   },
   "docs/bom.md": {
-    "mtime": 1797306955.880812,
-    "seen": 1797306995.94944,
-    "ast_hash": "62a83d5ce5bb97b1220fafdb6c87841b",
+    "mtime": 1797311268.3095329,
+    "seen": 1797311484.2118485,
+    "ast_hash": "85e97d56c0d4620bf0b940bf5bf8e0ae",
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
@@ -426,6 +426,12 @@
     "mtime": 1797306802.931537,
     "seen": 1797306995.9494286,
     "ast_hash": "edf7e68609ecf135262605d15807a2d8",
+    "semantic_hash": ""
+  },
+  "tests/check_bom_cost.py": {
+    "mtime": 1797311318.7220347,
+    "seen": 1797311484.2115943,
+    "ast_hash": "c46c28cb74ddd0bb01a8fa9c03236130",
     "semantic_hash": ""
   }
 }

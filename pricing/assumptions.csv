@@ -1,0 +1,3 @@
+name,value,unit,notes
+consumables_pct,10,%,Of fabricated material cost (welding rod, discs, paint, gas)
+overhead_pct,10,%,Of subtotal (overhead + contingency)

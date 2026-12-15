@@ -1,11 +1,20 @@
 """Generate the fabrication BOM from the golden geometry + config.
 
-Outputs docs/bom.md and docs/bom.csv for the MAIN ELECTRIC-MOTOR assembly
-only. Volumes/solids come from tests/golden_geometry.json (gate-verified, so
-the BOM cannot drift from the geometry the gate checks);
-dimensions/thicknesses come from config.py. Pedal/engine prime-mover
-prototypes are incubated in prototypes/phase2_variants/ (Phase 2 testing)
-and are intentionally NOT listed here.
+Outputs docs/bom.md, docs/bom.csv and docs/fabrication-cost.csv for the MAIN
+ELECTRIC-MOTOR assembly only. Volumes/solids come from
+tests/golden_geometry.json (gate-verified, so the BOM cannot drift from the
+geometry the gate checks); dimensions/thicknesses come from config.py.
+Pedal/engine prime-mover prototypes are incubated in
+prototypes/phase2_variants/ (Phase 2 testing) and are intentionally NOT
+listed here.
+
+Costs come from hand-maintained inputs in pricing/ (never from the CAD):
+  - pricing/price_book.csv   material PHP/kg or unit prices, one or more rows
+                             per BOM key (component prices sum per unit)
+  - pricing/labor_model.csv  hours x hourly rate per trade
+  - pricing/assumptions.csv  consumables/overhead percentages
+A BOM row with no price stays TBD (blank in CSV) - prices are never guessed.
+pricing/roi_inputs.csv is reserved for the future ROI calculation.
 
 Masses: mild steel 7850 kg/m3, cast iron 7200, PTFE 2200, rubber 1200.
 Bought-unit envelope solids (motor, blower) are not density-multiplied -
@@ -26,6 +35,10 @@ from assembly import PART_SPECS  # noqa: E402
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 GOLDEN = REPO_ROOT / "tests" / "golden_geometry.json"
+PRICING_DIR = REPO_ROOT / "pricing"
+PRICE_BOOK = PRICING_DIR / "price_book.csv"
+LABOR_MODEL = PRICING_DIR / "labor_model.csv"
+ASSUMPTIONS = PRICING_DIR / "assumptions.csv"
 
 STEEL = 7.85e-6      # kg per mm3
 CAST_IRON = 7.20e-6
@@ -40,7 +53,61 @@ def belt_pitch_length(cy1, cz1, r1, cy2, cz2, r2):
     return 2 * c * math.cos(alpha) + math.pi * (r1 + r2) + 2 * alpha * (r1 - r2)
 
 
-def part_rows(golden_by_key):
+def _read_csv(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def load_price_book():
+    """{bom_key: {"kg": [prices], "unit": [prices], "source": [labels]}}."""
+    book = {}
+    for r in _read_csv(PRICE_BOOK):
+        entry = book.setdefault(r["bom_key"], {"kg": [], "unit": [], "source": []})
+        entry[r["basis"]].append(float(r["unit_price_php"]))
+        if r.get("source"):
+            entry["source"].append(r["source"])
+    for key, entry in book.items():
+        if entry["kg"] and entry["unit"]:
+            raise ValueError(f"price_book: {key} has both kg and unit prices")
+    return book
+
+
+def load_labor():
+    rows = []
+    for r in _read_csv(LABOR_MODEL):
+        hours, rate = float(r["hours"]), float(r["rate_php_per_h"])
+        rows.append({"trade": r["trade"], "hours": hours, "rate": rate, "cost": hours * rate})
+    return rows
+
+
+def load_assumptions():
+    return {r["name"]: float(r["value"]) for r in _read_csv(ASSUMPTIONS)}
+
+
+def _apply_cost(row, book):
+    """Fill cost_basis/unit_price_php/line_cost_php/price_source from the price book."""
+    entry = book.get(row["key"])
+    row["cost_basis"] = ""
+    row["unit_price_php"] = None
+    row["line_cost_php"] = None
+    row["price_source"] = "MISSING PRICE" if entry is None else "; ".join(entry["source"])
+    if entry is None:
+        return
+    if entry["kg"]:
+        if row["total_mass_kg"] is None:
+            raise ValueError(f"price_book: {row['key']} is priced per kg but has no mass")
+        rate = sum(entry["kg"])
+        row["cost_basis"] = "kg"
+        row["unit_price_php"] = rate
+        row["line_cost_php"] = row["total_mass_kg"] * rate
+    else:
+        rate = sum(entry["unit"])
+        row["cost_basis"] = "unit"
+        row["unit_price_php"] = rate
+        row["line_cost_php"] = row["qty"] * rate
+
+
+def part_rows(golden_by_key, book):
     """Fabricated/bought rows for the 25 registry parts, in registry order."""
     angle_area = 2 * cfg.ANGLE_LEG * cfg.ANGLE_THICK - cfg.ANGLE_THICK ** 2  # 475 mm2
     frame_vol = golden_by_key["frame"]["volume_mm3"]
@@ -126,7 +193,8 @@ def part_rows(golden_by_key):
             unit_mass = density
         else:
             unit_mass = vol / qty * density
-        rows.append({
+        row = {
+            "key": key,
             "section": "Fabricated" if density is not None and key != "flange_bearings" else "Bought",
             "item": spec_entry.name,
             "qty": qty,
@@ -136,32 +204,91 @@ def part_rows(golden_by_key):
             "total_mass_kg": (unit_mass * qty) if unit_mass is not None else None,
             "finish": finish,
             "notes": notes,
-        })
+        }
+        _apply_cost(row, book)
+        rows.append(row)
     return rows
 
 
-def fastener_rows():
-    def row(item, qty, spec, notes):
-        return {"section": "Fasteners", "item": item, "qty": qty, "material": "Steel, zinc-plated",
-                "stock_or_spec": spec, "unit_mass_kg": None, "total_mass_kg": None,
-                "finish": "-", "notes": notes}
+def fastener_rows(book):
+    def row(key, item, qty, spec, notes):
+        r = {"key": key, "section": "Fasteners", "item": item, "qty": qty, "material": "Steel, zinc-plated",
+             "stock_or_spec": spec, "unit_mass_kg": None, "total_mass_kg": None,
+             "finish": "-", "notes": notes}
+        _apply_cost(r, book)
+        return r
 
     flange_holes = 26  # per 1000x750 joint (cq_helpers.rect_flange_bolt_positions)
     return [
-        row("M6 hex bolt + nut + washer sets", flange_holes * 2 + 8 + 8 + 4 + 14,
+        row("fastener_m6", "M6 hex bolt + nut + washer sets", flange_holes * 2 + 8 + 8 + 4 + 14,
             "ISO coarse M6", "Walls-exit 26 + walls-deck 26 + funnel-deck 8 + hood-exit 8 + screen 4 + guards/grate/enclosure 14"),
-        row("M8 hex bolt + nut + washer sets", 8 * 2 + 6 + 4,
+        row("fastener_m8", "M8 hex bolt + nut + washer sets", 8 * 2 + 6 + 4,
             "ISO coarse M8 (Ø9 clearance holes modeled)", "End covers 8x2 + vortex flange 6 + blower-to-rails 4"),
-        row("M12 hex bolt + nut + washer sets (+spacer sleeves)", 4,
+        row("fastener_m12", "M12 hex bolt + nut + washer sets (+spacer sleeves)", 4,
             "ISO coarse M12 (Ø13 clearance holes modeled)", "Carriage saddle joints rail-to-frame through angle legs"),
-        row("M14 hex bolt + nut + washer sets", 4 * 2,
+        row("fastener_m14", "M14 hex bolt + nut + washer sets", 4 * 2,
             "ISO coarse M14 (Ø16 holes in UCF210 flanges)", "Flange-bearing mounting through wall + reinforcement plate"),
     ]
+
+
+def cost_summary(rows, assumptions, labor):
+    """Return (summary_rows, totals) for the fabrication cost."""
+    material_by_rate = {}
+    bought, fasteners = [], []
+    for r in rows:
+        if r["line_cost_php"] is None:
+            continue
+        if r["cost_basis"] == "kg":
+            material_by_rate[r["unit_price_php"]] = (
+                material_by_rate.get(r["unit_price_php"], 0.0) + r["total_mass_kg"])
+        elif r["section"] == "Fasteners":
+            fasteners.append(r)
+        else:
+            bought.append(r)
+
+    lines = []
+    for rate, mass in sorted(material_by_rate.items()):
+        lines.append({"category": "Fabricated material", "item": "Mild steel", "basis": "kg",
+                      "qty": mass, "unit_price_php": rate, "amount_php": mass * rate})
+    material = sum(x["amount_php"] for x in lines)
+    for r in bought:
+        lines.append({"category": "Bought", "item": r["item"], "basis": "unit", "qty": r["qty"],
+                      "unit_price_php": r["unit_price_php"], "amount_php": r["line_cost_php"]})
+    bought_total = sum(r["line_cost_php"] for r in bought)
+    for r in fasteners:
+        lines.append({"category": "Fasteners", "item": r["item"], "basis": "set", "qty": r["qty"],
+                      "unit_price_php": r["unit_price_php"], "amount_php": r["line_cost_php"]})
+    fastener_total = sum(r["line_cost_php"] for r in fasteners)
+
+    consumables = assumptions["consumables_pct"] / 100.0 * material
+    lines.append({"category": "Consumables", "item": f"{assumptions['consumables_pct']:.0f}% of fabricated material",
+                  "basis": "", "qty": None, "unit_price_php": None, "amount_php": consumables})
+    labor_total = 0.0
+    for entry in labor:
+        labor_total += entry["cost"]
+        lines.append({"category": "Labor", "item": entry["trade"], "basis": "hour", "qty": entry["hours"],
+                      "unit_price_php": entry["rate"], "amount_php": entry["cost"]})
+
+    subtotal = material + bought_total + fastener_total + consumables + labor_total
+    overhead = assumptions["overhead_pct"] / 100.0 * subtotal
+    lines.append({"category": "Subtotal", "item": "", "basis": "", "qty": None,
+                  "unit_price_php": None, "amount_php": subtotal})
+    lines.append({"category": "Overhead + contingency", "item": f"{assumptions['overhead_pct']:.0f}%",
+                  "basis": "", "qty": None, "unit_price_php": None, "amount_php": overhead})
+    lines.append({"category": "TOTAL FABRICATION COST", "item": "", "basis": "", "qty": None,
+                  "unit_price_php": None, "amount_php": subtotal + overhead})
+    totals = {"material": material, "bought": bought_total, "fasteners": fastener_total,
+              "consumables": consumables, "labor": labor_total, "subtotal": subtotal,
+              "overhead": overhead, "total": subtotal + overhead}
+    return lines, totals
 
 
 def main():
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
     golden_by_key = {p["key"]: p for p in golden["parts"]}
+    book = load_price_book()
+    labor = load_labor()
+    assumptions = load_assumptions()
     try:
         commit = subprocess.check_output(
             ["git", "rev-parse", "--short", "HEAD"], cwd=REPO_ROOT, text=True
@@ -169,20 +296,34 @@ def main():
     except Exception:
         commit = "unknown"
 
-    rows = part_rows(golden_by_key) + fastener_rows()  # main electric-motor assembly only
+    rows = part_rows(golden_by_key, book) + fastener_rows(book)  # main electric-motor assembly only
+    priced = sum(1 for r in rows if r["line_cost_php"] is not None)
+    if priced == 0:
+        print("WARNING: no BOM row is priced - check pricing/price_book.csv", file=sys.stderr)
 
     docs_dir = REPO_ROOT / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
     csv_path = docs_dir / "bom.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
-            f, fieldnames=["section", "item", "qty", "material", "stock_or_spec",
-                           "unit_mass_kg", "total_mass_kg", "finish", "notes"]
+            f, fieldnames=["key", "section", "item", "qty", "material", "stock_or_spec",
+                           "unit_mass_kg", "total_mass_kg", "finish", "notes",
+                           "cost_basis", "unit_price_php", "line_cost_php", "price_source"]
         )
         writer.writeheader()
         for r in rows:
             writer.writerow({k: ("" if r[k] is None else (round(r[k], 3) if isinstance(r[k], float) else r[k]))
                              for k in writer.fieldnames})
+
+    summary, totals = cost_summary(rows, assumptions, labor)
+    fab_path = docs_dir / "fabrication-cost.csv"
+    with open(fab_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["category", "item", "basis", "qty", "unit_price_php", "amount_php"])
+        for line in summary:
+            qty = "" if line["qty"] is None else (f"{line['qty']:.2f}" if isinstance(line["qty"], float) else line["qty"])
+            unit = "" if line["unit_price_php"] is None else f"{line['unit_price_php']:.2f}"
+            writer.writerow([line["category"], line["item"], line["basis"], qty, unit, f"{line['amount_php']:.2f}"])
 
     md_path = docs_dir / "bom.md"
     lines = [
@@ -200,6 +341,10 @@ def main():
         "from modeled material volumes. Bought-unit envelopes (motor, blower) "
         "are **not** density-multiplied — see notes. All dimensions mm unless noted.",
         "",
+        f"Costs: from `pricing/price_book.csv`, `pricing/labor_model.csv` and "
+        f"`pricing/assumptions.csv` (hand-maintained, PHP). Unpriced rows show TBD. "
+        f"Summary in `docs/fabrication-cost.csv`.",
+        "",
     ]
     sections = []
     for r in rows:
@@ -208,22 +353,39 @@ def main():
     for section in sections:
         lines.append(f"## {section}")
         lines.append("")
-        lines.append("| Item | Qty | Material | Stock / spec | Unit mass (kg) | Total (kg) | Finish | Notes |")
-        lines.append("|---|---:|---|---|---:|---:|---|---|")
+        lines.append("| Item | Qty | Material | Stock / spec | Unit mass (kg) | Total (kg) | Unit price (₱) | Cost (₱) | Finish | Notes |")
+        lines.append("|---|---:|---|---|---:|---:|---:|---:|---|---|")
         for r in rows:
             if r["section"] != section:
                 continue
             unit = "-" if r["unit_mass_kg"] is None else f"{r['unit_mass_kg']:.2f}"
             total = "-" if r["total_mass_kg"] is None else f"{r['total_mass_kg']:.2f}"
+            price = "TBD" if r["unit_price_php"] is None else f"{r['unit_price_php']:,.2f}"
+            cost = "TBD" if r["line_cost_php"] is None else f"{r['line_cost_php']:,.2f}"
             stock = (r["stock_or_spec"] or "").replace("|", "/")
             notes = (r["notes"] or "").replace("|", "/")
-            lines.append(f"| {r['item']} | {r['qty']} | {r['material']} | {stock} | {unit} | {total} | {r['finish']} | {notes} |")
+            lines.append(f"| {r['item']} | {r['qty']} | {r['material']} | {stock} | {unit} | {total} | {price} | {cost} | {r['finish']} | {notes} |")
         lines.append("")
 
-    fabricated = sum(r["total_mass_kg"] for r in rows
-                     if r["section"] == "Fabricated" and r["total_mass_kg"] is not None)
+    lines.append("## Fabrication cost")
+    lines.append("")
+    lines.append("| Category | Amount (₱) |")
+    lines.append("|---|---:|")
+    for label, value in [("Fabricated material", totals["material"]), ("Bought items", totals["bought"]),
+                         ("Fasteners", totals["fasteners"]), ("Consumables", totals["consumables"]),
+                         ("Labor", totals["labor"]), ("Subtotal", totals["subtotal"]),
+                         ("Overhead + contingency", totals["overhead"]),
+                         ("**TOTAL**", totals["total"])]:
+        lines.append(f"| {label} | {value:,.2f} |")
+    lines.append("")
+    lines.append(f"Line-by-line breakdown: `docs/fabrication-cost.csv` "
+                 f"({priced}/{len(rows)} BOM rows priced). ROI inputs are prepared in "
+                 "`pricing/roi_inputs.csv` for a later step.")
+    lines.append("")
     lines.append("## Notes")
     lines.append("")
+    fabricated = sum(r["total_mass_kg"] for r in rows
+                     if r["section"] == "Fabricated" and r["total_mass_kg"] is not None)
     lines.append(f"- Fabricated + bought massed items total ≈ **{fabricated:.1f} kg** "
                  "(excludes motor/blower bought-unit masses, marked TBD).")
     lines.append("- Frame angle-bar figure is a volume/section estimate — confirm against "
@@ -236,8 +398,10 @@ def main():
     lines.append("")
     md_path.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote {csv_path} ({len(rows)} rows)")
+    print(f"Wrote {fab_path} ({len(summary)} lines)")
     print(f"Wrote {md_path}")
     print(f"Fabricated+bought massed total: {fabricated:.1f} kg")
+    print(f"TOTAL FABRICATION COST: PHP {totals['total']:,.2f} ({priced}/{len(rows)} rows priced)")
 
 
 if __name__ == "__main__":

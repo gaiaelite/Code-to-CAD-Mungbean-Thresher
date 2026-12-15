@@ -86,8 +86,9 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
   (+ archived `check_variants.py` there)
 - DXF flat patterns: `export_dxf.py` → `dxf/` · BOM (main electric-motor only):
   `export_bom.py` → `docs/bom.md/.csv`
-- Gates: `tests/check_geometry.py` (25 parts), `tests/check_carriage.py` (carriage) and
-  `tests/check_mungbean.py` (mungbean specs + 450 rpm drive)
+- Gates: `tests/check_geometry.py` (25 parts), `tests/check_carriage.py` (carriage),
+  `tests/check_mungbean.py` (mungbean specs + 450 rpm drive) and
+  `tests/check_bom_cost.py` (pricing inputs vs generated BOM)
 - Prefer the slash commands below over typing these by hand.
 
 ## OpenCode commands (`.opencode/commands/`)
