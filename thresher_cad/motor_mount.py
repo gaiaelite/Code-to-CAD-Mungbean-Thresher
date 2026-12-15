@@ -158,6 +158,15 @@ def build_motor_mount():
     )
     drive_pulley = drive_pulley.cut(groove)
 
+    # Keyway for 8x7 keystock (hub side, 3.3 deep)
+    keyway = (
+        cq.Workplane("XY")
+        .box(pulley_thick, 8.0, 10.0)
+        .translate((pulley_x + pulley_thick / 2.0, motor_y,
+                    motor_shaft_z + motor_shaft_r + 5.0 - 3.3))
+    )
+    drive_pulley = drive_pulley.cut(keyway)
+
     motor_shaft = (
         cq.Workplane("YZ")
         .circle(motor_shaft_r)

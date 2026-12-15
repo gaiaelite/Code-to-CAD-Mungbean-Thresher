@@ -47,9 +47,8 @@ def _new_doc():
 def export_cover_dxf(path: Path):
     doc, msp = _new_doc()
     msp.add_circle((0, 0), radius=cfg.END_RING_OD / 2.0, dxfattribs={"layer": "profile"})
-    # Seal pocket bore (68) at the outer face + shaft clearance bore (55) through
-    msp.add_circle((0, 0), radius=cfg.COVER_BORE_DIA / 2.0, dxfattribs={"layer": "profile"})
-    msp.add_circle((0, 0), radius=cfg.COVER_THROUGH_BORE_DIA / 2.0, dxfattribs={"layer": "profile"})
+    # Boss weld hole; the Ø55 bore and Ø68 x 8 seal pocket are machined after welding.
+    msp.add_circle((0, 0), radius=cfg.COVER_BOSS_OD / 2.0, dxfattribs={"layer": "profile"})
     for i in range(cfg.COVER_BOLT_COUNT):
         ang = math.radians(22.5 + 360.0 * i / cfg.COVER_BOLT_COUNT)
         x = (cfg.COVER_BOLT_PCD / 2.0) * math.cos(ang)
@@ -57,7 +56,7 @@ def export_cover_dxf(path: Path):
         msp.add_circle((x, y), radius=cfg.COVER_BOLT_HOLE_DIA / 2.0,
                        dxfattribs={"layer": "profile"})
     doc.saveas(path)
-    return 3 + cfg.COVER_BOLT_COUNT
+    return 2 + cfg.COVER_BOLT_COUNT
 
 
 def export_deck_dxf(path: Path):

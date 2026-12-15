@@ -138,9 +138,9 @@ def interface_checks(parts, bbox_tol):
     add("seal fits: shaft < seal_id < seal pocket bore",
         cfg.SHAFT_DIA < seal_id < cfg.COVER_BORE_DIA,
         f"seal id {seal_id} (clearance {cfg.SEAL_CLEARANCE}/side), pocket bore {cfg.COVER_BORE_DIA}")
-    add("seal width fits cover pocket",
-        cfg.SEAL_WIDTH <= cfg.COVER_THICK,
-        f"seal {cfg.SEAL_WIDTH} <= cover {cfg.COVER_THICK}")
+    add("seal width fits boss pocket",
+        cfg.SEAL_WIDTH <= cfg.COVER_BOSS_LEN,
+        f"seal {cfg.SEAL_WIDTH} <= boss {cfg.COVER_BOSS_LEN}")
     add("funnel_base == deck cutout",
         approx(cfg.FUNNEL_BASE_W, cfg.CUTOUT_SIZE, bbox_tol),
         f"funnel base {cfg.FUNNEL_BASE_W} vs cutout {cfg.CUTOUT_SIZE}")

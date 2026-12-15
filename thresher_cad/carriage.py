@@ -75,9 +75,7 @@ def build_carriage():
             rail = rail.cut(hole)
         add(rail)
 
-    axle_beam = angle_beam(1200.0, cfg.ANGLE_LEG, cfg.ANGLE_LEG, "X", ("-", "-")).translate(
-        (cfg.L / 2.0, axle_y, axle_z - 25.0)
-    )
+    axle_beam = _cylinder_x(-100.0, 1200.0, 25.0, axle_y, axle_z)  # Ø50 solid round axle
     add(axle_beam)
     # Saddle height bridges the axle beam to the bearer-rail underside, so it
     # follows the commercial wheel size (rail bottom = lift - ANGLE_LEG).
@@ -133,22 +131,50 @@ def build_carriage():
         )
         rim = _cylinder_x(wheel_cx - 45.0, 90.0, rim_r + 5.0, axle_y, axle_z)
         hub = _cylinder_x(wheel_cx - 60.0, 120.0, 57.0, axle_y, axle_z)
-        stub_x0 = wheel_cx - 20.0 if wheel_cx < 0 else wheel_cx - 20.0
-        stub = _cylinder_x(stub_x0, 40.0, 20.0, axle_y, axle_z)
-        wheels.append(tyre.union(rim).union(hub).union(stub).translate((0, 0, -lift)).val())
+        # Stepped stub spindle: Ø40 root -> Ø30 bearing seat -> Ø20 thread + nut
+        d = -1.0 if wheel_cx < 0 else 1.0
+        axle_end = wheel_cx - d * 20.0
+
+        def spindle_seg(start, length, radius):
+            x0 = start if d > 0 else start - length
+            return _cylinder_x(x0, length, radius, axle_y, axle_z)
+
+        root = spindle_seg(axle_end, 30.0, 20.0)
+        seat = spindle_seg(axle_end + d * 30.0, 50.0, 15.0)
+        thread = spindle_seg(axle_end + d * 80.0, 20.0, 10.0)
+        nut = spindle_seg(axle_end + d * 88.0, 12.0, 17.5)
+        wheels.append(
+            tyre.union(rim).union(hub).union(root).union(seat).union(thread).union(nut)
+            .translate((0, 0, -lift)).val()
+        )
     wheel_compound = cq.Compound.makeCompound(wheels)
 
     # --- Jack stands at the frame corners (parked position: feet on ground,
-    # tops contacting the lifted frame post bottoms at Z=lift)
+    # tops contacting the lifted frame post bottoms at Z=lift). Fabricated
+    # in-house: 2 in BI pipe outer post, 1-1/4 in inner pipe, Ø20
+    # trapezoidal Acme rod + nut (the rod/nut are a BOM hardware line).
+    outer_r, outer_id = 60.3 / 2.0, 52.5 / 2.0   # 2 in BI pipe
+    inner_r, inner_id = 42.2 / 2.0, 35.0 / 2.0   # 1-1/4 in BI pipe
     jacks = []
     for jx, jy in ((25.0, 25.0), (975.0, 25.0), (25.0, 725.0), (975.0, 725.0)):
-        tube = cq.Workplane("XY").box(50.0, 50.0, 200.0).translate((jx, jy, lift - 100.0))
-        screw = (
-            cq.Workplane("XY").workplane(offset=8.0).center(jx, jy).circle(15.0).extrude(152.0)
+        outer = (
+            cq.Workplane("XY").circle(outer_r).circle(outer_id).extrude(200.0)
+            .translate((jx, jy, lift - 200.0))
         )
-        foot = cq.Workplane("XY").box(120.0, 120.0, 8.0).translate((jx, jy, 4.0))
-        handle = _cylinder_x(jx - 70.0, 140.0, 8.0, jy, 300.0)
-        jacks.append(tube.union(screw).union(foot).union(handle).translate((0, 0, -lift)).val())
+        inner = (
+            cq.Workplane("XY").circle(inner_r).circle(inner_id).extrude(250.0)
+            .translate((jx, jy, lift - 290.0))
+        )
+        foot = cq.Workplane("XY").cylinder(6.0, 50.0).translate((jx, jy, 3.0))
+        collar = (
+            cq.Workplane("XY").circle(27.5).circle(10.0).extrude(20.0)
+            .translate((jx, jy, lift - 20.0))
+        )
+        handle = _cylinder_x(jx - 80.0, 160.0, 7.0, jy, lift - 10.0)
+        jacks.append(
+            outer.union(inner).union(foot).union(collar).union(handle)
+            .translate((0, 0, -lift)).val()
+        )
     jack_compound = cq.Compound.makeCompound(jacks)
 
     return {

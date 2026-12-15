@@ -116,15 +116,27 @@ def build_drum_assembly():
     seal_parts = []
 
     for i, cx in enumerate(cover_x_positions):
-        end_cover = (
+        outer_x = cx if i == 0 else cx + cfg.COVER_THICK
+        boss_x = outer_x if i == 0 else outer_x - cfg.COVER_BOSS_LEN
+
+        cover_plate = (
             cq.Workplane("YZ")
             .circle(cfg.END_RING_OD / 2.0)
-            .circle(cfg.COVER_THROUGH_BORE_DIA / 2.0)
+            .circle(cfg.COVER_BOSS_OD / 2.0)
             .extrude(cfg.COVER_THICK)
             .translate((cx, cfg.W / 2.0, cfg.CYL_CENTER_Z))
         )
+        # Welded boss, flush with the outer face; bores are machined after welding.
+        cover_boss = (
+            cq.Workplane("YZ")
+            .circle(cfg.COVER_BOSS_OD / 2.0)
+            .circle(cfg.COVER_THROUGH_BORE_DIA / 2.0)
+            .extrude(cfg.COVER_BOSS_LEN)
+            .translate((boss_x, cfg.W / 2.0, cfg.CYL_CENTER_Z))
+        )
+        end_cover = cover_plate.union(cover_boss)
         # Seal pocket on the OUTER face: left cover opens toward -X, right +X.
-        pocket_x = cx if i == 0 else cx + cfg.COVER_THICK - cfg.SEAL_WIDTH
+        pocket_x = outer_x if i == 0 else outer_x - cfg.SEAL_WIDTH
         pocket = (
             cq.Workplane("YZ")
             .circle(cfg.COVER_BORE_DIA / 2.0)

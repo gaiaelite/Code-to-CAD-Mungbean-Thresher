@@ -488,3 +488,23 @@ the affected registry parts.
 Golden geometry regenerated for the changed parts (end covers, seals, motor
 unit, carriage subframe, trailer wheels); geometry gate, carriage gate,
 mungbean gate and BOM cost gate all pass.
+
+## Amendment 21 - plate down-gauge, in-house jacks, axle/hardware lines (2026-12-15)
+
+Owner decisions:
+- **Down-gauge:** end covers 20 -> 6 mm plate with a welded Ø110 x 20 boss (flush
+  outer face); the Ø55 bore and Ø68 x 8 seal pocket are machined after welding,
+  pilot first. The cover DXF is outline + Ø110 boss hole + 8x Ø9. The **top deck**
+  is also down-gauged 20 -> 6 mm (TOP_THICK=6, TOP_SURFACE_Z=1506); edge
+  stiffening is a fabrication note.
+- **Jack stands:** fabricated in-house from 2 in BI pipe (outer), 1-1/4 in BI pipe
+  (inner), Ø20 trapezoidal (Tr20x4) Acme rod + nut, Ø100 foot; no Wadfow units.
+- **Axle:** Ø50 solid round axle beam with stepped Ø40/Ø30/Ø20 stub spindles + nuts.
+- **Explicit hardware BOM lines:** keystock 14x9 (Ø50) and 8x7 (Ø28 motor shaft)
+  with hub keyways modeled, Tr20x4 Acme rod/nut, and power cables/plugs sized from
+  the 3 HP (2.2 kW) motor rating (input 3Cx6, drum 3Cx4, blower 3Cx2.5, VFD 3Cx4
+  shielded) - re-check at motor selection.
+
+Golden regenerated for the changed parts; geometry, carriage, mungbean and BOM
+cost gates pass. BOM now 36 rows (hardware section added), massed total 438.3 kg,
+fabrication cost PHP 111,378.47 at the current price book.

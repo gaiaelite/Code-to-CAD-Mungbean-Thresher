@@ -69,9 +69,9 @@
     "ast_empty": true
   },
   "tests/check_geometry.py": {
-    "mtime": 1797312966.6493073,
-    "seen": 1797313607.7494907,
-    "ast_hash": "5731f793ecf0f7e46b214f8e18e95db5",
+    "mtime": 1797315244.7712133,
+    "seen": 1797315540.3836753,
+    "ast_hash": "91945af33c44525e0bcf645db5aee0f8",
     "semantic_hash": ""
   },
   "tests/generate_baseline.py": {
@@ -81,9 +81,9 @@
     "semantic_hash": "760c9d7c1c5ad061e621ee5472327b1e"
   },
   "tests/golden_geometry.json": {
-    "mtime": 1797313196.3010652,
-    "seen": 1797313607.749509,
-    "ast_hash": "b951044ffa24e1e6a258a663dcfa43f3",
+    "mtime": 1797315110.1914866,
+    "seen": 1797315540.383686,
+    "ast_hash": "a4935d52b2919668749cf9bc1e6ad9ef",
     "semantic_hash": ""
   },
   "thresher_cad/aspirator_hood.py": {
@@ -105,15 +105,15 @@
     "semantic_hash": "45842c5d3a15e77cdb5e757e4efed149"
   },
   "thresher_cad/carriage.py": {
-    "mtime": 1797312920.9016361,
-    "seen": 1797313607.7495308,
-    "ast_hash": "61fb17e6591ad2c0334d53cbdb94e02d",
+    "mtime": 1797314986.2525563,
+    "seen": 1797315540.383699,
+    "ast_hash": "276e1be45b73f2b740925315068d6837",
     "semantic_hash": ""
   },
   "thresher_cad/config.py": {
-    "mtime": 1797312741.7472515,
-    "seen": 1797313607.749536,
-    "ast_hash": "0198ea043e8cd5665919776b2ed137fb",
+    "mtime": 1797314767.6918914,
+    "seen": 1797315540.383702,
+    "ast_hash": "3847b1feb687229daeafb3bf5a2f5915",
     "semantic_hash": ""
   },
   "thresher_cad/cq_helpers.py": {
@@ -129,9 +129,9 @@
     "semantic_hash": "8702d376426a421052e5046d3cb7a8ca"
   },
   "thresher_cad/drum.py": {
-    "mtime": 1797312882.0394697,
-    "seen": 1797313607.7495582,
-    "ast_hash": "640fe8bfca429b1d7663cb42afd0a04e",
+    "mtime": 1797314767.6513307,
+    "seen": 1797315540.3837152,
+    "ast_hash": "b6d6c2c68b4c960ff36a9daa26ccb6ef",
     "semantic_hash": ""
   },
   "thresher_cad/exit_funnel.py": {
@@ -141,9 +141,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797312981.8379421,
-    "seen": 1797313607.7495706,
-    "ast_hash": "4cf7048215f24bfcb747f9905de7962b",
+    "mtime": 1797314867.166772,
+    "seen": 1797315540.3837218,
+    "ast_hash": "4aeea7f624941c26557e82ee35fa24f4",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -153,9 +153,9 @@
     "semantic_hash": "ffdabb7ea59d5927949b20b56ce5cf40"
   },
   "thresher_cad/export_dxf.py": {
-    "mtime": 1797312882.0384572,
-    "seen": 1797313607.7495813,
-    "ast_hash": "62c1d63acb2c756e5b963a08aea359cb",
+    "mtime": 1797314767.6523316,
+    "seen": 1797315540.383728,
+    "ast_hash": "dcebcf584de5d5f581ee96fa8bbe5d84",
     "semantic_hash": ""
   },
   "thresher_cad/export_presentation_3d.py": {
@@ -195,9 +195,9 @@
     "semantic_hash": ""
   },
   "thresher_cad/motor_mount.py": {
-    "mtime": 1797312901.4575436,
-    "seen": 1797313607.7496262,
-    "ast_hash": "8582b6a4cf303fd50e30edaf73560f1f",
+    "mtime": 1797314828.1204472,
+    "seen": 1797315540.3837545,
+    "ast_hash": "1140859f5ad2fe2d7bf8387b5cf07600",
     "semantic_hash": ""
   },
   "thresher_cad/render_views.py": {
@@ -207,10 +207,10 @@
     "semantic_hash": "420524a608b453609401f3341db6096b"
   },
   "thresher_cad/shaft_assembly.py": {
-    "mtime": 1797130773.3639636,
-    "seen": 1797142399.5658212,
-    "ast_hash": "6a199df9ad6c77b739e47532f1828e7b",
-    "semantic_hash": "6a199df9ad6c77b739e47532f1828e7b"
+    "mtime": 1797314828.1204472,
+    "seen": 1797315540.3837607,
+    "ast_hash": "06407ef58cfd2520ae7dde6842fe2b04",
+    "semantic_hash": ""
   },
   "thresher_cad/surface_top.py": {
     "mtime": 1797131973.6306183,
@@ -333,15 +333,15 @@
     "semantic_hash": ""
   },
   "docs/bom.md": {
-    "mtime": 1797313438.570514,
-    "seen": 1797313607.7497623,
-    "ast_hash": "df5c225832ce2c1a1fa2340b1f255c37",
+    "mtime": 1797315410.9964519,
+    "seen": 1797315540.3838334,
+    "ast_hash": "ec130eefb60b088feea04226fadeb49a",
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
-    "mtime": 1797313601.4367032,
-    "seen": 1797313607.7497678,
-    "ast_hash": "d4a25ef711ab9effcaeef60d90088f23",
+    "mtime": 1797315534.8544087,
+    "seen": 1797315540.3838365,
+    "ast_hash": "251901b99c0bca601c29496a19c73cfc",
     "semantic_hash": ""
   },
   "requirements.txt": {

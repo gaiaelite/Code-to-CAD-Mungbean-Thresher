@@ -119,12 +119,12 @@ def part_rows(golden_by_key, book):
                   f"~{angle_len_m:.1f} m total (volume/section estimate, +cutting allowance)",
                   1, STEEL, "Primer + paint", "Welded; includes motor/cyclone support legs and blower rails"),
         "surface_top": ("Mild steel", f"Plate {cfg.TOP_THICK:.0f} mm, 1000x750 blank, 500x500 cutout (DXF available)",
-                        1, STEEL, "Paint top, bare cutout edges", "34x M6 holes (26 flange + 8 funnel)"),
+                        1, STEEL, "Paint top, bare cutout edges", "34x M6 holes (26 flange + 8 funnel); consider edge stiffening at 6 mm"),
         "drum": ("Mild steel", f"Shell sheet {cfg.CYL_WALL:.0f} mm rolled Ø{cfg.CYL_DIA:.0f}x{cfg.CYL_LEN:.0f} "
                    "perforated (DXF flat patterns available) + square chute panels + welded end rings Ø540/480x6",
                  1, STEEL, "Bare/oiled inside, paint outside", "CAD Ø0.5 mesh is nominal visual only; fabrication perforation is the DXF pattern (Ø6 pitch10 staggered, chute opening skipped) - confirm with bean sample before batch"),
-        "end_covers": ("Mild steel", f"Plate {cfg.COVER_THICK:.0f} mm Ø{cfg.END_RING_OD:.0f} (DXF available)",
-                       2, STEEL, "Paint", "Ø55 seal bore, 8x Ø9 on PCD510"),
+        "end_covers": ("Mild steel", f"Plate {cfg.COVER_THICK:.0f} mm Ø{cfg.END_RING_OD:.0f} + welded Ø{cfg.COVER_BOSS_OD:.0f} boss (DXF available)",
+                       2, STEEL, "Paint", "Ø68 x 8 seal pocket + Ø55 through-bore machined after welding (pilot boss first), 8x Ø9 on PCD510"),
         "shaft_seals": ("NBR / steel case", "Standard rotary shaft seal 50x68x8 (bought)",
                         2, RUBBER, "-", "Steel-cased seal in Ø68 x 8 pocket, Ø55 through-bore behind"),
         "flange_bearings": ("Cast iron housing, chrome steel insert", "UCF210 square-flange unit, 50 mm bore (bought)",
@@ -159,12 +159,12 @@ def part_rows(golden_by_key, book):
                         f"At {cfg.MOTOR_RPM_FULL_LOAD:.0f} rpm full load the drum turns "
                         f"{cfg.MOTOR_RPM_FULL_LOAD / cfg.DRIVE_RATIO:.1f} rpm. Rating selected at purchase; "
                         "pulley in envelope volume, not massed"),
-        "carriage_subframe": ("Mild steel", "50x50x5 angle subframe + coupler plate/socket",
+        "carriage_subframe": ("Mild steel", "50x50x5 angle subframe + Ø50 solid axle + stub spindles + coupler plate/socket",
                               1, STEEL, "Paint", "Bearer rails bolted to frame bottom beams (4x M12 saddle bolts + spacers); 50mm ball coupler at Y=-650"),
         "trailer_wheels": ("Rubber tyre, steel rim/hub", "Ø457 (18 in) 5.70-8 trailer wheel (bought)",
                            2, None, "-", "Envelope modeled; select >=350kg/wheel rating at purchase, mass TBD"),
-        "jack_stands": ("Mild steel", "50mm tube screw jacks (envelope modeled)",
-                        4, STEEL, "Paint", "Parked position modeled (feet at ground Z=-350); raise before towing"),
+        "jack_stands": ("Mild steel", "2 in / 1-1/4 in BI pipe screw jacks + Ø20 trapezoidal (Tr20x4) Acme rod (fabricated in-house)",
+                        4, STEEL, "Paint", "Parked position modeled (feet at ground Z=-350); raise before towing; Acme rod/nut in Hardware rows"),
         "v_belt": ("Rubber/fabric V-belt", None, 1, RUBBER, "-",
                    f"Pitch length ~{belt_pitch_length(cfg.W/2, cfg.CYL_CENTER_Z, cfg.PULLEY_OD/2, cfg.MOTOR_CENTER_Y, cfg.MOTOR_SHAFT_Z, cfg.DRIVE_PULLEY_OD/2):.0f} mm (computed)"),
         "belt_guard": ("Mild steel", "25x25x3 angle frame + expanded-mesh faces (aperture <=12 mm, S1) + removable solid service panel 4 mm (motor cutout)",
@@ -282,6 +282,40 @@ def cost_summary(rows, assumptions, labor):
     return lines, totals
 
 
+def hardware_rows(book):
+    """Explicit hardware/electrical lines: keys, Acme rods, power cables.
+
+    Cable sizes come from the 3 HP (2.2 kW) drum-motor rating at 230 V
+    (FLC = P / (V x pf x eff)); re-check when the motor is selected.
+    """
+    motor_kw = 2.2  # 3 HP drum motor (rating confirmed at purchase)
+    flc_a = motor_kw * 1000.0 / (230.0 * 0.85 * 0.85)  # ~13 A, single-phase 230 V
+
+    def row(key, item, qty, material, spec, notes):
+        r = {"key": key, "section": "Hardware", "item": item, "qty": qty, "material": material,
+             "stock_or_spec": spec, "unit_mass_kg": None, "total_mass_kg": None,
+             "finish": "-", "notes": notes}
+        _apply_cost(r, book)
+        return r
+
+    return [
+        row("hw_key_drum", "Keystock 14x9x40 (Ø50 shaft)", 1, "AISI 1045 keystock",
+            "14 x 9 mm, 40 mm long", "Driven pulley hub keyway modeled; shaft keyseat machined at fit-up"),
+        row("hw_key_motor", "Keystock 8x7x25 (Ø28 motor shaft)", 1, "AISI 1045 keystock",
+            "8 x 7 mm, 25 mm long", "Drive pulley hub keyway modeled; shaft keyseat machined at fit-up"),
+        row("hw_acme_rod", "Ø20 trapezoidal (Tr20x4) Acme rod + nut", 4, "Steel, zinc-plated",
+            "Tr20x4, 400 mm rod + nut per jack", "For the 4 fabricated jack stands"),
+        row("hw_cable_input", "Power cable 3Cx6 mm² + 30 A plug", 1, "Flexible copper cable",
+            "3C x 6 mm², 5 m + plug", "Control-enclosure supply (both motors + VFD)"),
+        row("hw_cable_drum", "Drum-motor cable 3Cx4 mm²", 1, "Flexible copper cable",
+            "3C x 4 mm², 3 m + glands", f"Drum motor feed, FLC ~{flc_a:.1f} A at 3 HP/230 V"),
+        row("hw_cable_blower", "Blower cable 3Cx2.5 mm²", 1, "Flexible copper cable",
+            "3C x 2.5 mm², 3 m + glands", "Blower motor feed (1 HP)"),
+        row("hw_cable_vfd", "VFD-to-drum-motor cable 3Cx4 mm² (shielded)", 1, "Shielded copper cable",
+            "3C x 4 mm², 2 m", "Shielded for VFD output"),
+    ]
+
+
 def main():
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
     golden_by_key = {p["key"]: p for p in golden["parts"]}
@@ -295,7 +329,7 @@ def main():
     except Exception:
         commit = "unknown"
 
-    rows = part_rows(golden_by_key, book) + fastener_rows(book)  # main electric-motor assembly only
+    rows = part_rows(golden_by_key, book) + fastener_rows(book) + hardware_rows(book)  # main electric-motor assembly only
     priced = sum(1 for r in rows if r["line_cost_php"] is not None)
     if priced == 0:
         print("WARNING: no BOM row is priced - check pricing/price_book.csv", file=sys.stderr)

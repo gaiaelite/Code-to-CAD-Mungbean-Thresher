@@ -9,7 +9,7 @@ H = 1500.0             # Frame Height (Z) = 1.5 m
 T = 10.0               # Square tube width = 10 mm
 ANGLE_LEG = 50.0       # Angle bar leg width (frame/motor members)
 ANGLE_THICK = 5.0      # Angle bar leg thickness = 5 mm
-TOP_THICK = 20.0       # Surface top thickness = 20 mm plate (Phase 7 rationalisation)
+TOP_THICK = 6.0        # Surface top thickness = 6 mm plate (down-gauged from 20 mm)
 CUTOUT_SIZE = 500.0    # Center square cutout = 500 x 500 mm
 
 # Top Chute & Funnel
@@ -25,7 +25,9 @@ CYL_DIA = 500.0
 CYL_WALL = 2.0
 CYL_LEN = 750.0
 CYL_CENTER_Z = 1250.0
-COVER_THICK = 20.0
+COVER_THICK = 6.0       # End-cover plate (down-gauged from 20 mm; boss carries the seal)
+COVER_BOSS_OD = 110.0   # Welded shaft/seal boss outside diameter
+COVER_BOSS_LEN = 20.0   # Boss length, flush with the cover outer face
 COVER_BORE_DIA = 68.0        # Seal pocket bore (standard 50x68x8 rotary seal)
 COVER_THROUGH_BORE_DIA = 55.0  # Shaft clearance behind the seal
 SEAL_WIDTH = 8.0            # Seal axial width = pocket depth

@@ -58,6 +58,15 @@ def build_shaft_assembly():
     )
     pulley = pulley.cut(groove_profile)
 
+    # Keyway for 14x9 keystock (hub side, 3.8 deep)
+    keyway = (
+        cq.Workplane("XY")
+        .box(cfg.PULLEY_THICK, 14.0, 10.0)
+        .translate((pulley_x + cfg.PULLEY_THICK / 2.0, cfg.W / 2.0,
+                    cfg.CYL_CENTER_Z + cfg.SHAFT_R + 5.0 - 3.8))
+    )
+    pulley = pulley.cut(keyway)
+
     return spiked_shaft, pulley.val()
 
 

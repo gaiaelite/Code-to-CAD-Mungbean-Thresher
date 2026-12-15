@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "b45ed1a66e47f66520dec3e1ee2219e400a1584f",
+  "source_commit_at_generation": "dbba2e7e926b38f669ffc7599e5efb75ece1cb4f",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -39,7 +39,7 @@
       "builder": "surface_top.build_surface_top",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 9977435.511,
+      "volume_mm3": 2993230.653,
       "bbox_mm": {
         "min": [
           0.0,
@@ -49,12 +49,12 @@
         "max": [
           1000.0,
           750.0,
-          1520.0
+          1506.0
         ],
         "lengths": [
           1000.0,
           750.0,
-          20.0
+          6.0
         ]
       }
     },
@@ -64,7 +64,7 @@
       "builder": "drum.build_drum_assembly",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 2824094.99,
+      "volume_mm3": 2768318.99,
       "bbox_mm": {
         "min": [
           119.0,
@@ -89,20 +89,20 @@
       "builder": "drum.build_drum_assembly",
       "valid": true,
       "solids": 2,
-      "volume_mm3": 9025399.853,
+      "volume_mm3": 2893124.091,
       "bbox_mm": {
         "min": [
-          99.0,
+          113.0,
           105.0,
           980.0
         ],
         "max": [
-          901.0,
+          887.0,
           645.0,
           1520.0
         ],
         "lengths": [
-          802.0,
+          774.0,
           540.0,
           540.0
         ]
@@ -117,17 +117,17 @@
       "volume_mm3": 26312.849,
       "bbox_mm": {
         "min": [
-          99.0,
+          113.0,
           341.0,
           1216.0
         ],
         "max": [
-          901.0,
+          887.0,
           409.0,
           1284.0
         ],
         "lengths": [
-          802.0,
+          774.0,
           68.0,
           68.0
         ]
@@ -189,7 +189,7 @@
       "builder": "shaft_assembly.build_shaft_assembly",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 1718058.482,
+      "volume_mm3": 1715772.765,
       "bbox_mm": {
         "min": [
           1060.0,
@@ -219,12 +219,12 @@
         "min": [
           150.0,
           25.0,
-          1520.0
+          1506.0
         ],
         "max": [
           850.0,
           725.0,
-          1720.0
+          1706.0
         ],
         "lengths": [
           700.0,
@@ -414,7 +414,7 @@
       "builder": "motor_mount.build_motor_mount",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 5528370.546,
+      "volume_mm3": 5526991.97,
       "bbox_mm": {
         "min": [
           1055.0,
@@ -464,12 +464,12 @@
       "builder": "carriage.build_carriage",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 3564959.313,
+      "volume_mm3": 5158342.461,
       "bbox_mm": {
         "min": [
           -100.0,
           -735.0,
-          -171.5
+          -146.5
         ],
         "max": [
           1100.0,
@@ -479,7 +479,7 @@
         "lengths": [
           1200.0,
           1515.0,
-          191.5
+          166.5
         ]
       }
     },
@@ -489,20 +489,20 @@
       "builder": "carriage.build_carriage",
       "valid": true,
       "solids": 4,
-      "volume_mm3": 42289529.871,
+      "volume_mm3": 42317647.125,
       "bbox_mm": {
         "min": [
-          -194.0,
+          -200.0,
           326.5,
           -350.0
         ],
         "max": [
-          1194.0,
+          1200.0,
           783.5,
           107.0
         ],
         "lengths": [
-          1388.0,
+          1400.0,
           457.0,
           457.0
         ]
@@ -513,22 +513,22 @@
       "name": "JackStands_4x",
       "builder": "carriage.build_carriage",
       "valid": true,
-      "solids": 4,
-      "volume_mm3": 2934677.836,
+      "solids": 12,
+      "volume_mm3": 1399065.721,
       "bbox_mm": {
         "min": [
-          -45.0,
-          -35.0,
+          -55.0,
+          -25.0,
           -350.0
         ],
         "max": [
-          1045.0,
-          785.0,
+          1055.0,
+          775.0,
           0.0
         ],
         "lengths": [
-          1090.0,
-          820.0,
+          1110.0,
+          800.0,
           350.0
         ]
       }
@@ -588,22 +588,22 @@
       "name": "FeedThroatGrate_G3",
       "builder": "guards.build_guards",
       "valid": true,
-      "solids": 46,
-      "volume_mm3": 1206600.0,
+      "solids": 47,
+      "volume_mm3": 1258588.0,
       "bbox_mm": {
         "min": [
-          237.5,
-          112.5,
+          230.5,
+          105.5,
           1539.0
         ],
         "max": [
-          762.5,
-          637.5,
+          769.5,
+          644.5,
           1553.0
         ],
         "lengths": [
-          525.0,
-          525.0,
+          539.0,
+          539.0,
           14.0
         ]
       }

@@ -25,9 +25,16 @@ Bought,blower,Suction blower 200 mm 1HP,unit,15000.00,indicative (Showa/Carousel
 Bought,control_enclosure,Enclosure 400x300x150,unit,4000.00,indicative,2026-12-15,
 Bought,control_enclosure,VFD 2.2 kW,unit,10000.00,indicative (Shopee),2026-12-15,
 Bought,control_enclosure,Breakers/contactor/E-stop/wiring,unit,6000.00,indicative,2026-12-15,
-Bought,jack_stands,Mechanical screw jack,unit,2800.00,indicative (Wadfow),2026-12-15,
+Material,jack_stands,2 in / 1-1/4 in BI pipe + plate,kg,58.00,indicative retail,2026-12-15,Fabricated in-house; Acme rod/nut priced separately
 Bought,trailer_wheels,Trailer wheel assembly,unit,4000.00,indicative (USD 35-76),2026-12-15,5.70-8 matches CAD Ø457 - confirm local quote
 Fastener,fastener_m6,M6 bolt+nut+washer set,unit,8.00,indicative,2026-12-15,
 Fastener,fastener_m8,M8 bolt+nut+washer set,unit,12.00,indicative,2026-12-15,
 Fastener,fastener_m12,M12 bolt+nut+washer set,unit,25.00,indicative,2026-12-15,
 Fastener,fastener_m14,M14 bolt+nut+washer set,unit,45.00,indicative,2026-12-15,
+Hardware,hw_key_drum,Keystock 14x9x40,unit,60.00,indicative,2026-12-15,
+Hardware,hw_key_motor,Keystock 8x7x25,unit,35.00,indicative,2026-12-15,
+Hardware,hw_acme_rod,Tr20x4 Acme rod 400 mm + nut,unit,600.00,indicative,2026-12-15,
+Hardware,hw_cable_input,Power cable 3Cx6 mm2 + plug,unit,850.00,indicative,2026-12-15,
+Hardware,hw_cable_drum,Drum-motor cable 3Cx4 mm2,unit,260.00,indicative,2026-12-15,
+Hardware,hw_cable_blower,Blower cable 3Cx2.5 mm2,unit,160.00,indicative,2026-12-15,
+Hardware,hw_cable_vfd,VFD-to-motor shielded cable 3Cx4 mm2,unit,250.00,indicative,2026-12-15,
