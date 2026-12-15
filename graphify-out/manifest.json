@@ -308,15 +308,15 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797332245.2240927,
-    "seen": 1797332267.7617714,
-    "ast_hash": "6babe2096c8df26da5504a346afd9751",
+    "mtime": 1797342094.1463957,
+    "seen": 1797342168.931863,
+    "ast_hash": "3da69cf56ddd4f036ba39788ccc9e781",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797332245.2240927,
-    "seen": 1797332267.7617743,
-    "ast_hash": "5c15abed860f08f345bc119ab78f128f",
+    "mtime": 1797342118.4410913,
+    "seen": 1797342168.9318666,
+    "ast_hash": "c016e63779fcebb684face891a53dfba",
     "semantic_hash": ""
   },
   "docs/archive/README.md": {
@@ -338,9 +338,9 @@
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
-    "mtime": 1797319044.2547717,
-    "seen": 1797319046.4216862,
-    "ast_hash": "54e8568abb7aa6966f714ac867c0c112",
+    "mtime": 1797342149.765381,
+    "seen": 1797342168.9318748,
+    "ast_hash": "97dabe0c53f7e40090d472bb98f39bdb",
     "semantic_hash": ""
   },
   "requirements.txt": {
@@ -356,9 +356,9 @@
     "semantic_hash": ""
   },
   "GLOSSARY.md": {
-    "mtime": 1797340665.5126271,
-    "seen": 1797340954.6615222,
-    "ast_hash": "e6ab677877a3e7c2cc1a1517b6ccaf91",
+    "mtime": 1797342135.23635,
+    "seen": 1797342168.931865,
+    "ast_hash": "b5b58dd35e06d172d167bc75590dccde",
     "semantic_hash": ""
   },
   "tests/check_carriage.py": {

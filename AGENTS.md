@@ -42,6 +42,26 @@ working in this repo; follow it before exploring from scratch.
   added, renamed, or removed, update the "OpenCode Commands" table in `README.md`
   in the same commit so the notes stay current.
 
+## Prototype tiers (development ladder)
+
+One machine, three build levels. The budget build is the field prototype, the
+standard build is constructed from its findings, and premium materials are used
+only once the standard is proven:
+
+1. **Budget** (~PHP 35k) — stationary test mule: no carriage/cyclone/blower,
+   cam-shaken Ø6 screen, basic VFD. Built first and tested in the field.
+2. **Findings** — test results tabulated and analysed (shelling efficiency,
+   kernel damage, throughput, losses, bridging, wear).
+3. **Standard** (~PHP 66k) — full machine, mid-market bought units, revised
+   from the findings.
+4. **Premium** (~PHP 100k, tag `premium-v1`) — premium materials and finish.
+
+Outputs: premium `docs/bom.*`; standard `docs/standard/*`; budget
+`docs/budget/*`. Profiles: `export_bom.py --profile {premium,standard,budget}`,
+`main_assembly.py --profile budget`, `export_step.py --profile budget`,
+`render_views.py --profile budget --dims`. Pricing is in `pricing/`; all three
+BOMs are gated by `tests/check_bom_cost.py`.
+
 ## Part builders (canonical names from `assembly.py` PART_SPECS)
 
 | Module | Function | Returns (canonical part names) |

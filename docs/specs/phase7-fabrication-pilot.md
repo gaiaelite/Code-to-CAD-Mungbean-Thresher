@@ -527,3 +527,21 @@ Owner decisions:
   driven pulley ₱1,150, V-belt ₱345 (240-450).
 Golden regenerated; geometry, carriage, mungbean and BOM cost gates pass.
 Fabrication cost PHP 90,439.79 (BOM 35 rows, massed total 420.4 kg).
+
+## Amendment 23 - three-tier development strategy (2026-12-15)
+
+The three BOM tiers are a development ladder for the actual prototype, not
+three products:
+1. **Budget** (~PHP 35k) - built first and tested in the field (threshing +
+   mechanically shaken screening, no carriage/cyclone/blower).
+2. **Findings** - field results are tabulated and analysed (shelling
+   efficiency, kernel damage, throughput, losses, bridging, wear).
+3. **Standard** (~PHP 66k) - the full machine with mid-market bought units,
+   revised from those findings.
+4. **Premium** (~PHP 100k, tag premium-v1) - premium materials and finish,
+   chosen only once the standard build proves the design.
+
+Profiles: export_bom.py --profile {premium,standard,budget}; the budget also
+drives main_assembly.py/export_step.py --profile budget and
+render_views.py --profile budget --dims. All three BOMs are gated by
+tests/check_bom_cost.py.

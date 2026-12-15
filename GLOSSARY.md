@@ -246,6 +246,24 @@ The screw jacks of the **Carriage** that park the machine level during operation
 _Canonical part_: `JackStands_4x`
 _Public wording_: The legs that hold the machine steady while it runs.
 
+### Prototype tiers
+
+**Prototype Tier**:
+One of three build levels of the same machine — **Budget Build**, **Standard Build** or **Premium Build** — used to develop the design from field findings rather than assumptions.
+_Public wording_: One of the three versions we build as the design improves.
+
+**Budget Build**:
+The first, lowest-cost build (~PHP 35k), field-tested as the actual prototype: stationary, no **Carriage**, no **Cyclone Separator** or **Suction Blower**, a mechanically shaken **Winnowing Screen** and a basic **VFD (Variable Frequency Drive)**.
+_Public wording_: The cheap first machine that gets tested in the field.
+
+**Standard Build**:
+The full machine (~PHP 66k) with mid-market bought units, constructed after the **Budget Build** field findings are tabulated and analysed.
+_Public wording_: The complete machine built from what the field test taught us.
+
+**Premium Build**:
+The high-specification machine (~PHP 100k, tag `premium-v1`) using premium materials and bought units, chosen only once the **Standard Build** proves the design.
+_Public wording_: The best-quality version, built once the design is proven.
+
 ### Fabrication and verification
 
 **Fabrication Package**:
