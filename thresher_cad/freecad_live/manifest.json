@@ -1,8 +1,8 @@
 {
   "parts": [
     {
-      "name": "SquareTubeFrame_WithBrackets",
-      "file": "SquareTubeFrame_WithBrackets.brep",
+      "name": "AngleBarFrame_WithBrackets",
+      "file": "AngleBarFrame_WithBrackets.brep",
       "color": [
         0.2745,
         0.5098,
@@ -28,8 +28,8 @@
       ]
     },
     {
-      "name": "EndCovers_20mm_Seal68_2x",
-      "file": "EndCovers_20mm_Seal68_2x.brep",
+      "name": "EndCovers_6mm_Seal68_2x",
+      "file": "EndCovers_6mm_Seal68_2x.brep",
       "color": [
         0.1843,
         0.3098,

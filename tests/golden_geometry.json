@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "dbba2e7e926b38f669ffc7599e5efb75ece1cb4f",
+  "source_commit_at_generation": "ffecb5e87e90d43713f5d40a0c1e1641861012fb",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -10,7 +10,7 @@
   "parts": [
     {
       "key": "frame",
-      "name": "SquareTubeFrame_WithBrackets",
+      "name": "AngleBarFrame_WithBrackets",
       "builder": "frame.build_frame",
       "valid": true,
       "solids": 34,
@@ -85,7 +85,7 @@
     },
     {
       "key": "end_covers",
-      "name": "EndCovers_20mm_Seal68_2x",
+      "name": "EndCovers_6mm_Seal68_2x",
       "builder": "drum.build_drum_assembly",
       "valid": true,
       "solids": 2,

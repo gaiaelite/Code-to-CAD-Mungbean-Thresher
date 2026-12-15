@@ -57,13 +57,13 @@ class PartSpec:
 
 
 PART_SPECS = (
-    PartSpec("frame", "SquareTubeFrame_WithBrackets", build_frame, 0,
-             "steelblue", (0.27, 0.51, 0.71, 1.0), "SquareTubeFrame"),
+    PartSpec("frame", "AngleBarFrame_WithBrackets", build_frame, 0,
+             "steelblue", (0.27, 0.51, 0.71, 1.0), "AngleBarFrame"),
     PartSpec("surface_top", "SurfaceTop_Punched", build_surface_top, 0,
              "burlywood", (0.87, 0.72, 0.53, 1.0)),
     PartSpec("drum", "DrumWithSquarePassage", build_drum_assembly, 0,
              "seagreen", (0.18, 0.55, 0.34, 1.0), "ThreshingDrum_Perforated"),
-    PartSpec("end_covers", "EndCovers_20mm_Seal68_2x", build_drum_assembly, 1,
+    PartSpec("end_covers", "EndCovers_6mm_Seal68_2x", build_drum_assembly, 1,
              "darkslategray", (0.18, 0.31, 0.31, 1.0), "DrumEndCovers_2x"),
     PartSpec("shaft_seals", "RotaryShaftSeals_50x68x8_2x", build_drum_assembly, 2,
              "magenta", (0.85, 0.15, 0.65, 1.0), "RotaryShaftSeals_2x"),

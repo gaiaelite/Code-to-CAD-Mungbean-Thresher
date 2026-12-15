@@ -159,7 +159,7 @@ if __name__ == "__main__":
 
     show(
         build_frame(),
-        names=["SquareTubeFrame_WithBrackets"],
+        names=["AngleBarFrame_WithBrackets"],
         colors=["steelblue"],
         reset_camera=Camera.RESET,
     )

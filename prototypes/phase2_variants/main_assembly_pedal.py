@@ -47,7 +47,7 @@ def build_assembly_parts():
     # the main (motor) assembly keeps build_frame() default (with mount).
     slim_frame = build_frame(include_motor_mount=False)
     entries = [
-        (slim_frame if name == "SquareTubeFrame_WithBrackets" else shape, name, color)
+        (slim_frame if name == "AngleBarFrame_WithBrackets" else shape, name, color)
         for shape, name, color in entries
     ]
     entries += [(pedal[key], name, color) for key, name, color in _PEDAL_PARTS]

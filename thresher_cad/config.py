@@ -6,7 +6,7 @@
 L = 1000.0             # Length (X) = 1.0 m
 W = 750.0              # Width  (Y) = 0.75 m
 H = 1500.0             # Frame Height (Z) = 1.5 m
-T = 10.0               # Square tube width = 10 mm
+T = 10.0               # Small member width / placement offset = 10 mm
 ANGLE_LEG = 50.0       # Angle bar leg width (frame/motor members)
 ANGLE_THICK = 5.0      # Angle bar leg thickness = 5 mm
 TOP_THICK = 6.0        # Surface top thickness = 6 mm plate (down-gauged from 20 mm)

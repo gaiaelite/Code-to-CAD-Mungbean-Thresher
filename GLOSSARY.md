@@ -85,7 +85,7 @@ _Public wording_: A farmer with a small farm, where every harvest hour and every
 
 **Frame**:
 The angle-bar steel structure that carries the **Drum**, the **Cyclone Separator** and **Suction Blower** assembly, and the drive mount, and to which the **Carriage** bolts for transport.
-_Canonical part_: `SquareTubeFrame_WithBrackets`
+_Canonical part_: `AngleBarFrame_WithBrackets`
 _Public wording_: The steel stand that holds the whole machine together.
 _Avoid_: Chassis
 
@@ -118,7 +118,7 @@ _Avoid_: Rotor, spiked rotor shaft (legacy alias)
 
 **End Covers**:
 The bolted covers closing each end of the **Drum**, carrying the **Rotary Shaft Seal** in the middle so the drum can be opened for cleaning and seal replacement.
-_Canonical part_: `EndCovers_20mm_Seal68_2x`
+_Canonical part_: `EndCovers_6mm_Seal68_2x`
 _Public wording_: The removable end panels of the threshing chamber.
 
 **Rotary Shaft Seal**:
