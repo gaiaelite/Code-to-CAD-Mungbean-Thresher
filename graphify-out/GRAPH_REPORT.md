@@ -1,17 +1,17 @@
 # Graph Report - Code-to-CAD-Mungbean-Thresher  (2026-12-15)
 
 ## Corpus Check
-- 44 files · ~49,186 words
+- 44 files · ~49,243 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: .csv 10, (none) 3)
 
 ## Summary
-- 280 nodes · 637 edges · 19 communities (18 shown, 1 thin omitted)
+- 282 nodes · 642 edges · 18 communities (17 shown, 1 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.73)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9a6bc195`
+- Built from commit: `d1670fd0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,6 @@
 - check_geometry.py
 - with
 - on
-- controls.py
 - interface
 - interface
 - interface
@@ -37,53 +36,53 @@
 - carriage.py
 
 ## God Nodes (most connected - your core abstractions)
-1. `_new_doc()` - 15 edges
-2. `main()` - 14 edges
+1. `main()` - 15 edges
+2. `_new_doc()` - 15 edges
 3. `export_all_dxf()` - 14 edges
-4. `main()` - 13 edges
-5. `rect_bolt_positions()` - 13 edges
+4. `rect_bolt_positions()` - 13 edges
+5. `main()` - 13 edges
 6. `build_parts()` - 13 edges
 7. `assembly_entries()` - 12 edges
 8. `rect_flange_bolt_positions()` - 11 edges
 9. `angle_beam()` - 10 edges
-10. `build_bearings()` - 8 edges
+10. `build_frame()` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `main()` --calls--> `build_parts()`  [INFERRED]
-  tests/check_carriage.py → thresher_cad/assembly.py
-- `main()` --calls--> `build_parts()`  [INFERRED]
-  tests/check_geometry.py → thresher_cad/assembly.py
-- `main()` --calls--> `assembly_entries()`  [INFERRED]
-  tests/generate_baseline.py → thresher_cad/assembly.py
 - `main()` --calls--> `build_carriage()`  [INFERRED]
   tests/check_carriage.py → thresher_cad/carriage.py
-- `frame_overrides()` --calls--> `build_frame()`  [EXTRACTED]
+- `main()` --calls--> `assembly_entries()`  [INFERRED]
+  tests/generate_baseline.py → thresher_cad/assembly.py
+- `main()` --calls--> `build_parts()`  [INFERRED]
+  tests/check_geometry.py → thresher_cad/assembly.py
+- `main()` --calls--> `build_parts()`  [INFERRED]
+  tests/check_carriage.py → thresher_cad/assembly.py
+- `budget_volume_overrides()` --calls--> `build_frame()`  [EXTRACTED]
   thresher_cad/budget_profile.py → thresher_cad/frame.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (19 total, 1 thin omitted)
+## Communities (18 total, 1 thin omitted)
 
 ### Community 0 - "guards.py"
 Cohesion: 0.35
 Nodes (7): _box(), _build_belt_guard(), _build_feed_throat_grate(), build_guards(), _build_shaft_end_guard(), _mesh_panel_xy(), _mesh_panel_xz()
 
 ### Community 1 - "export_bom.py"
-Cohesion: 0.14
-Nodes (14): _apply_cost(), belt_pitch_length(), cost_summary(), fastener_rows(), row(), hardware_rows(), row(), load_assumptions() (+6 more)
+Cohesion: 0.08
+Nodes (18): main(), read_csv(), main(), budget_volume_overrides(), _apply_cost(), belt_pitch_length(), cost_summary(), fastener_rows() (+10 more)
 
 ### Community 2 - "assembly_entries"
 Cohesion: 0.08
-Nodes (24): name, permissions, contents, git_head(), main(), r3(), render_markdown(), shape_record() (+16 more)
+Nodes (21): name, permissions, contents, main(), assembly_entries(), build_parts(), _expected_counts(), _profile_color() (+13 more)
 
 ### Community 3 - "export_dxf.py"
 Cohesion: 0.28
 Nodes (18): _circle(), export_all_dxf(), export_baffle_dxf(), export_chute_panels_dxf(), export_cover_dxf(), export_deck_dxf(), export_drum_shell_dxf(), export_end_ring_dxf() (+10 more)
 
 ### Community 4 - "check_geometry.py"
-Cohesion: 0.09
-Nodes (10): main(), read_csv(), approx(), git_head(), interface_checks(), main(), r3(), shape_record() (+2 more)
+Cohesion: 0.13
+Nodes (12): approx(), git_head(), interface_checks(), main(), r3(), shape_record(), static_config_checks(), git_head() (+4 more)
 
 ### Community 5 - "with"
 Cohesion: 0.11
@@ -92,10 +91,6 @@ Nodes (18): runs-on, steps, timeout-minutes, PYTHONPATH, jobs, build-step-files,
 ### Community 6 - "on"
 Cohesion: 0.40
 Nodes (5): on, pull_request, push, workflow_dispatch, branches
-
-### Community 7 - "controls.py"
-Cohesion: 0.53
-Nodes (4): _box(), build_controls(), _cyl_y(), _cyl_z()
 
 ### Community 8 - "interface"
 Cohesion: 0.33
@@ -127,15 +122,15 @@ Nodes (3): interface, display_name, short_description
 
 ### Community 15 - "assembly.py"
 Cohesion: 0.09
-Nodes (20): build_aspirator_hood(), PartSpec, angle_beam(), exit_chute_offsets(), rect_bolt_positions(), rect_flange_bolt_positions(), screen_mesh_holes(), to_shape() (+12 more)
+Nodes (22): build_aspirator_hood(), PartSpec, _box(), build_controls(), _cyl_y(), _cyl_z(), exit_chute_offsets(), rect_bolt_positions() (+14 more)
 
 ### Community 16 - "build_bearings"
 Cohesion: 0.38
 Nodes (3): _annulus_x(), build_bearings(), _cylinder_x()
 
 ### Community 18 - "carriage.py"
-Cohesion: 0.33
-Nodes (5): main(), _annulus_x(), build_carriage(), spindle_seg(), _cylinder_x()
+Cohesion: 0.29
+Nodes (5): _annulus_x(), build_carriage(), spindle_seg(), _cylinder_x(), angle_beam()
 
 ## Knowledge Gaps
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -144,14 +139,14 @@ Nodes (5): main(), _annulus_x(), build_carriage(), spindle_seg(), _cylinder_x()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `jobs` connect `with` to `assembly_entries`?**
-  _High betweenness centrality (0.100) - this node is a cross-community bridge._
+  _High betweenness centrality (0.099) - this node is a cross-community bridge._
 - **Should `export_bom.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.14 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07926829268292683 - nodes in this community are weakly interconnected._
 - **Should `assembly_entries` be split into smaller, more focused modules?**
-  _Cohesion score 0.0784313725490196 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.080338266384778 - nodes in this community are weakly interconnected._
 - **Should `check_geometry.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.08866995073891626 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12962962962962962 - nodes in this community are weakly interconnected._
 - **Should `with` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Should `assembly.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.08653846153846154 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0904283447911158 - nodes in this community are weakly interconnected._

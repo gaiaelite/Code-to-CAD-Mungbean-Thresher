@@ -35,11 +35,11 @@ The shared scope lives in `thresher_cad/budget_profile.py` (`BUDGET_EXCLUDE_PART
 | `thresher_cad/freecad_live_budget/` | 20-part assembly staging + manifest |
 | `exports/budget/MungbeanThresher_BudgetAssembly.step` | 19-part assembly STEP (gitignored artifact) |
 
-**Current budget total: PHP 36,665.65** (subtotal 33,332.41 + 10 % overhead),
-340.5 kg massed.
+**Current budget total: PHP 34,968.31** (subtotal 31,789.37 + 10 % overhead),
+309.3 kg massed.
 
 ## Scope
-Built: frame (without the cyclone/blower support rails), 6 mm deck, drum + spiked
+Built: frame (without the cyclone/blower rear structure), 6 mm deck, drum + spiked
 shaft, end covers + seals, feed funnel and throat grate, exit funnel, aspirator
 hood, winnowing screen, drive (1 HP motor, Ø300 pulley, SPZ belt), basic VFD and
 belt guard.

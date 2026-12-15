@@ -7,7 +7,8 @@ from cq_helpers import angle_beam
 ANGLE_LEG = cfg.ANGLE_LEG
 
 
-def build_frame(include_motor_mount: bool = True, include_blower_supports: bool = True) -> cq.Compound:
+def build_frame(include_motor_mount: bool = True, include_blower_supports: bool = True,
+                include_rear_supports: bool = True) -> cq.Compound:
     T = ANGLE_LEG
     bars = []
 
@@ -74,28 +75,29 @@ def build_frame(include_motor_mount: bool = True, include_blower_supports: bool 
     rear_post_y = cfg.W + arm_len - (T / 2.0)
     rear_post_h = max(arm_z_levels) + (T / 2.0)
 
-    # Two full-height vertical support posts at the outer rear corners
-    for x, x_dir in x_posts:
-        bars.append(
-            angle_beam(T, T, rear_post_h, "Z", (x_dir, "+")).translate(
-                (x, rear_post_y, rear_post_h / 2.0)
-            )
-        )
-
-    # Horizontal +Y tie arms and rear X cross-bars at Ground, Z = 500 mm, and Z = 1200 mm
-    rear_z_levels = [(T / 2.0, "-")] + [(az, "+") for az in arm_z_levels]
-    for az, z_dir in rear_z_levels:
+    if include_rear_supports:
+        # Two full-height vertical support posts at the outer rear corners
         for x, x_dir in x_posts:
             bars.append(
-                angle_beam(T, arm_len - T, T, "Y", (x_dir, z_dir)).translate(
-                    (x, cfg.W + (arm_len - T) / 2.0, az)
+                angle_beam(T, T, rear_post_h, "Z", (x_dir, "+")).translate(
+                    (x, rear_post_y, rear_post_h / 2.0)
                 )
             )
-        bars.append(
-            angle_beam(cfg.L - 2.0 * T, T, T, "X", ("+", z_dir)).translate(
-                (cfg.L / 2.0, rear_post_y, az)
+
+        # Horizontal +Y tie arms and rear X cross-bars at Ground, Z = 500 mm, and Z = 1200 mm
+        rear_z_levels = [(T / 2.0, "-")] + [(az, "+") for az in arm_z_levels]
+        for az, z_dir in rear_z_levels:
+            for x, x_dir in x_posts:
+                bars.append(
+                    angle_beam(T, arm_len - T, T, "Y", (x_dir, z_dir)).translate(
+                        (x, cfg.W + (arm_len - T) / 2.0, az)
+                    )
+                )
+            bars.append(
+                angle_beam(cfg.L - 2.0 * T, T, T, "X", ("+", z_dir)).translate(
+                    (cfg.L / 2.0, rear_post_y, az)
+                )
             )
-        )
 
     # 5. External Right (X = 1000 to 1340 mm) Motor Mount Vertical Support Legs
     # (skipped for the archived pedal/engine prototype assemblies in

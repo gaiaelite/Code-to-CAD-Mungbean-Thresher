@@ -353,6 +353,11 @@ def main():
 
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
     golden_by_key = {p["key"]: p for p in golden["parts"]}
+    if budget:
+        from budget_profile import budget_volume_overrides
+
+        for key, volume in budget_volume_overrides().items():
+            golden_by_key[key] = {**golden_by_key[key], "volume_mm3": volume}
     book = load_price_book(pathlib.Path(args.prices))
     labor = load_labor(pathlib.Path(args.labor))
     assumptions = load_assumptions()

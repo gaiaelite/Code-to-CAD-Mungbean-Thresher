@@ -23,7 +23,15 @@ BUDGET_EXCLUDE_BOM = BUDGET_EXCLUDE_PARTS + ("hw_acme_rod", "hw_cable_blower")
 
 
 def frame_overrides():
-    """Budget frame: no blower support rails (the blower is omitted)."""
+    """Budget frame: no cyclone/blower rear structure or blower rails."""
     from frame import build_frame
 
-    return {"frame": build_frame(include_blower_supports=False)}
+    return {"frame": build_frame(include_blower_supports=False, include_rear_supports=False)}
+
+
+def budget_volume_overrides():
+    """Actual budget frame volume, so the BOM mass is not overstated by the
+    members removed from the budget frame (the BOM otherwise uses premium golden)."""
+    from frame import build_frame
+
+    return {"frame": build_frame(include_blower_supports=False, include_rear_supports=False).Volume()}
