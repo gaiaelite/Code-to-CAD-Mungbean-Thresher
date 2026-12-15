@@ -28,8 +28,8 @@
       ]
     },
     {
-      "name": "EndCovers_20mm_55Bore_2x",
-      "file": "EndCovers_20mm_55Bore_2x.brep",
+      "name": "EndCovers_20mm_Seal68_2x",
+      "file": "EndCovers_20mm_Seal68_2x.brep",
       "color": [
         0.1843,
         0.3098,
@@ -37,8 +37,8 @@
       ]
     },
     {
-      "name": "RotaryShaftSeals_PTFE_55OD_50ID_2x",
-      "file": "RotaryShaftSeals_PTFE_55OD_50ID_2x.brep",
+      "name": "RotaryShaftSeals_50x68x8_2x",
+      "file": "RotaryShaftSeals_50x68x8_2x.brep",
       "color": [
         1.0,
         0.0,
@@ -172,8 +172,8 @@
       ]
     },
     {
-      "name": "TrailerWheels_560_2x",
-      "file": "TrailerWheels_560_2x.brep",
+      "name": "TrailerWheels_457_2x",
+      "file": "TrailerWheels_457_2x.brep",
       "color": [
         0.0784,
         0.0784,

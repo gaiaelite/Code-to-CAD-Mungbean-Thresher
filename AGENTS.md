@@ -48,7 +48,7 @@ working in this repo; follow it before exploring from scratch.
 |---|---|---|
 | `frame.py` | `build_frame()` | `SquareTubeFrame_WithBrackets` |
 | `surface_top.py` | `build_surface_top()` | `SurfaceTop_Punched` |
-| `drum.py` | `build_drum_assembly()` | `DrumWithSquarePassage`, `EndCovers_20mm_55Bore_2x`, `RotaryShaftSeals_PTFE_55OD_50ID_2x` |
+| `drum.py` | `build_drum_assembly()` | `DrumWithSquarePassage`, `EndCovers_20mm_Seal68_2x`, `RotaryShaftSeals_50x68x8_2x` |
 | `bearings.py` | `build_bearings()` | `FlangeBearings_UCF210_2x` |
 | `shaft_assembly.py` | `build_shaft_assembly()` | `SpikedShaft_50mm_1250Long`, `Pulley_300mmOD_Outside` |
 | `funnel.py` | `build_funnel()` | `SquareFunnel_500to700` |
@@ -58,7 +58,7 @@ working in this repo; follow it before exploring from scratch.
 | `winnowing_screen.py` | `build_winnowing_screen()` | `WinnowingScreen_500x200` |
 | `cyclone_blower.py` | `build_cyclone_blower()` | `CycloneSeparator_200mm`, `SuctionBlower_200mm` |
 | `motor_mount.py` | `build_motor_mount()` | `MotorMountBracket`, `MotorAndDrivePulley_75mm`, `VBelt_Drive` |
-| `carriage.py` | `build_carriage()` | `CarriageSubframe`, `TrailerWheels_560_2x`, `JackStands_4x` |
+| `carriage.py` | `build_carriage()` | `CarriageSubframe`, `TrailerWheels_457_2x`, `JackStands_4x` |
 | `guards.py` | `build_guards()` | `BeltGuard_MainDrive`, `ShaftEndGuard_Left`, `FeedThroatGrate_G3` |
 | `controls.py` | `build_controls()` | `ControlEnclosureAndDisconnects` |
 

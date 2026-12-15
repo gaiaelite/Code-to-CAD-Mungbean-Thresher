@@ -115,14 +115,23 @@ def build_drum_assembly():
     cover_parts = []
     seal_parts = []
 
-    for cx in cover_x_positions:
+    for i, cx in enumerate(cover_x_positions):
         end_cover = (
             cq.Workplane("YZ")
             .circle(cfg.END_RING_OD / 2.0)
-            .circle(cfg.COVER_BORE_DIA / 2.0)
+            .circle(cfg.COVER_THROUGH_BORE_DIA / 2.0)
             .extrude(cfg.COVER_THICK)
             .translate((cx, cfg.W / 2.0, cfg.CYL_CENTER_Z))
         )
+        # Seal pocket on the OUTER face: left cover opens toward -X, right +X.
+        pocket_x = cx if i == 0 else cx + cfg.COVER_THICK - cfg.SEAL_WIDTH
+        pocket = (
+            cq.Workplane("YZ")
+            .circle(cfg.COVER_BORE_DIA / 2.0)
+            .extrude(cfg.SEAL_WIDTH)
+            .translate((pocket_x, cfg.W / 2.0, cfg.CYL_CENTER_Z))
+        )
+        end_cover = end_cover.cut(pocket)
         for cutter in bolt_hole_cutters(cx, cfg.COVER_THICK):
             end_cover = end_cover.cut(cutter)
         cover_parts.append(end_cover.val())
@@ -131,8 +140,8 @@ def build_drum_assembly():
             cq.Workplane("YZ")
             .circle(cfg.COVER_BORE_DIA / 2.0)
             .circle(cfg.SHAFT_R + cfg.SEAL_CLEARANCE)
-            .extrude(cfg.COVER_THICK)
-            .translate((cx, cfg.W / 2.0, cfg.CYL_CENTER_Z))
+            .extrude(cfg.SEAL_WIDTH)
+            .translate((pocket_x, cfg.W / 2.0, cfg.CYL_CENTER_Z))
         )
         seal_parts.append(rotary_seal.val())
 

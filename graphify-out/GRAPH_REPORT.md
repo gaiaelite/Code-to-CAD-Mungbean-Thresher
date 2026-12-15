@@ -1,17 +1,17 @@
 # Graph Report - Code-to-CAD-Mungbean-Thresher  (2026-12-15)
 
 ## Corpus Check
-- 42 files · ~44,110 words
+- 42 files · ~44,471 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: .csv 6, (none) 3)
 
 ## Summary
 - 266 nodes · 602 edges · 17 communities
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.71)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.73)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8f740de0`
+- Built from commit: `b45ed1a6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -37,14 +37,14 @@
 ## God Nodes (most connected - your core abstractions)
 1. `_new_doc()` - 15 edges
 2. `export_all_dxf()` - 14 edges
-3. `main()` - 13 edges
-4. `rect_bolt_positions()` - 13 edges
-5. `build_parts()` - 13 edges
+3. `build_parts()` - 13 edges
+4. `main()` - 13 edges
+5. `rect_bolt_positions()` - 13 edges
 6. `assembly_entries()` - 12 edges
 7. `rect_flange_bolt_positions()` - 11 edges
 8. `main()` - 10 edges
 9. `angle_beam()` - 10 edges
-10. `with` - 8 edges
+10. `_rect()` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `main()` --calls--> `build_parts()`  [INFERRED]
@@ -55,8 +55,8 @@
   tests/check_carriage.py → thresher_cad/assembly.py
 - `main()` --calls--> `build_carriage()`  [INFERRED]
   tests/check_carriage.py → thresher_cad/carriage.py
-- `build_carriage()` --calls--> `angle_beam()`  [EXTRACTED]
-  thresher_cad/carriage.py → thresher_cad/cq_helpers.py
+- `build_parts()` --calls--> `to_shapes()`  [EXTRACTED]
+  thresher_cad/assembly.py → thresher_cad/cq_helpers.py
 
 ## Import Cycles
 - None detected.

@@ -26,7 +26,9 @@ CYL_WALL = 2.0
 CYL_LEN = 750.0
 CYL_CENTER_Z = 1250.0
 COVER_THICK = 20.0
-COVER_BORE_DIA = 55.0
+COVER_BORE_DIA = 68.0        # Seal pocket bore (standard 50x68x8 rotary seal)
+COVER_THROUGH_BORE_DIA = 55.0  # Shaft clearance behind the seal
+SEAL_WIDTH = 8.0            # Seal axial width = pocket depth
 END_RING_OD = 540.0      # Welded drum end-ring flange (pilot joint, Phase 7)
 END_RING_ID = 480.0
 END_RING_THICK = 6.0
@@ -149,8 +151,8 @@ ENGINE_SHAFT_Z = 430.0
 CARRIAGE_LIFT = 350.0        # Machine lift height on carriage (frame bottom Z)
 CARRIAGE_AXLE_Y = 555.0      # Axle centre Y (75 mm behind CG Y=480 -> tongue load)
 CARRIAGE_SADDLE_XS = [150.0, 850.0]  # Bearer-rail X positions (bolt into frame bottom beams)
-TRAILER_WHEEL_DIA = 560.0
-TRAILER_WHEEL_WIDTH = 110.0
+TRAILER_WHEEL_DIA = 457.0    # Commercial 5.70-8 trailer wheel (18 in)
+TRAILER_WHEEL_WIDTH = 148.0
 COUPLER_Y = -650.0           # 50 mm ball coupler centre (ground frame)
 COUPLER_Z = 350.0
 

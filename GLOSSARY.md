@@ -118,12 +118,12 @@ _Avoid_: Rotor, spiked rotor shaft (legacy alias)
 
 **End Covers**:
 The bolted covers closing each end of the **Drum**, carrying the **Rotary Shaft Seal** in the middle so the drum can be opened for cleaning and seal replacement.
-_Canonical part_: `EndCovers_20mm_55Bore_2x`
+_Canonical part_: `EndCovers_20mm_Seal68_2x`
 _Public wording_: The removable end panels of the threshing chamber.
 
 **Rotary Shaft Seal**:
 The seal where the **Spiked Shaft** passes through the **End Covers**, keeping dust in and the bean path clean.
-_Canonical part_: `RotaryShaftSeals_PTFE_55OD_50ID_2x`
+_Canonical part_: `RotaryShaftSeals_50x68x8_2x`
 _Public wording_: The ring seal that keeps dust from leaking where the shaft comes out.
 
 **Flange Bearing (UCF210)**:
@@ -229,12 +229,12 @@ _Public wording_: The whole machine, built and ready to run in one power configu
 
 **Carriage**:
 The detachable two-wheel transport carriage bolted under the **Frame** that lifts the machine for towing between plots, parked on its **Jack Stands** when not in use.
-_Canonical parts_: `CarriageSubframe`, `TrailerWheels_560_2x`, `JackStands_4x`
+_Canonical parts_: `CarriageSubframe`, `TrailerWheels_457_2x`, `JackStands_4x`
 _Public wording_: The detachable wheels and stand that let the machine be towed from place to place.
 
 **Trailer Wheels**:
 The bought wheels of the **Carriage** that carry the machine during towing; a selected rating is confirmed at purchase.
-_Canonical part_: `TrailerWheels_560_2x`
+_Canonical part_: `TrailerWheels_457_2x`
 _Public wording_: The wheels the machine is towed on.
 
 **Jack Stands**:

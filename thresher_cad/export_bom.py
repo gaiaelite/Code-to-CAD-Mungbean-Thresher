@@ -16,7 +16,7 @@ Costs come from hand-maintained inputs in pricing/ (never from the CAD):
 A BOM row with no price stays TBD (blank in CSV) - prices are never guessed.
 pricing/roi_inputs.csv is reserved for the future ROI calculation.
 
-Masses: mild steel 7850 kg/m3, cast iron 7200, PTFE 2200, rubber 1200.
+Masses: mild steel 7850 kg/m3, cast iron 7200, rubber 1200.
 Bought-unit envelope solids (motor, blower) are not density-multiplied -
 their catalogue/placeholder masses are noted instead.
 """
@@ -42,7 +42,6 @@ ASSUMPTIONS = PRICING_DIR / "assumptions.csv"
 
 STEEL = 7.85e-6      # kg per mm3
 CAST_IRON = 7.20e-6
-PTFE = 2.20e-6
 RUBBER = 1.20e-6
 
 
@@ -126,8 +125,8 @@ def part_rows(golden_by_key, book):
                  1, STEEL, "Bare/oiled inside, paint outside", "CAD Ø0.5 mesh is nominal visual only; fabrication perforation is the DXF pattern (Ø6 pitch10 staggered, chute opening skipped) - confirm with bean sample before batch"),
         "end_covers": ("Mild steel", f"Plate {cfg.COVER_THICK:.0f} mm Ø{cfg.END_RING_OD:.0f} (DXF available)",
                        2, STEEL, "Paint", "Ø55 seal bore, 8x Ø9 on PCD510"),
-        "shaft_seals": ("PTFE", f"Rotary seal Ø{cfg.COVER_BORE_DIA:.0f} bore x {cfg.COVER_THICK:.0f} wide (modeled envelope)",
-                        2, PTFE, "-", "Verify standard seal size vs modeled envelope at purchase"),
+        "shaft_seals": ("NBR / steel case", "Standard rotary shaft seal 50x68x8 (bought)",
+                        2, RUBBER, "-", "Steel-cased seal in Ø68 x 8 pocket, Ø55 through-bore behind"),
         "flange_bearings": ("Cast iron housing, chrome steel insert", "UCF210 square-flange unit, 50 mm bore (bought)",
                             2, 2.5, "-", "Catalogue mass ~2.5 kg each; M14 mounting bolts in Ø16 holes"),
         "spiked_shaft": ("EN8/MS shaft + MS spikes",
@@ -153,7 +152,7 @@ def part_rows(golden_by_key, book):
         "motor_bracket": ("Mild steel", "Angle bar + slotted base plate assembly (in frame-style construction)",
                           1, STEEL, "Paint", "Motor slides in slots for belt tensioning"),
         "motor_unit": ("Bought electric motor (envelope modeled)",
-                        f"4-pole 60 Hz induction motor + Ø{cfg.DRIVE_PULLEY_OD:.0f} drive pulley",
+                        f"4-pole 60 Hz induction motor (Ø28 shaft) + Ø{cfg.DRIVE_PULLEY_OD:.0f} drive pulley",
                         1, None, "-",
                         f"VFD set to {cfg.MOTOR_RPM:.0f} rpm -> drum {cfg.DRUM_RPM:.0f} rpm "
                         f"(target {cfg.DRUM_TARGET_RPM:.0f} rpm per TB17; drive ratio {cfg.DRIVE_RATIO:.0f}:1). "
@@ -162,7 +161,7 @@ def part_rows(golden_by_key, book):
                         "pulley in envelope volume, not massed"),
         "carriage_subframe": ("Mild steel", "50x50x5 angle subframe + coupler plate/socket",
                               1, STEEL, "Paint", "Bearer rails bolted to frame bottom beams (4x M12 saddle bolts + spacers); 50mm ball coupler at Y=-650"),
-        "trailer_wheels": ("Rubber tyre, steel rim/hub", "Ø560 trailer wheel 5.70-8 class (bought)",
+        "trailer_wheels": ("Rubber tyre, steel rim/hub", "Ø457 (18 in) 5.70-8 trailer wheel (bought)",
                            2, None, "-", "Envelope modeled; select >=350kg/wheel rating at purchase, mass TBD"),
         "jack_stands": ("Mild steel", "50mm tube screw jacks (envelope modeled)",
                         4, STEEL, "Paint", "Parked position modeled (feet at ground Z=-350); raise before towing"),
@@ -337,7 +336,7 @@ def main():
         "Pedal/engine prime-mover prototypes are incubated for Phase 2 prototype "
         "testing in `prototypes/phase2_variants/` and are not included in this BOM.",
         "",
-        "Masses: mild steel 7850 kg/m³, cast iron 7200, PTFE 2200, rubber 1200, "
+        "Masses: mild steel 7850 kg/m³, cast iron 7200, rubber 1200, "
         "from modeled material volumes. Bought-unit envelopes (motor, blower) "
         "are **not** density-multiplied — see notes. All dimensions mm unless noted.",
         "",

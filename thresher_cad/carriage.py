@@ -14,7 +14,8 @@ the unlifted frame; internally it is built in ground coordinates.
 Placement basis (computed from modeled masses):
   - total mass ~501 kg, CG at machine (582, 480, 1074)
   - axle at Y=555 (75 mm behind CG) -> tongue load ~31 kg (~6%)
-  - wheels Ø560 at X=-120/+1120 clear the frame, motor legs and pulley
+  - wheels Ø457 (commercial 5.70-8) at X=-120/+1120 clear the frame,
+    motor legs and pulley; saddle height follows the wheel radius
 """
 
 import math
@@ -78,9 +79,12 @@ def build_carriage():
         (cfg.L / 2.0, axle_y, axle_z - 25.0)
     )
     add(axle_beam)
+    # Saddle height bridges the axle beam to the bearer-rail underside, so it
+    # follows the commercial wheel size (rail bottom = lift - ANGLE_LEG).
+    saddle_h = max(30.0, (lift - cfg.ANGLE_LEG + 5.0) - (axle_z - 5.0))
     for saddle_x in cfg.CARRIAGE_SADDLE_XS:
-        saddle = cq.Workplane("XY").box(80.0, 80.0, 30.0).translate(
-            (saddle_x, axle_y, axle_z + 10.0)
+        saddle = cq.Workplane("XY").box(80.0, 80.0, saddle_h).translate(
+            (saddle_x, axle_y, axle_z - 5.0 + saddle_h / 2.0)
         )
         add(saddle)
 
@@ -114,18 +118,20 @@ def build_carriage():
     )
     add(coupler_plate.union(coupler_body).union(socket))
 
-    # --- Wheels: tyre annulus + rim disc + hub + stub axle (one per side)
+    # --- Wheels: commercial 5.70-8 (Ø457) tyre + 8 in steel rim + hub + stub axle
+    rim_r = 8 * 25.4 / 2.0  # 8 in rim bead seat
+    tyre_inner_r = rim_r + 18.0
     wheels = []
     for wheel_cx in (-120.0, 1120.0):
         tyre = _annulus_x(
             wheel_cx - cfg.TRAILER_WHEEL_WIDTH / 2.0,
             cfg.TRAILER_WHEEL_WIDTH,
             wheel_r,
-            200.0,
+            tyre_inner_r,
             axle_y,
             axle_z,
         )
-        rim = _cylinder_x(wheel_cx - 45.0, 90.0, 205.0, axle_y, axle_z)
+        rim = _cylinder_x(wheel_cx - 45.0, 90.0, rim_r + 5.0, axle_y, axle_z)
         hub = _cylinder_x(wheel_cx - 60.0, 120.0, 57.0, axle_y, axle_z)
         stub_x0 = wheel_cx - 20.0 if wheel_cx < 0 else wheel_cx - 20.0
         stub = _cylinder_x(stub_x0, 40.0, 20.0, axle_y, axle_z)

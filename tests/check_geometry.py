@@ -128,16 +128,19 @@ def interface_checks(parts, bbox_tol):
     def add(label, ok, detail):
         results.append((label, bool(ok), detail))
 
-    seal_id = cfg.SHAFT_DIA + 2 * cfg.SEAL_CLEARANCE  # drum.py:98 (radius SHAFT_R + clearance)
-    add("shaft_dia < cover_bore_dia",
-        cfg.SHAFT_DIA < cfg.COVER_BORE_DIA,
-        f"shaft {cfg.SHAFT_DIA} < bore {cfg.COVER_BORE_DIA}")
+    seal_id = cfg.SHAFT_DIA + 2 * cfg.SEAL_CLEARANCE  # drum.py: seal bore = shaft + clearance/side
+    add("shaft_dia < cover_through_bore_dia",
+        cfg.SHAFT_DIA < cfg.COVER_THROUGH_BORE_DIA,
+        f"shaft {cfg.SHAFT_DIA} < through-bore {cfg.COVER_THROUGH_BORE_DIA}")
     add("shaft_dia < wall_shaft_bore_dia",
         cfg.SHAFT_DIA < cfg.WALL_SHAFT_BORE_DIA,
         f"shaft {cfg.SHAFT_DIA} < wall bore {cfg.WALL_SHAFT_BORE_DIA}")
-    add("seal fits: shaft < seal_id < bore (seal od = bore)",
+    add("seal fits: shaft < seal_id < seal pocket bore",
         cfg.SHAFT_DIA < seal_id < cfg.COVER_BORE_DIA,
-        f"seal id {seal_id} (clearance {cfg.SEAL_CLEARANCE}/side), od {cfg.COVER_BORE_DIA}")
+        f"seal id {seal_id} (clearance {cfg.SEAL_CLEARANCE}/side), pocket bore {cfg.COVER_BORE_DIA}")
+    add("seal width fits cover pocket",
+        cfg.SEAL_WIDTH <= cfg.COVER_THICK,
+        f"seal {cfg.SEAL_WIDTH} <= cover {cfg.COVER_THICK}")
     add("funnel_base == deck cutout",
         approx(cfg.FUNNEL_BASE_W, cfg.CUTOUT_SIZE, bbox_tol),
         f"funnel base {cfg.FUNNEL_BASE_W} vs cutout {cfg.CUTOUT_SIZE}")

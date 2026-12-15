@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "2d329e07238ca88cb40352e1e2fb0960f6a2db39",
+  "source_commit_at_generation": "b45ed1a66e47f66520dec3e1ee2219e400a1584f",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -85,11 +85,11 @@
     },
     {
       "key": "end_covers",
-      "name": "EndCovers_20mm_55Bore_2x",
+      "name": "EndCovers_20mm_Seal68_2x",
       "builder": "drum.build_drum_assembly",
       "valid": true,
       "solids": 2,
-      "volume_mm3": 9045493.48,
+      "volume_mm3": 9025399.853,
       "bbox_mm": {
         "min": [
           99.0,
@@ -110,26 +110,26 @@
     },
     {
       "key": "shaft_seals",
-      "name": "RotaryShaftSeals_PTFE_55OD_50ID_2x",
+      "name": "RotaryShaftSeals_50x68x8_2x",
       "builder": "drum.build_drum_assembly",
       "valid": true,
       "solids": 2,
-      "volume_mm3": 15548.056,
+      "volume_mm3": 26312.849,
       "bbox_mm": {
         "min": [
           99.0,
-          347.5,
-          1222.5
+          341.0,
+          1216.0
         ],
         "max": [
           901.0,
-          402.5,
-          1277.5
+          409.0,
+          1284.0
         ],
         "lengths": [
           802.0,
-          55.0,
-          55.0
+          68.0,
+          68.0
         ]
       }
     },
@@ -414,7 +414,7 @@
       "builder": "motor_mount.build_motor_mount",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 5522652.847,
+      "volume_mm3": 5528370.546,
       "bbox_mm": {
         "min": [
           1055.0,
@@ -464,12 +464,12 @@
       "builder": "carriage.build_carriage",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 2905759.313,
+      "volume_mm3": 3564959.313,
       "bbox_mm": {
         "min": [
           -100.0,
           -735.0,
-          -120.0
+          -171.5
         ],
         "max": [
           1100.0,
@@ -479,32 +479,32 @@
         "lengths": [
           1200.0,
           1515.0,
-          140.0
+          191.5
         ]
       }
     },
     {
       "key": "trailer_wheels",
-      "name": "TrailerWheels_560_2x",
+      "name": "TrailerWheels_457_2x",
       "builder": "carriage.build_carriage",
       "valid": true,
-      "solids": 2,
-      "volume_mm3": 49772063.915,
+      "solids": 4,
+      "volume_mm3": 42289529.871,
       "bbox_mm": {
         "min": [
-          -180.0,
-          275.0,
+          -194.0,
+          326.5,
           -350.0
         ],
         "max": [
-          1180.0,
-          835.0,
-          210.0
+          1194.0,
+          783.5,
+          107.0
         ],
         "lengths": [
-          1360.0,
-          560.0,
-          560.0
+          1388.0,
+          457.0,
+          457.0
         ]
       }
     },

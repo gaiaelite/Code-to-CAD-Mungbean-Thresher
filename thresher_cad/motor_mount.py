@@ -137,7 +137,7 @@ def build_motor_mount():
     pulley_x = cfg.L + 60.0  # aligned with driven pulley plane (Phase 7 option C)
     pulley_thick = cfg.PULLEY_THICK
     drive_r = drive_pulley_od / 2.0
-    motor_shaft_r = 12.0
+    motor_shaft_r = 14.0  # Commercial 3 HP 4-pole motor shaft Ø28 (1-1/8 in)
 
     drive_pulley = (
         cq.Workplane("YZ")
