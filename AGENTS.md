@@ -181,7 +181,14 @@ parameter tweaks go straight to `/preview` + gate):
   golden geometry + config (masses, stock, fastener sets from modeled hole patterns;
   main electric-motor assembly only — pedal/engine variant kits are archived in
   `prototypes/phase2_variants/` and excluded). Regenerate after every intentional
-  golden update; do not hand-edit.
+  golden update; do not hand-edit. The same run writes `docs/fabrication-cost.csv`
+  from the hand-maintained inputs in `pricing/` (price book, labor model,
+  assumptions; `roi_inputs.csv` is reserved for the future ROI step).
+- Other gates: `tests/check_carriage.py` (carriage clearances, tongue load),
+  `tests/check_mungbean.py` (bean/pod profile vs drum perforation, feed grate,
+  winnowing screen, drum annulus, and the 450 rpm drive) and
+  `tests/check_bom_cost.py` (pricing inputs vs generated BOM and cost totals).
+  CI runs all four.
 
 ## Known pitfalls
 
@@ -203,8 +210,13 @@ parameter tweaks go straight to `/preview` + gate):
 - The drum's perforations (`HOLE_DIA`, `HOLE_PITCH` in `config.py`) dominate build time
   and STEP size (`DrumWithSquarePassage.step` is ~16 MB). Keep `HOLE_PITCH >= 15` unless
   the user explicitly accepts the slower, heavier model.
+- `cq.Workplane("XZ")` has its normal along **-Y**: `offset=+d` puts the sketch at
+  Y=-d. This silently disabled both pulley grooves (profile at Y=-W/2 revolved about
+  Y=+W/2) until 2026-12-15 - always check the bbox of a revolved cutter against the
+  part it is meant to cut.
 - CI (`.github/workflows/build_cad.yml`) runs `tests/check_geometry.py` (geometry gate),
-  `tests/check_carriage.py`, then `export_step.py` + presentation exporters on Ubuntu and
+  `tests/check_carriage.py`, `tests/check_mungbean.py`, `tests/check_bom_cost.py`, then
+  `export_step.py` + presentation exporters on Ubuntu and
   uploads STEP and GLB/SVG artifacts (60 min timeout — perforated drum/screen renders are
   slow). It must use
   `requirements.txt` and `PYTHONPATH=thresher_cad`; there are
@@ -224,4 +236,3 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
--dec 13 08:29

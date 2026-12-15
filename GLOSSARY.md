@@ -117,12 +117,12 @@ _Public wording_: The spiked roller inside the chamber that breaks the pods open
 _Avoid_: Rotor, spiked rotor shaft (legacy alias)
 
 **End Covers**:
-The bolted covers closing each end of the **Drum**, carrying the **Rotary Shaft Seal** in the middle so the drum can be opened for cleaning and seal replacement.
+The bolted covers closing each end of the **Drum** - 6 mm plate with a welded Ø110 boss - carrying the **Rotary Shaft Seal** in the middle so the drum can be opened for cleaning and seal replacement.
 _Canonical part_: `EndCovers_6mm_Seal68_2x`
 _Public wording_: The removable end panels of the threshing chamber.
 
 **Rotary Shaft Seal**:
-The seal where the **Spiked Shaft** passes through the **End Covers**, keeping dust in and the bean path clean.
+The standard steel-cased NBR seal (50 x 68 x 8 mm) seated in the boss of each **End Cover** where the **Spiked Shaft** passes through, keeping dust in and the bean path clean.
 _Canonical part_: `RotaryShaftSeals_50x68x8_2x`
 _Public wording_: The ring seal that keeps dust from leaking where the shaft comes out.
 
@@ -192,9 +192,13 @@ _Canonical part_: `Pulley_300mmOD_Outside`
 _Public wording_: The big wheel on the shaft that the belt or chain turns.
 
 **V-Belt**:
-The belt linking the **Drive Pulley** to the **Driven Pulley** in the motor and engine configurations.
+The Section B (17 mm) belt linking the **Drive Pulley** to the **Driven Pulley** in the motor and engine configurations.
 _Canonical part_: `VBelt_Drive`
 _Public wording_: The belt that connects the motor to the machine.
+
+**Keystock**:
+The steel key locking a pulley to its shaft in matching keyways - 14 x 9 mm on the Ø50 drum shaft, 8 x 7 mm on the Ø28 motor shaft.
+_Public wording_: The small steel bar that stops the pulley from slipping on the shaft.
 
 ### Drive variants and transport
 
@@ -233,12 +237,12 @@ _Canonical parts_: `CarriageSubframe`, `TrailerWheels_610_2x`, `JackStands_4x`
 _Public wording_: The detachable wheels and stand that let the machine be towed from place to place.
 
 **Trailer Wheels**:
-The bought wheels of the **Carriage** that carry the machine during towing; a selected rating is confirmed at purchase.
+The bought 13 in tire-and-rim sets (Ø610, 4-stud hub) of the **Carriage** that carry the machine during towing; the selected load rating is confirmed at purchase.
 _Canonical part_: `TrailerWheels_610_2x`
 _Public wording_: The wheels the machine is towed on.
 
 **Jack Stands**:
-The screw jacks of the **Carriage** that park the machine level during operation and are raised before towing.
+The screw jacks of the **Carriage** that park the machine level during operation and are raised before towing - fabricated from 2 in and 1-¼ in BI pipe with Ø20 trapezoidal (Tr20 x 4) Acme screws.
 _Canonical part_: `JackStands_4x`
 _Public wording_: The legs that hold the machine steady while it runs.
 

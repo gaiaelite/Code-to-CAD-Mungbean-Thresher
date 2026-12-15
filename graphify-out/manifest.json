@@ -309,15 +309,15 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797318230.9107392,
-    "seen": 1797319046.4216683,
-    "ast_hash": "111fe337fc2b6556e92b77664a470c8e",
+    "mtime": 1797326633.1341982,
+    "seen": 1797326696.7309365,
+    "ast_hash": "abc5d47c57f741440377e655452eaa6a",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797306802.9697452,
-    "seen": 1797306995.949436,
-    "ast_hash": "017e3d32c8ba2fa42d13746e82030608",
+    "mtime": 1797326601.4570513,
+    "seen": 1797326696.730944,
+    "ast_hash": "06cc56f2452da2c4b780b8a5e1030d24",
     "semantic_hash": ""
   },
   "docs/archive/README.md": {
@@ -357,9 +357,9 @@
     "semantic_hash": ""
   },
   "GLOSSARY.md": {
-    "mtime": 1797318230.9267685,
-    "seen": 1797319046.4216712,
-    "ast_hash": "51b7b0aea3d8e032b6e187ef847e1832",
+    "mtime": 1797326669.064366,
+    "seen": 1797326696.7309408,
+    "ast_hash": "35fdc1de0b148a447469d8ff4d84fb48",
     "semantic_hash": ""
   },
   "tests/check_carriage.py": {
