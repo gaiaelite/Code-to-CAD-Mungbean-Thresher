@@ -22,6 +22,6 @@ opencode.json
 exports/*.step
 exports/*.dxf
 exports/*.stl
-exports/budget/
+exports/budget/*.step
 
 .DS_Store
