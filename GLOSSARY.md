@@ -268,6 +268,16 @@ _Public wording_: The best-quality version, built once the design is proven.
 The distinguishing mechanism of the design - the **Cyclone Separator** plus negative-pressure **Suction Blower** - deliberately deferred from the **Budget Build** and first carried by the **Standard Build**.
 _Public wording_: The special part of the design that makes this machine different, kept out of the cheap first build.
 
+### Adoption and financing
+
+**Willingness to Pay (WTP)**:
+The price a buyer - here a threshing-service ("toll") operator - will actually pay for the machine; the standard build is tested against a ₱68,000-95,000 upfront range.
+_Public wording_: What a buyer is really willing to spend.
+
+**Crop-Share Financing**:
+A lease-to-own arrangement paid as a share of the harvest (10-12 %) instead of cash, or institutional credit through Landbank / ACEF.
+_Public wording_: Paying for the machine out of the crop it helps harvest.
+
 ### Fabrication and verification
 
 **Fabrication Package**:

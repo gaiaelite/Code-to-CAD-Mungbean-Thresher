@@ -19,6 +19,12 @@ The same machine is developed in three build levels so field findings drive the 
 3. **Standard build (~PHP 66k)** — the full machine with mid-market components, revised from the findings; the first build carrying the cyclone + negative-pressure blower patent feature. See `docs/standard-prototype.md`.
 4. **Premium build (~PHP 100k)** — premium materials and bought units once the standard proves the design; preserved as tag `premium-v1` (`docs/bom.md`).
 
+> **Important - adoption is not a CAD problem.** Whether toll operators will pay
+> ₱68,000-95,000 upfront, or need 10-12 % crop-share lease-to-own / Landbank / ACEF
+> financing, can only be answered by talking to operators, cooperatives and lenders.
+> It depends on trust and relationship building that cannot be coded - the numbers in
+> this repository only prepare that human-to-human conversation.
+
 ## Project Structure
 ```text
 Code-to-CAD-Mungbean-Thresher/

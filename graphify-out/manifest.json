@@ -314,9 +314,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797342725.730994,
-    "seen": 1797342763.2809355,
-    "ast_hash": "aa0d2c9352d065cd4d92d3bd9f1db58f",
+    "mtime": 1797344454.6561,
+    "seen": 1797344471.8335726,
+    "ast_hash": "dfbe8d0eb98ad8cf0550d9942a4ae7ef",
     "semantic_hash": ""
   },
   "docs/archive/README.md": {
@@ -356,9 +356,9 @@
     "semantic_hash": ""
   },
   "GLOSSARY.md": {
-    "mtime": 1797342725.8287022,
-    "seen": 1797342763.2809336,
-    "ast_hash": "06e078677ee78f60a524c8e2b38bd75a",
+    "mtime": 1797344454.6354923,
+    "seen": 1797344471.8335705,
+    "ast_hash": "542d28bc3a363fb385ae1fe07b4f80f0",
     "semantic_hash": ""
   },
   "tests/check_carriage.py": {
