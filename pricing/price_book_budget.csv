@@ -1,0 +1,31 @@
+section,bom_key,component,basis,unit_price_php,source,as_of,notes
+Material,frame,Mild steel (surplus/retail mix),kg,45.00,budget estimate,2026-12-15,Mix of offcuts and retail - confirm locally
+Material,surface_top,Mild steel plate,kg,45.00,budget estimate,2026-12-15,
+Material,drum,Mild steel sheet,kg,45.00,budget estimate,2026-12-15,
+Material,end_covers,Mild steel plate,kg,45.00,budget estimate,2026-12-15,
+Material,spiked_shaft,EN8/MS shaft + spikes,kg,45.00,budget estimate,2026-12-15,Shaft turning may be outsourced
+Material,funnel,Mild steel sheet,kg,45.00,budget estimate,2026-12-15,
+Material,exit_funnel,Mild steel sheet,kg,45.00,budget estimate,2026-12-15,
+Material,external_walls,Mild steel sheet,kg,45.00,budget estimate,2026-12-15,
+Material,aspirator_hood,Mild steel sheet,kg,45.00,budget estimate,2026-12-15,
+Material,winnowing_screen,Mild steel + perforated sheet,kg,45.00,budget estimate,2026-12-15,
+Material,motor_bracket,Mild steel angle,kg,45.00,budget estimate,2026-12-15,
+Material,belt_guard,Mild steel mesh + plate,kg,45.00,budget estimate,2026-12-15,Keep basic belt guarding
+Material,feed_throat_grate,Mild steel bars,kg,45.00,budget estimate,2026-12-15,
+Bought,shaft_seals,Standard shaft seal 50x68x8,unit,150.00,budget estimate,2026-12-15,Commercial seal
+Bought,flange_bearings,UCF210 50 mm flange bearing,unit,650.00,budget estimate,2026-12-15,Commercial grade
+Bought,pulley,Driven pulley 300 mm cast iron,unit,1000.00,budget estimate,2026-12-15,Off-the-shelf
+Bought,motor_unit,Electric motor 1 HP (surplus/China),unit,3500.00,budget estimate,2026-12-15,Fixed speed acceptable for the test mule
+Bought,motor_unit,Drive pulley 75 mm,unit,450.00,budget estimate,2026-12-15,
+Bought,v_belt,V-belt SPZ 1450,unit,300.00,budget estimate,2026-12-15,
+Bought,blower,Small centrifugal blower,unit,1800.00,budget estimate,2026-12-15,
+Bought,control_enclosure,Basic 1.5 kW VFD + enclosure + E-stop,unit,4500.00,budget estimate,2026-12-15,No premium cabinet
+Fastener,fastener_m6,M6 bolt+nut+washer set,unit,6.00,budget estimate,2026-12-15,
+Fastener,fastener_m8,M8 bolt+nut+washer set,unit,9.00,budget estimate,2026-12-15,
+Fastener,fastener_m12,M12 bolt+nut+washer set,unit,20.00,budget estimate,2026-12-15,
+Fastener,fastener_m14,M14 bolt+nut+washer set,unit,35.00,budget estimate,2026-12-15,
+Hardware,hw_key_drum,Keystock 14x9x40,unit,50.00,budget estimate,2026-12-15,
+Hardware,hw_key_motor,Keystock 8x7x25,unit,30.00,budget estimate,2026-12-15,
+Hardware,hw_cable_input,Power cable 3Cx4 mm2 + plug,unit,700.00,budget estimate,2026-12-15,
+Hardware,hw_cable_vfd,VFD-to-motor cable 3Cx2.5 mm2 + glands,unit,280.00,budget estimate,2026-12-15,
+Hardware,hw_cable_blower,Blower cable 3Cx1.5 mm2,unit,120.00,budget estimate,2026-12-15,

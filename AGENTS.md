@@ -183,7 +183,10 @@ parameter tweaks go straight to `/preview` + gate):
   `prototypes/phase2_variants/` and excluded). Regenerate after every intentional
   golden update; do not hand-edit. The same run writes `docs/fabrication-cost.csv`
   from the hand-maintained inputs in `pricing/` (price book, labor model,
-  assumptions; `roi_inputs.csv` is reserved for the future ROI step).
+  assumptions; `roi_inputs.csv` is reserved for the future ROI step). A separate
+  budget-prototype profile writes `docs/budget/*` from `pricing/price_book_budget.csv`
+  (see `docs/budget-prototype.md`); the premium outputs are tagged `premium-v1` and
+  are never overwritten by it.
 - Other gates: `tests/check_carriage.py` (carriage clearances, tongue load),
   `tests/check_mungbean.py` (bean/pod profile vs drum perforation, feed grate,
   winnowing screen, drum annulus, and the 450 rpm drive) and

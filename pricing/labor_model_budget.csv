@@ -1,0 +1,5 @@
+trade,hours,rate_php_per_h,notes
+welder,20,80.00,Cutting + MIG welding (core only)
+machinist,8,80.00,Shaft turning + pulley bore
+assembly,10,60.00,Assembly + alignment
+painter,2,60.00,Primer + paint

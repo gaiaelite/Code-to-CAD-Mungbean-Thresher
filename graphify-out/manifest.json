@@ -141,9 +141,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797329010.4621155,
-    "seen": 1797329218.3559585,
-    "ast_hash": "18f028e23b605fb54138676c61582a5b",
+    "mtime": 1797332177.701148,
+    "seen": 1797332267.761729,
+    "ast_hash": "69609dda73f20aee1fc5e14c1bc7a362",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -309,15 +309,15 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797326633.1341982,
-    "seen": 1797326696.7309365,
-    "ast_hash": "abc5d47c57f741440377e655452eaa6a",
+    "mtime": 1797332245.2240927,
+    "seen": 1797332267.7617714,
+    "ast_hash": "6babe2096c8df26da5504a346afd9751",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797326601.4570513,
-    "seen": 1797326696.730944,
-    "ast_hash": "06cc56f2452da2c4b780b8a5e1030d24",
+    "mtime": 1797332245.2240927,
+    "seen": 1797332267.7617743,
+    "ast_hash": "5c15abed860f08f345bc119ab78f128f",
     "semantic_hash": ""
   },
   "docs/archive/README.md": {
@@ -333,9 +333,9 @@
     "semantic_hash": ""
   },
   "docs/bom.md": {
-    "mtime": 1797329134.386246,
-    "seen": 1797329218.3560076,
-    "ast_hash": "26af2a576dc496767666bba0d26972f9",
+    "mtime": 1797332192.990223,
+    "seen": 1797332267.7617784,
+    "ast_hash": "de43993c07136174d7d5619dcb774f91",
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
@@ -432,6 +432,18 @@
     "mtime": 1797311318.7220347,
     "seen": 1797311484.2115943,
     "ast_hash": "c46c28cb74ddd0bb01a8fa9c03236130",
+    "semantic_hash": ""
+  },
+  "docs/budget-prototype.md": {
+    "mtime": 1797332245.0464015,
+    "seen": 1797332267.7617803,
+    "ast_hash": "579c183526f6d4333a4ea1c658b2e786",
+    "semantic_hash": ""
+  },
+  "docs/budget/bom.md": {
+    "mtime": 1797332195.729062,
+    "seen": 1797332267.761782,
+    "ast_hash": "20ba946bcc076d3e9b6cabca1ce68361",
     "semantic_hash": ""
   }
 }
