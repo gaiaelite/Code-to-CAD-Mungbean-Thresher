@@ -140,9 +140,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797335377.5884979,
-    "seen": 1797335634.5108259,
-    "ast_hash": "d9f650d942761aa4bd8f626a47ff0f2e",
+    "mtime": 1797339468.4126246,
+    "seen": 1797339642.8304787,
+    "ast_hash": "a7136dc9c1c43a28d8100bcb19441e93",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -332,9 +332,9 @@
     "semantic_hash": ""
   },
   "docs/bom.md": {
-    "mtime": 1797335582.702526,
-    "seen": 1797335634.5109122,
-    "ast_hash": "7b49fbf4051d4ccd31adfb4f1e84fb15",
+    "mtime": 1797339533.4972177,
+    "seen": 1797339642.8305287,
+    "ast_hash": "9fc33643d1d838cf240ad93c94dacf15",
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
@@ -428,9 +428,9 @@
     "semantic_hash": ""
   },
   "tests/check_bom_cost.py": {
-    "mtime": 1797311318.7220347,
-    "seen": 1797311484.2115943,
-    "ast_hash": "c46c28cb74ddd0bb01a8fa9c03236130",
+    "mtime": 1797339511.0404086,
+    "seen": 1797339642.8304546,
+    "ast_hash": "9153c7ae4ed051c175737c65e9ffca50",
     "semantic_hash": ""
   },
   "docs/budget-prototype.md": {
@@ -440,9 +440,9 @@
     "semantic_hash": ""
   },
   "docs/budget/bom.md": {
-    "mtime": 1797335456.9933114,
-    "seen": 1797335634.5109167,
-    "ast_hash": "5f34bccd3c0100b2e4e55943a37daa6e",
+    "mtime": 1797339620.1539125,
+    "seen": 1797339642.8305316,
+    "ast_hash": "1b07ca587e1c5857507bb5c029524e12",
     "semantic_hash": ""
   },
   "thresher_cad/budget_profile.py": {
@@ -455,6 +455,18 @@
     "mtime": 1797335514.2380605,
     "seen": 1797335634.5108426,
     "ast_hash": "fa3e9eff86d6998e97125ae26d7b3eed",
+    "semantic_hash": ""
+  },
+  "docs/standard-prototype.md": {
+    "mtime": 1797339510.9737897,
+    "seen": 1797339642.830535,
+    "ast_hash": "0407006d7bc0667286e7e7f2ba6b433a",
+    "semantic_hash": ""
+  },
+  "docs/standard/bom.md": {
+    "mtime": 1797339536.1429584,
+    "seen": 1797339642.8305368,
+    "ast_hash": "13eaa6d5a9300acb695d034d75f2ceb2",
     "semantic_hash": ""
   }
 }

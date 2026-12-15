@@ -339,8 +339,8 @@ def _rel(path):
 
 def main():
     parser = argparse.ArgumentParser(description="Generate the BOM and fabrication cost.")
-    parser.add_argument("--profile", choices=["premium", "budget"], default="premium",
-                        help="premium = docs/bom.* (tag premium-v1); budget = docs/budget/* (PHP 40k)")
+    parser.add_argument("--profile", choices=["premium", "standard", "budget"], default="premium",
+                        help="premium = docs/bom.* (tag premium-v1); standard = docs/standard/* (PHP 70k); budget = docs/budget/* (PHP 40k)")
     parser.add_argument("--prices", default=None, help="price-book CSV (default: pricing/price_book.csv)")
     parser.add_argument("--labor", default=None, help="labor-model CSV (default: pricing/labor_model.csv)")
     parser.add_argument("--out-dir", default=None, help="output directory (default: docs/)")
@@ -348,12 +348,23 @@ def main():
     parser.add_argument("--title", default=None, help="Markdown title")
     args = parser.parse_args()
     budget = args.profile == "budget"
-    args.prices = args.prices or str((PRICING_DIR / "price_book_budget.csv") if budget else PRICE_BOOK)
-    args.labor = args.labor or str((PRICING_DIR / "labor_model_budget.csv") if budget else LABOR_MODEL)
-    args.out_dir = args.out_dir or str((REPO_ROOT / "docs" / "budget") if budget else (REPO_ROOT / "docs"))
-    args.exclude = args.exclude if args.exclude is not None else (",".join(BUDGET_EXCLUDE_BOM) if budget else "")
-    args.title = args.title or ("Budget Prototype BOM (PHP 40k)" if budget
-                                else "Bill of Materials — Mungbean Thresher (Phase 7)")
+    defaults = {
+        "premium": {"prices": PRICE_BOOK, "labor": LABOR_MODEL, "out": REPO_ROOT / "docs",
+                    "exclude": "", "title": "Bill of Materials — Mungbean Thresher (Phase 7)"},
+        "standard": {"prices": PRICING_DIR / "price_book_standard.csv",
+                     "labor": PRICING_DIR / "labor_model_standard.csv",
+                     "out": REPO_ROOT / "docs" / "standard", "exclude": "",
+                     "title": "Standard Prototype BOM (PHP 70k ceiling)"},
+        "budget": {"prices": PRICING_DIR / "price_book_budget.csv",
+                   "labor": PRICING_DIR / "labor_model_budget.csv",
+                   "out": REPO_ROOT / "docs" / "budget", "exclude": ",".join(BUDGET_EXCLUDE_BOM),
+                   "title": "Budget Prototype BOM (PHP 40k)"},
+    }[args.profile]
+    args.prices = args.prices or str(defaults["prices"])
+    args.labor = args.labor or str(defaults["labor"])
+    args.out_dir = args.out_dir or str(defaults["out"])
+    args.exclude = args.exclude if args.exclude is not None else defaults["exclude"]
+    args.title = args.title or defaults["title"]
     excluded = {k.strip() for k in args.exclude.split(",") if k.strip()}
 
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))

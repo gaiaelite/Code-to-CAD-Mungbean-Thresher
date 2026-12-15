@@ -1,0 +1,28 @@
+category,item,basis,qty,unit_price_php,amount_php
+Fabricated material,Mild steel,kg,420.44,50.00,21021.83
+Bought,RotaryShaftSeals_50x68x8_2x,unit,2,200.00,400.00
+Bought,FlangeBearings_UCF210_2x,unit,2,800.00,1600.00
+Bought,Pulley_300mmOD_Outside,unit,1,1000.00,1000.00
+Bought,SuctionBlower_200mm,unit,1,3000.00,3000.00
+Bought,MotorAndDrivePulley_75mm,unit,1,8450.00,8450.00
+Bought,VBelt_Drive,unit,1,300.00,300.00
+Bought,TrailerWheels_610_2x,unit,2,2125.00,4250.00
+Bought,ControlEnclosureAndDisconnects,unit,1,10000.00,10000.00
+Bought,Keystock 14x9x40 (Ø50 shaft),unit,1,50.00,50.00
+Bought,Keystock 8x7x25 (Ø28 motor shaft),unit,1,30.00,30.00
+Bought,Ø20 trapezoidal (Tr20x4) Acme rod + nut,unit,4,600.00,2400.00
+Bought,Power cable 3Cx4 mm² + 20 A plug,unit,1,700.00,700.00
+Bought,VFD-to-drum-motor cable 3Cx2.5 mm² shielded + glands,unit,1,280.00,280.00
+Bought,Blower cable 3Cx1.5 mm²,unit,1,120.00,120.00
+Fasteners,M6 hex bolt + nut + washer sets,set,86,8.00,688.00
+Fasteners,M8 hex bolt + nut + washer sets,set,26,12.00,312.00
+Fasteners,M12 hex bolt + nut + washer sets (+spacer sleeves),set,4,25.00,100.00
+Fasteners,M14 hex bolt + nut + washer sets,set,8,45.00,360.00
+Consumables,10% of fabricated material,,,,2102.18
+Labor,welder,hour,20.00,80.00,1600.00
+Labor,machinist,hour,8.00,80.00,640.00
+Labor,assembly,hour,10.00,60.00,600.00
+Labor,painter,hour,2.00,60.00,120.00
+Subtotal,,,,,60124.01
+Overhead + contingency,10%,,,,6012.40
+TOTAL FABRICATION COST,,,,,66136.41
