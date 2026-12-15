@@ -450,3 +450,18 @@ interfaces (belt guard vs pulley/V-belt/motor/bracket = 0 mm3, shaft guard vs
 shaft = 0, grate above deck). Golden delta additive only (existing 21 parts
 +0.000%); BOM 29 rows, massed total 535.9 kg. Electrical internals/ratings
 remain installation-selected (envelope model, like motor/blower).
+
+## Amendment 19 - mungbean profile gate + TB17 drum speed (2026-12-15)
+
+Design basis from the rrl/ research: mungbean kernel 5.3-5.7 x 4.2-4.5 mm,
+pod 76-90 x 4.5-5.8 mm (PHILMECH TB17 Tables 4-5), whole-bean terminal
+velocity 10.83 m/s, best threshing at 8.8-10.7 % wb. TB17 found 450 rpm the
+best shelling-drum speed (97.20 % efficiency). The 75/300 mm pulleys are a
+4:1 reduction, so the drum reaches 450 rpm at a 1800 rpm motor setpoint
+(4-pole 60 Hz synchronous speed) via the VFD; a full-load 1750 rpm motor gives
+437.5 rpm (-2.8 %), still inside TB17's 7.3-9.4 m/s tip-speed window
+(spike-tip radius 175 mm -> 8.25 m/s at 450 rpm). No geometry change: the
+drive ratio already meets the target. New gate tests/check_mungbean.py checks
+the drum perforation (fabrication Ø6), feed-throat grate (6 mm), winnowing
+screen, drum annulus, drive ratio and tip speed against the spec sheet;
+DRUM_PERF_FAB_DIA/PITCH moved from export_dxf.py hard-coding into config.py.

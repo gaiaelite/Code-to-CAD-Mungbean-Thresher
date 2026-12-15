@@ -1,17 +1,17 @@
 # Graph Report - Code-to-CAD-Mungbean-Thresher  (2026-12-15)
 
 ## Corpus Check
-- 40 files · ~40,764 words
+- 41 files · ~42,114 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .csv 1)
 
 ## Summary
-- 244 nodes · 560 edges · 16 communities
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.73)
+- 250 nodes · 570 edges · 17 communities (16 shown, 1 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.71)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2d329e07`
+- Built from commit: `6faf7574`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,35 +32,36 @@
 - interface
 - interface
 - assembly.py
+- main
 
 ## God Nodes (most connected - your core abstractions)
 1. `_new_doc()` - 15 edges
 2. `export_all_dxf()` - 14 edges
-3. `build_parts()` - 13 edges
+3. `main()` - 13 edges
 4. `rect_bolt_positions()` - 13 edges
-5. `main()` - 13 edges
+5. `build_parts()` - 13 edges
 6. `assembly_entries()` - 12 edges
 7. `rect_flange_bolt_positions()` - 11 edges
 8. `angle_beam()` - 10 edges
 9. `with` - 8 edges
-10. `build_bearings()` - 8 edges
+10. `_rect()` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `main()` --calls--> `build_parts()`  [INFERRED]
   tests/check_geometry.py → thresher_cad/assembly.py
-- `main()` --calls--> `build_parts()`  [INFERRED]
-  tests/check_carriage.py → thresher_cad/assembly.py
 - `main()` --calls--> `assembly_entries()`  [INFERRED]
   tests/generate_baseline.py → thresher_cad/assembly.py
+- `main()` --calls--> `build_parts()`  [INFERRED]
+  tests/check_carriage.py → thresher_cad/assembly.py
 - `main()` --calls--> `build_carriage()`  [INFERRED]
   tests/check_carriage.py → thresher_cad/carriage.py
-- `build_parts()` --calls--> `to_shapes()`  [EXTRACTED]
-  thresher_cad/assembly.py → thresher_cad/cq_helpers.py
+- `export_deck_dxf()` --calls--> `rect_bolt_positions()`  [EXTRACTED]
+  thresher_cad/export_dxf.py → thresher_cad/cq_helpers.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 0 thin omitted)
+## Communities (17 total, 1 thin omitted)
 
 ### Community 0 - "guards.py"
 Cohesion: 0.35
@@ -79,7 +80,7 @@ Cohesion: 0.19
 Nodes (21): exit_chute_offsets(), screen_mesh_holes(), _circle(), export_all_dxf(), export_baffle_dxf(), export_chute_panels_dxf(), export_cover_dxf(), export_deck_dxf() (+13 more)
 
 ### Community 4 - "carriage.py"
-Cohesion: 0.32
+Cohesion: 0.27
 Nodes (4): main(), _annulus_x(), build_carriage(), _cylinder_x()
 
 ### Community 5 - "with"
@@ -126,11 +127,14 @@ Nodes (3): interface, display_name, short_description
 Cohesion: 0.09
 Nodes (20): build_aspirator_hood(), PartSpec, _annulus_x(), build_bearings(), _cylinder_x(), angle_beam(), rect_bolt_positions(), rect_flange_bolt_positions() (+12 more)
 
+## Knowledge Gaps
+- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `jobs` connect `with` to `assembly_entries`?**
-  _High betweenness centrality (0.112) - this node is a cross-community bridge._
+  _High betweenness centrality (0.110) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `export_all_dxf()` (e.g. with `export_baffle_dxf()` and `export_exit_bottom_flange_dxf()`) actually correct?**
   _`export_all_dxf()` has 7 INFERRED edges - model-reasoned connections that need verification._
 - **Should `check_geometry.py` be split into smaller, more focused modules?**

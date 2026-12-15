@@ -1,10 +1,10 @@
 section,item,qty,material,stock_or_spec,unit_mass_kg,total_mass_kg,finish,notes
-Fabricated,Angle Bar Frame,1,Mild steel,"Angle bar 50x50x5, ~25.9 m total (volume/section estimate, +cutting allowance)",96.479,96.479,Primer + paint,Welded; includes motor/cyclone support legs and blower rails
+Fabricated,SquareTubeFrame_WithBrackets,1,Mild steel,"Angle bar 50x50x5, ~25.9 m total (volume/section estimate, +cutting allowance)",96.479,96.479,Primer + paint,Welded; includes motor/cyclone support legs and blower rails
 Fabricated,SurfaceTop_Punched,1,Mild steel,"Plate 20 mm, 1000x750 blank, 500x500 cutout (DXF available)",78.323,78.323,"Paint top, bare cutout edges",34x M6 holes (26 flange + 8 funnel)
 Fabricated,DrumWithSquarePassage,1,Mild steel,Shell sheet 2 mm rolled Ø500x750 perforated (DXF flat patterns available) + square chute panels + welded end rings Ø540/480x6,22.169,22.169,"Bare/oiled inside, paint outside","CAD Ø0.5 mesh is nominal visual only; fabrication perforation is the DXF pattern (Ø6 pitch10 staggered, chute opening skipped) - confirm with bean sample before batch"
 Fabricated,EndCovers_20mm_55Bore_2x,2,Mild steel,Plate 20 mm Ø540 (DXF available),35.504,71.007,Paint,"Ø55 seal bore, 8x Ø9 on PCD510"
 Fabricated,RotaryShaftSeals_PTFE_55OD_50ID_2x,2,PTFE,Rotary seal Ø55 bore x 20 wide (modeled envelope),0.017,0.034,-,Verify standard seal size vs modeled envelope at purchase
-Bought,FlangeBearings_UCF210_2x,2,"Cast iron housing, chrome steel insert","UCF210 square-flange unit, 50 mm bore (bought)",2.5,5,-,Catalogue mass ~2.5 kg each; M14 mounting bolts in Ø16 holes
+Bought,FlangeBearings_UCF210_2x,2,"Cast iron housing, chrome steel insert","UCF210 square-flange unit, 50 mm bore (bought)",2.5,5.0,-,Catalogue mass ~2.5 kg each; M14 mounting bolts in Ø16 holes
 Fabricated,SpikedShaft_50mm_1250Long,1,EN8/MS shaft + MS spikes,Shaft Ø50x1250 + 39x Ø5x150 spikes,20.199,20.199,"Shaft machined, spikes welded","6 rows, staggered"
 Fabricated,Pulley_300mmOD_Outside,1,Cast iron / steel,Driven pulley Ø300x25 with belt groove (bought/machined),12.37,12.37,Paint,Ø50 bore on shaft stub
 Fabricated,SquareFunnel_500to700,1,Mild steel,Sheet 3 mm frustum 500->700 + 600x600x3 base flange,15.137,15.137,Paint outside,4 trapezoid panels; base flange bolted 8x M6
@@ -15,7 +15,7 @@ Fabricated,WinnowingScreen_500x200,1,Mild steel frame + perforated sheet,Frame b
 Fabricated,CycloneSeparator_200mm,1,Mild steel,Sheet 3 mm: Ø400 cylinder + cone + spout + vortex flange,32.019,32.019,Paint,Welded body; vortex flange bolted 6x M8 to blower
 Bought,SuctionBlower_200mm,1,Bought fan unit (envelope modeled),"Ø200 suction blower + motor, 440x380 base plate (plate mass in volume)",,,-,Envelope only - select actual fan/motor unit at purchase (mass TBD)
 Fabricated,MotorMountBracket,1,Mild steel,Angle bar + slotted base plate assembly (in frame-style construction),20.044,20.044,Paint,Motor slides in slots for belt tensioning
-Bought,MotorAndDrivePulley_75mm,1,Bought electric motor (envelope modeled),Placeholder motor + Ø75 drive pulley (see spec: rating TBD),,,-,"Mass TBD at motor selection; pulley Ø75 included in envelope volume, not massed"
+Bought,MotorAndDrivePulley_75mm,1,Bought electric motor (envelope modeled),4-pole 60 Hz induction motor + Ø75 drive pulley,,,-,"VFD set to 1800 rpm -> drum 450 rpm (target 450 rpm per TB17; drive ratio 4:1). At 1750 rpm full load the drum turns 437.5 rpm. Rating selected at purchase; pulley in envelope volume, not massed"
 Fabricated,VBelt_Drive,1,Rubber/fabric V-belt,V-belt (see notes),0.178,0.178,-,Pitch length ~1449 mm (computed)
 Fabricated,CarriageSubframe,1,Mild steel,50x50x5 angle subframe + coupler plate/socket,22.81,22.81,Paint,Bearer rails bolted to frame bottom beams (4x M12 saddle bolts + spacers); 50mm ball coupler at Y=-650
 Bought,TrailerWheels_560_2x,2,"Rubber tyre, steel rim/hub",Ø560 trailer wheel 5.70-8 class (bought),,,-,"Envelope modeled; select >=350kg/wheel rating at purchase, mass TBD"

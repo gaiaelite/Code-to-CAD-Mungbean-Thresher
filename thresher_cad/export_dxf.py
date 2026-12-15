@@ -210,8 +210,8 @@ def export_drum_shell_dxf(path):
     circ = math.pi * cfg.CYL_DIA
     _rect(msp, circ, cfg.CYL_LEN)
     # _rect centres at origin; shift pattern logic below is centre-based.
-    pitch = 10.0
-    hole_r = 3.0
+    pitch = cfg.DRUM_PERF_FAB_PITCH
+    hole_r = cfg.DRUM_PERF_FAB_DIA / 2.0
     u_top = math.pi * r
     skip_half_width = math.radians(80.0) * r
     count = 0

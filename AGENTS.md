@@ -86,13 +86,15 @@ Use the project venv on Windows: `.\.venv\Scripts\python.exe`.
   (+ archived `check_variants.py` there)
 - DXF flat patterns: `export_dxf.py` → `dxf/` · BOM (main electric-motor only):
   `export_bom.py` → `docs/bom.md/.csv`
-- Gates: `tests/check_geometry.py` (25 parts) and `tests/check_carriage.py` (carriage)
+- Gates: `tests/check_geometry.py` (25 parts), `tests/check_carriage.py` (carriage) and
+  `tests/check_mungbean.py` (mungbean specs + 450 rpm drive)
 - Prefer the slash commands below over typing these by hand.
 
 ## OpenCode commands (`.opencode/commands/`)
 
 - `/preview <module>` — build one part, report validity/volume/bounding box, show in viewer.
 - `/check-geometry [module]` — read-only validation of one or all 25 shapes; no edits, no exports.
+- `/check-mungbean` — static check of the design against mungbean specs and the 450 rpm drive.
 - `/export-all [step|presentation|cutaway|views]` — regenerate STEP/GLB/SVG outputs sequentially.
 
 ## Skill routing (Matt Pocock skills in `.agents/skills/`)

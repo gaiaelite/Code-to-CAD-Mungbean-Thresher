@@ -42,9 +42,9 @@
     "semantic_hash": "303abe92d1e7c947d1d36affacf18406"
   },
   ".github/workflows/build_cad.yml": {
-    "mtime": 1797299446.8137946,
-    "seen": 1797301066.7249806,
-    "ast_hash": "a6fd2d92c3a6ae1e91edcfa4f4cb11ee",
+    "mtime": 1797306803.067308,
+    "seen": 1797306995.9493556,
+    "ast_hash": "5c6cf8793d2c19ed64979c0c7f484db6",
     "semantic_hash": ""
   },
   ".vscode/settings.json": {
@@ -111,9 +111,9 @@
     "semantic_hash": ""
   },
   "thresher_cad/config.py": {
-    "mtime": 1797299267.0930834,
-    "seen": 1797301066.725024,
-    "ast_hash": "d53f3bc836884f06ddb4743dbf7e3a91",
+    "mtime": 1797306707.1407485,
+    "seen": 1797306995.9493794,
+    "ast_hash": "c9be4e806361cd6f48fc1fb344ce8fc7",
     "semantic_hash": ""
   },
   "thresher_cad/cq_helpers.py": {
@@ -141,9 +141,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797299334.4949372,
-    "seen": 1797301066.7250483,
-    "ast_hash": "6e592c18e4650683cd5f7d1cf766a961",
+    "mtime": 1797306730.351183,
+    "seen": 1797306995.9493885,
+    "ast_hash": "a7ef4b718fe3ed1734eef960dab4087d",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -153,10 +153,10 @@
     "semantic_hash": "ffdabb7ea59d5927949b20b56ce5cf40"
   },
   "thresher_cad/export_dxf.py": {
-    "mtime": 1797135538.23261,
-    "seen": 1797142399.5639026,
-    "ast_hash": "94527a13a32ab6860796e89704fed6fb",
-    "semantic_hash": "94527a13a32ab6860796e89704fed6fb"
+    "mtime": 1797306707.1407485,
+    "seen": 1797306995.9493916,
+    "ast_hash": "0b8a65309b43b13d9d520a0d71347eb2",
+    "semantic_hash": ""
   },
   "thresher_cad/export_presentation_3d.py": {
     "mtime": 1797125364.6185217,
@@ -309,15 +309,15 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797299483.4389153,
-    "seen": 1797301066.725148,
-    "ast_hash": "35786cbbe41fd9ffb744ec3b94c6cecd",
+    "mtime": 1797306803.0807648,
+    "seen": 1797306995.949433,
+    "ast_hash": "9ec935cd66b6d6be30119ed822209627",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797299465.5420532,
-    "seen": 1797301066.7251544,
-    "ast_hash": "3c5d0c358c48853579e5950b6051b5a2",
+    "mtime": 1797306802.9697452,
+    "seen": 1797306995.949436,
+    "ast_hash": "017e3d32c8ba2fa42d13746e82030608",
     "semantic_hash": ""
   },
   "docs/archive/README.md": {
@@ -333,15 +333,15 @@
     "semantic_hash": ""
   },
   "docs/bom.md": {
-    "mtime": 1797299441.246782,
-    "seen": 1797301066.7251637,
-    "ast_hash": "c3f8656cd6248af2007d973fdfb617a6",
+    "mtime": 1797306955.880812,
+    "seen": 1797306995.94944,
+    "ast_hash": "62a83d5ce5bb97b1220fafdb6c87841b",
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
-    "mtime": 1797299487.6966155,
-    "seen": 1797301066.7251668,
-    "ast_hash": "7df859103cd2129a7bb144c5a9449e40",
+    "mtime": 1797306822.6361647,
+    "seen": 1797306995.9494412,
+    "ast_hash": "10b521bd3724ff1c3ee7e0ebea1859f2",
     "semantic_hash": ""
   },
   "requirements.txt": {
@@ -378,6 +378,54 @@
     "mtime": 1797299281.7659988,
     "seen": 1797301066.7250788,
     "ast_hash": "8801d113eea55dc623b8630f0cf2dfa6",
+    "semantic_hash": ""
+  },
+  "rrl/DEVELOPMENT OF A COST EFFECTIVE MUNG-BEAN-THRESHER.pdf": {
+    "mtime": 1758018822.1019068,
+    "seen": 1797306422.175376,
+    "ast_hash": "79a5689eba49801e7be50b958f9a7204",
+    "semantic_hash": ""
+  },
+  "rrl/Improved mungbean harvesting and seed production system for Bangladesh, Myanmar and Pakistan.pdf": {
+    "mtime": 1796602668.9484723,
+    "seen": 1797306422.175378,
+    "ast_hash": "7294d15a6422e8f4caad4a03ed1ca397",
+    "semantic_hash": ""
+  },
+  "rrl/Mung bean production as a source of livelihood among farmers.pdf": {
+    "mtime": 1796527454.1035535,
+    "seen": 1797306422.1753798,
+    "ast_hash": "55763d1a90758404fe0c5cf1acca37d8",
+    "semantic_hash": ""
+  },
+  "rrl/REMD.pdf": {
+    "mtime": 1757146066.317215,
+    "seen": 1797306422.175381,
+    "ast_hash": "1f67c0210d82d128503e19108c49d999",
+    "semantic_hash": ""
+  },
+  "rrl/Status of Mungbean Production in Central Luzon, Philippines.pdf": {
+    "mtime": 1796524779.93949,
+    "seen": 1797306422.1753826,
+    "ast_hash": "b894cd9cd1b1c7767a0275bdb9de2ddd",
+    "semantic_hash": ""
+  },
+  "rrl/Technical Bulletin 17.pdf": {
+    "mtime": 1759046390.9787052,
+    "seen": 1797306422.1753838,
+    "ast_hash": "a1f1d727c3cc120ad1ee7e2eddbd5604",
+    "semantic_hash": ""
+  },
+  "tests/check_mungbean.py": {
+    "mtime": 1797306779.2448382,
+    "seen": 1797306995.9493682,
+    "ast_hash": "f2992e43e23ca27ffed2d4421d3ad160",
+    "semantic_hash": ""
+  },
+  ".opencode/commands/check-mungbean.md": {
+    "mtime": 1797306802.931537,
+    "seen": 1797306995.9494286,
+    "ast_hash": "edf7e68609ecf135262605d15807a2d8",
     "semantic_hash": ""
   }
 }

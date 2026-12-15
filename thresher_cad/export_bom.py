@@ -85,8 +85,14 @@ def part_rows(golden_by_key):
                    1, None, "-", "Envelope only - select actual fan/motor unit at purchase (mass TBD)"),
         "motor_bracket": ("Mild steel", "Angle bar + slotted base plate assembly (in frame-style construction)",
                           1, STEEL, "Paint", "Motor slides in slots for belt tensioning"),
-        "motor_unit": ("Bought electric motor (envelope modeled)", "Placeholder motor + Ø75 drive pulley (see spec: rating TBD)",
-                       1, None, "-", "Mass TBD at motor selection; pulley Ø75 included in envelope volume, not massed"),
+        "motor_unit": ("Bought electric motor (envelope modeled)",
+                        f"4-pole 60 Hz induction motor + Ø{cfg.DRIVE_PULLEY_OD:.0f} drive pulley",
+                        1, None, "-",
+                        f"VFD set to {cfg.MOTOR_RPM:.0f} rpm -> drum {cfg.DRUM_RPM:.0f} rpm "
+                        f"(target {cfg.DRUM_TARGET_RPM:.0f} rpm per TB17; drive ratio {cfg.DRIVE_RATIO:.0f}:1). "
+                        f"At {cfg.MOTOR_RPM_FULL_LOAD:.0f} rpm full load the drum turns "
+                        f"{cfg.MOTOR_RPM_FULL_LOAD / cfg.DRIVE_RATIO:.1f} rpm. Rating selected at purchase; "
+                        "pulley in envelope volume, not massed"),
         "carriage_subframe": ("Mild steel", "50x50x5 angle subframe + coupler plate/socket",
                               1, STEEL, "Paint", "Bearer rails bolted to frame bottom beams (4x M12 saddle bolts + spacers); 50mm ball coupler at Y=-650"),
         "trailer_wheels": ("Rubber tyre, steel rim/hub", "Ø560 trailer wheel 5.70-8 class (bought)",

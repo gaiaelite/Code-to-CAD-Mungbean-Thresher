@@ -31,6 +31,10 @@ jobs:
         env:
           PYTHONPATH: thresher_cad
         run: python tests/check_carriage.py
+      - name: Check mungbean design compatibility (specs + drum speed)
+        env:
+          PYTHONPATH: thresher_cad
+        run: python tests/check_mungbean.py
       # Pedal/engine drive prototypes are incubated in
       # prototypes/phase2_variants/ (Phase 2 testing) — deliberately not run in CI.
       - name: Build STEP files (per-part + full assembly)

@@ -35,6 +35,8 @@ COVER_BOLT_HOLE_DIA = 9.0
 COVER_BOLT_COUNT = 8
 HOLE_DIA = 0.5
 HOLE_PITCH = 25.0      # Keep >= 15 mm for fast rendering
+DRUM_PERF_FAB_DIA = 6.0    # Fabrication perforation in the DXF flat pattern (CAD mesh above is nominal)
+DRUM_PERF_FAB_PITCH = 10.0  # Staggered fabrication pitch, mm
 
 # Shaft, Spikes & Pulley
 SHAFT_DIA = 50.0
@@ -160,6 +162,16 @@ MOTOR_PLATE_THICK = 6.0
 MOTOR_CENTER_Y = 435.0
 MOTOR_SHAFT_Z = 840.0
 DRIVE_PULLEY_OD = 75.0
+
+# Drive speeds: PHILMECH Technical Bulletin 17 found 450 rpm the preferred
+# mungbean shelling-drum speed. The 75/300 mm pulleys give a 4:1 reduction,
+# so a 4-pole 60 Hz motor at its 1800 rpm synchronous speed drives 450 rpm
+# (VFD setpoint; a full-load 1750 rpm motor gives 437.5 rpm, within TB17's window).
+MOTOR_RPM = 1800.0           # 4-pole 60 Hz synchronous speed (VFD setpoint)
+MOTOR_RPM_FULL_LOAD = 1750.0  # Typical 4-pole induction-motor full-load speed
+DRUM_TARGET_RPM = 450.0      # TB17 preferred shelling-drum speed
+DRIVE_RATIO = PULLEY_OD / DRIVE_PULLEY_OD  # 4:1 reduction
+DRUM_RPM = MOTOR_RPM / DRIVE_RATIO         # 450 rpm at the synchronous setpoint
 
 # Safety Guards (owner decisions: style D mixed mesh/solid, S1 belt aperture,
 # G3 feed-throat bar grate 6 mm gap, removable solid belt-service panel)

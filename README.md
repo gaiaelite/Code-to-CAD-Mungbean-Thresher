@@ -92,6 +92,7 @@ Full operating instructions live in `AGENTS.md`.
 |---|---|---|
 | `/preview` | `/preview <module>` | Build one part (e.g. `drum`, `frame`, `cyclone_blower`) in script mode for the OCP VS Code viewer, then validate it in memory. Reports validity, solids, volume (mm3), bounding box, and elapsed time. Does not edit source files. |
 | `/check-geometry` | `/check-geometry [module]` | Read-only validation. With no argument, builds all 15 builders / 25 shapes and reports validity, volume, bounding box, plus interface numbers from `config.py`. Runs as a background subagent; edits and exports nothing. |
+| `/check-mungbean` | `/check-mungbean` | Read-only mungbean design-compatibility gate: drum perforation vs kernel/pod sizes, feed-grate gap, winnowing screen, drum annulus, and the 75/300 mm belt drive vs the PHILMECH TB17 450 rpm drum speed (VFD setpoint). |
 | `/export-all` | `/export-all [step\|presentation\|cutaway\|views]` | Regenerates exports sequentially and verifies each output by fresh modification time and non-zero size. With no argument, runs all four stages: `step` (25 `parts/*.step` + full assembly STEP), `presentation` (GLB), `cutaway` (cutaway GLB), `views` (4-view SVG sheet). Overwrites generated files in `parts/` and `exports/`. |
 
 Examples:
