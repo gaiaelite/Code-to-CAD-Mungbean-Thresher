@@ -153,8 +153,8 @@ ENGINE_SHAFT_Z = 430.0
 CARRIAGE_LIFT = 350.0        # Machine lift height on carriage (frame bottom Z)
 CARRIAGE_AXLE_Y = 555.0      # Axle centre Y (75 mm behind CG Y=480 -> tongue load)
 CARRIAGE_SADDLE_XS = [150.0, 850.0]  # Bearer-rail X positions (bolt into frame bottom beams)
-TRAILER_WHEEL_DIA = 457.0    # Commercial 5.70-8 trailer wheel (18 in)
-TRAILER_WHEEL_WIDTH = 148.0
+TRAILER_WHEEL_DIA = 610.0    # Commercial 13 in tire-and-rim set (6.00-13)
+TRAILER_WHEEL_WIDTH = 160.0
 COUPLER_Y = -650.0           # 50 mm ball coupler centre (ground frame)
 COUPLER_Z = 350.0
 
@@ -166,6 +166,8 @@ MOTOR_PLATE_THICK = 6.0
 MOTOR_CENTER_Y = 435.0
 MOTOR_SHAFT_Z = 840.0
 DRIVE_PULLEY_OD = 75.0
+V_BELT_WIDTH = 17.0   # B-section belt top width
+V_BELT_DEPTH = 11.0   # B-section belt height = pulley groove depth
 
 # Drive speeds: PHILMECH Technical Bulletin 17 found 450 rpm the preferred
 # mungbean shelling-drum speed. The 75/300 mm pulleys give a 4:1 reduction,

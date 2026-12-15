@@ -229,12 +229,12 @@ _Public wording_: The whole machine, built and ready to run in one power configu
 
 **Carriage**:
 The detachable two-wheel transport carriage bolted under the **Frame** that lifts the machine for towing between plots, parked on its **Jack Stands** when not in use.
-_Canonical parts_: `CarriageSubframe`, `TrailerWheels_457_2x`, `JackStands_4x`
+_Canonical parts_: `CarriageSubframe`, `TrailerWheels_610_2x`, `JackStands_4x`
 _Public wording_: The detachable wheels and stand that let the machine be towed from place to place.
 
 **Trailer Wheels**:
 The bought wheels of the **Carriage** that carry the machine during towing; a selected rating is confirmed at purchase.
-_Canonical part_: `TrailerWheels_457_2x`
+_Canonical part_: `TrailerWheels_610_2x`
 _Public wording_: The wheels the machine is towed on.
 
 **Jack Stands**:

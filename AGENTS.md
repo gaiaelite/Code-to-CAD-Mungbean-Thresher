@@ -58,7 +58,7 @@ working in this repo; follow it before exploring from scratch.
 | `winnowing_screen.py` | `build_winnowing_screen()` | `WinnowingScreen_500x200` |
 | `cyclone_blower.py` | `build_cyclone_blower()` | `CycloneSeparator_200mm`, `SuctionBlower_200mm` |
 | `motor_mount.py` | `build_motor_mount()` | `MotorMountBracket`, `MotorAndDrivePulley_75mm`, `VBelt_Drive` |
-| `carriage.py` | `build_carriage()` | `CarriageSubframe`, `TrailerWheels_457_2x`, `JackStands_4x` |
+| `carriage.py` | `build_carriage()` | `CarriageSubframe`, `TrailerWheels_610_2x`, `JackStands_4x` |
 | `guards.py` | `build_guards()` | `BeltGuard_MainDrive`, `ShaftEndGuard_Left`, `FeedThroatGrate_G3` |
 | `controls.py` | `build_controls()` | `ControlEnclosureAndDisconnects` |
 

@@ -508,3 +508,22 @@ Owner decisions:
 Golden regenerated for the changed parts; geometry, carriage, mungbean and BOM
 cost gates pass. BOM now 36 rows (hardware section added), massed total 438.3 kg,
 fabrication cost PHP 111,378.47 at the current price book.
+
+## Amendment 22 - B-section belt, 13 in wheels, local-market prices (2026-12-15)
+
+Owner decisions:
+- **V-belt is Section B** (17 mm top width x 11 mm deep; V_BELT_WIDTH/V_BELT_DEPTH
+  in config). The computed pitch (~1449 mm) is a standard B57 (1448 mm) belt.
+  Pulley grooves updated on the Ø300 and Ø75 pulleys.
+- **Pulley-groove bug fixed:** the XZ workplane normal is -Y, so the groove
+  profile (offset +W/2) was drawn at Y=-W/2 and revolved about Y=+W/2 - the
+  groove never cut the pulley. Offsets are now negative; both pulleys are
+  grooved correctly.
+- **Trailer wheels are 13 in tire-and-rim sets (Ø610 x 160, 4-stud hub),
+  renamed TrailerWheels_610_2x.** CARRIAGE_LIFT stays 350 mm; the axle sits
+  higher and the saddle height derives to its 30 mm minimum.
+- **Price book cut to local-market values:** blower ₱5,000 (3,500-6,800),
+  wheels ₱2,125 ea (3,700-4,800/pair), UCF210 ₱1,000 ea (650-1,300),
+  driven pulley ₱1,150, V-belt ₱345 (240-450).
+Golden regenerated; geometry, carriage, mungbean and BOM cost gates pass.
+Fabrication cost PHP 90,439.79 (BOM 35 rows, massed total 420.4 kg).

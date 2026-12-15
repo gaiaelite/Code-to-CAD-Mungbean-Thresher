@@ -98,7 +98,7 @@ PART_SPECS = (
     # returns a dict; to_shapes preserves its insertion order below.
     PartSpec("carriage_subframe", "CarriageSubframe", build_carriage, 0,
              "steelblue", (0.27, 0.51, 0.71, 1.0)),
-    PartSpec("trailer_wheels", "TrailerWheels_457_2x", build_carriage, 1,
+    PartSpec("trailer_wheels", "TrailerWheels_610_2x", build_carriage, 1,
              "black", (0.10, 0.10, 0.10, 1.0)),
     PartSpec("jack_stands", "JackStands_4x", build_carriage, 2,
              "darkorange", (1.0, 0.55, 0.0, 1.0)),

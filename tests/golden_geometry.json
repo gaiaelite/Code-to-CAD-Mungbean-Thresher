@@ -1,6 +1,6 @@
 {
   "description": "Golden geometry for tests/check_geometry.py. Regenerate only for intentional geometry changes (--update-golden) and explain the delta in the commit message.",
-  "source_commit_at_generation": "ffecb5e87e90d43713f5d40a0c1e1641861012fb",
+  "source_commit_at_generation": "c06ba99ef5da11a0f10e4cc5c687f03a6b282d9d",
   "python": "3.14.3",
   "cadquery": "2.8.0",
   "tolerances": {
@@ -189,7 +189,7 @@
       "builder": "shaft_assembly.build_shaft_assembly",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 1715772.765,
+      "volume_mm3": 1636969.143,
       "bbox_mm": {
         "min": [
           1060.0,
@@ -414,7 +414,7 @@
       "builder": "motor_mount.build_motor_mount",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 5526991.97,
+      "volume_mm3": 5508771.998,
       "bbox_mm": {
         "min": [
           1055.0,
@@ -439,20 +439,20 @@
       "builder": "motor_mount.build_motor_mount",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 148032.075,
+      "volume_mm3": 264410.625,
       "bbox_mm": {
         "min": [
-          1066.0,
+          1064.0,
           225.0,
           802.5
         ],
         "max": [
-          1079.0,
+          1081.0,
           525.0,
           1400.0
         ],
         "lengths": [
-          13.0,
+          17.0,
           300.0,
           597.5
         ]
@@ -464,12 +464,12 @@
       "builder": "carriage.build_carriage",
       "valid": true,
       "solids": 1,
-      "volume_mm3": 5158342.461,
+      "volume_mm3": 4479142.461,
       "bbox_mm": {
         "min": [
           -100.0,
           -735.0,
-          -146.5
+          -70.0
         ],
         "max": [
           1100.0,
@@ -479,32 +479,32 @@
         "lengths": [
           1200.0,
           1515.0,
-          166.5
+          90.0
         ]
       }
     },
     {
       "key": "trailer_wheels",
-      "name": "TrailerWheels_457_2x",
+      "name": "TrailerWheels_610_2x",
       "builder": "carriage.build_carriage",
       "valid": true,
       "solids": 4,
-      "volume_mm3": 42317647.125,
+      "volume_mm3": 76780702.277,
       "bbox_mm": {
         "min": [
           -200.0,
-          326.5,
+          250.0,
           -350.0
         ],
         "max": [
           1200.0,
-          783.5,
-          107.0
+          860.0,
+          260.0
         ],
         "lengths": [
           1400.0,
-          457.0,
-          457.0
+          610.0,
+          610.0
         ]
       }
     },

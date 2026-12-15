@@ -149,10 +149,10 @@ def build_motor_mount():
 
     groove = (
         cq.Workplane("XZ")
-        .workplane(offset=motor_y)
-        .moveTo(pulley_x + pulley_thick / 2.0 - 6.0, motor_shaft_z + drive_r + 1.0)
-        .lineTo(pulley_x + pulley_thick / 2.0, motor_shaft_z + drive_r - 8.0)
-        .lineTo(pulley_x + pulley_thick / 2.0 + 6.0, motor_shaft_z + drive_r + 1.0)
+        .workplane(offset=-motor_y)  # XZ normal is -Y: offset -motor_y puts the profile at Y=+motor_y
+        .moveTo(pulley_x + pulley_thick / 2.0 - cfg.V_BELT_WIDTH / 2.0, motor_shaft_z + drive_r + 1.0)
+        .lineTo(pulley_x + pulley_thick / 2.0, motor_shaft_z + drive_r - cfg.V_BELT_DEPTH)
+        .lineTo(pulley_x + pulley_thick / 2.0 + cfg.V_BELT_WIDTH / 2.0, motor_shaft_z + drive_r + 1.0)
         .close()
         .revolve(360.0, (pulley_x, motor_shaft_z, 0), (pulley_x + 1.0, motor_shaft_z, 0))
     )
@@ -195,8 +195,8 @@ def build_motor_mount():
     )
 
     # 3. V-Belt connecting Drive Pulley (75 mm) to Driven Drum Pulley (300 mm)
-    belt_x = pulley_x + (pulley_thick / 2.0) - 6.5
-    belt_w = 13.0
+    belt_x = pulley_x + (pulley_thick / 2.0) - 8.5
+    belt_w = cfg.V_BELT_WIDTH
     driven_r = cfg.PULLEY_OD / 2.0
 
     belt_outer = _belt_loop(
@@ -214,10 +214,10 @@ def build_motor_mount():
         belt_w + 4.0,
         cfg.W / 2.0,
         cfg.CYL_CENTER_Z,
-        driven_r - 8.0,
+        driven_r - cfg.V_BELT_DEPTH,
         motor_y,
         motor_shaft_z,
-        drive_r - 8.0,
+        drive_r - cfg.V_BELT_DEPTH,
     )
     v_belt = belt_outer.cut(belt_inner)
 

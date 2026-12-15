@@ -16,17 +16,17 @@ Material,belt_guard,Mild steel angle + mesh + plate,kg,58.00,indicative retail,2
 Material,shaft_end_guard,Mild steel cup + ring,kg,58.00,indicative retail,2026-12-15,
 Material,feed_throat_grate,Mild steel bars,kg,58.00,indicative retail,2026-12-15,
 Bought,shaft_seals,Standard shaft seal 50x68x8,unit,317.07,owner quote,2026-12-15,Standard 50x68x8 seal; end-cover pocket Ø68 x 8 (geometry updated)
-Bought,flange_bearings,UCF210 50 mm flange bearing,unit,2500.00,indicative (RS PH 3567 / USD 33-55),2026-12-15,Confirm local supplier quote
-Bought,pulley,1A V-belt pulley 250-300 mm cast iron,unit,2000.00,owner quote,2026-12-15,Use 300 mm - a 250 mm pulley gives 540 rpm (outside TB17 window)
+Bought,flange_bearings,UCF210 50 mm flange bearing,unit,1000.00,indicative (commercial UCF210 650-1300 ea),2026-12-15,Standard commercial unit - confirm local quote
+Bought,pulley,1A V-belt pulley 250-300 mm cast iron,unit,1150.00,indicative (off-the-shelf B-section Ø300),2026-12-15,Use 300 mm - a 250 mm pulley gives 540 rpm (outside TB17 window)
 Bought,motor_unit,Electric motor 3HP 4-pole,unit,12000.00,indicative (Meiho/Mitsubishi range),2026-12-15,VFD 1800 rpm -> drum 450 rpm; Ø28 shaft
 Bought,motor_unit,Drive pulley 75 mm,unit,500.00,indicative,2026-12-15,Bore Ø28 for the motor shaft
-Bought,v_belt,V-belt SPZ ~1449 mm,unit,1300.00,indicative (Totaline SPZ),2026-12-15,Confirm length after final pulleys
-Bought,blower,Suction blower 200 mm 1HP,unit,15000.00,indicative (Showa/Carousell),2026-12-15,Select at purchase
+Bought,v_belt,V-belt SPZ ~1449 mm,unit,345.00,indicative (Section B 240-450),2026-12-15,Standard B57 (1448 mm) matches the computed pitch
+Bought,blower,Suction blower 200 mm 1HP,unit,5000.00,indicative (local centrifugal blower 3500-6800),2026-12-15,Local exhaust blower or laser-cut impeller + rolled volute + 0.75-1 HP motor
 Bought,control_enclosure,Enclosure 400x300x150,unit,4000.00,indicative,2026-12-15,
 Bought,control_enclosure,VFD 2.2 kW,unit,10000.00,indicative (Shopee),2026-12-15,
 Bought,control_enclosure,Breakers/contactor/E-stop/wiring,unit,6000.00,indicative,2026-12-15,
 Material,jack_stands,2 in / 1-1/4 in BI pipe + plate,kg,58.00,indicative retail,2026-12-15,Fabricated in-house; Acme rod/nut priced separately
-Bought,trailer_wheels,Trailer wheel assembly,unit,4000.00,indicative (USD 35-76),2026-12-15,5.70-8 matches CAD Ø457 - confirm local quote
+Bought,trailer_wheels,Trailer wheel assembly,unit,2125.00,indicative (local 13 in set 3700-4800/pair),2026-12-15,13 in tire-and-rim with 4-stud stub hub - confirm local quote
 Fastener,fastener_m6,M6 bolt+nut+washer set,unit,8.00,indicative,2026-12-15,
 Fastener,fastener_m8,M8 bolt+nut+washer set,unit,12.00,indicative,2026-12-15,
 Fastener,fastener_m12,M12 bolt+nut+washer set,unit,25.00,indicative,2026-12-15,

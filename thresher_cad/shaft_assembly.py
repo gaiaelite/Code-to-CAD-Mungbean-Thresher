@@ -49,10 +49,10 @@ def build_shaft_assembly():
 
     groove_profile = (
         cq.Workplane("XZ")
-        .workplane(offset=cfg.W / 2.0)
-        .moveTo(pulley_x + cfg.PULLEY_THICK / 2.0 - 6.0, cfg.CYL_CENTER_Z + cfg.PULLEY_OD / 2.0 + 1.0)
-        .lineTo(pulley_x + cfg.PULLEY_THICK / 2.0, cfg.CYL_CENTER_Z + cfg.PULLEY_OD / 2.0 - 8.0)
-        .lineTo(pulley_x + cfg.PULLEY_THICK / 2.0 + 6.0, cfg.CYL_CENTER_Z + cfg.PULLEY_OD / 2.0 + 1.0)
+        .workplane(offset=-cfg.W / 2.0)  # XZ normal is -Y: offset -W/2 puts the profile at Y=+W/2
+        .moveTo(pulley_x + cfg.PULLEY_THICK / 2.0 - cfg.V_BELT_WIDTH / 2.0, cfg.CYL_CENTER_Z + cfg.PULLEY_OD / 2.0 + 1.0)
+        .lineTo(pulley_x + cfg.PULLEY_THICK / 2.0, cfg.CYL_CENTER_Z + cfg.PULLEY_OD / 2.0 - cfg.V_BELT_DEPTH)
+        .lineTo(pulley_x + cfg.PULLEY_THICK / 2.0 + cfg.V_BELT_WIDTH / 2.0, cfg.CYL_CENTER_Z + cfg.PULLEY_OD / 2.0 + 1.0)
         .close()
         .revolve(360.0, (pulley_x, cfg.CYL_CENTER_Z, 0), (pulley_x + 1.0, cfg.CYL_CENTER_Z, 0))
     )

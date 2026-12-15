@@ -14,8 +14,8 @@ the unlifted frame; internally it is built in ground coordinates.
 Placement basis (computed from modeled masses):
   - total mass ~501 kg, CG at machine (582, 480, 1074)
   - axle at Y=555 (75 mm behind CG) -> tongue load ~31 kg (~6%)
-  - wheels Ø457 (commercial 5.70-8) at X=-120/+1120 clear the frame,
-    motor legs and pulley; saddle height follows the wheel radius
+  - wheels Ø610 (commercial 13 in tire-and-rim) at X=-120/+1120 clear the
+    frame, motor legs and pulley; saddle height follows the wheel radius
 """
 
 import math
@@ -116,8 +116,8 @@ def build_carriage():
     )
     add(coupler_plate.union(coupler_body).union(socket))
 
-    # --- Wheels: commercial 5.70-8 (Ø457) tyre + 8 in steel rim + hub + stub axle
-    rim_r = 8 * 25.4 / 2.0  # 8 in rim bead seat
+    # --- Wheels: commercial 13 in tire-and-rim (Ø610) + steel rim + 4-stud hub
+    rim_r = 13 * 25.4 / 2.0  # 13 in rim bead seat
     tyre_inner_r = rim_r + 18.0
     wheels = []
     for wheel_cx in (-120.0, 1120.0):
@@ -131,6 +131,11 @@ def build_carriage():
         )
         rim = _cylinder_x(wheel_cx - 45.0, 90.0, rim_r + 5.0, axle_y, axle_z)
         hub = _cylinder_x(wheel_cx - 60.0, 120.0, 57.0, axle_y, axle_z)
+        for k in range(4):  # 4-stud hub, 100 mm PCD
+            ang = math.radians(45.0 + 90.0 * k)
+            stud = _cylinder_x(wheel_cx - 65.0, 130.0, 7.0,
+                               axle_y + 50.0 * math.cos(ang), axle_z + 50.0 * math.sin(ang))
+            hub = hub.cut(stud)
         # Stepped stub spindle: Ø40 root -> Ø30 bearing seat -> Ø20 thread + nut
         d = -1.0 if wheel_cx < 0 else 1.0
         axle_end = wheel_cx - d * 20.0
