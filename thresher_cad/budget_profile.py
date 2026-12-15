@@ -7,14 +7,23 @@ docs/budget/ and thresher_cad/freecad_live_budget/ (see docs/budget-prototype.md
 """
 
 # Registry keys left out of the budget build: stationary test mule, so no
-# transport carriage; cyclone separator deferred; shaft-end guard deferred.
+# transport carriage; cyclone separator and suction blower deferred; shaft-end
+# guard deferred.
 BUDGET_EXCLUDE_PARTS = (
     "carriage_subframe",
     "trailer_wheels",
     "jack_stands",
     "shaft_end_guard",
     "cyclone",
+    "blower",
 )
 
 # Extra BOM-only keys left out (hardware belonging to the omitted parts).
-BUDGET_EXCLUDE_BOM = BUDGET_EXCLUDE_PARTS + ("hw_acme_rod",)
+BUDGET_EXCLUDE_BOM = BUDGET_EXCLUDE_PARTS + ("hw_acme_rod", "hw_cable_blower")
+
+
+def frame_overrides():
+    """Budget frame: no blower support rails (the blower is omitted)."""
+    from frame import build_frame
+
+    return {"frame": build_frame(include_blower_supports=False)}

@@ -118,15 +118,6 @@
       ]
     },
     {
-      "name": "SuctionBlower_200mm",
-      "file": "SuctionBlower_200mm.brep",
-      "color": [
-        1.0,
-        0.2706,
-        0.0
-      ]
-    },
-    {
       "name": "MotorMountBracket",
       "file": "MotorMountBracket.brep",
       "color": [

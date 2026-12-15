@@ -55,15 +55,19 @@ def push_to_freecad(assembly_parts: list[tuple], out_dir: str) -> None:
     print(f"Pushed {len(manifest_entries)} parts to FreeCAD staging folder: {out_dir}")
 
 
-def build_entries(exclude=()):
+def build_entries(exclude=(), overrides=None):
     """Registry parts as (shape, canonical name, CSS colour) triples.
 
-    `exclude` holds registry keys to skip. The main assembly is the
-    electric-motor configuration with no exclusions; the archived Phase 2
-    pedal/engine prototype assemblies (prototypes/phase2_variants/) use this
-    to swap the motor trio for their own drive parts."""
+    `exclude` holds registry keys to skip. `overrides` may supply prebuilt
+    shapes by key (e.g. the budget frame without blower supports). The main
+    assembly is the electric-motor configuration with no exclusions; the
+    archived Phase 2 pedal/engine prototype assemblies
+    (prototypes/phase2_variants/) use this to swap the motor trio for their
+    own drive parts."""
     excluded = set(exclude)
     parts = build_parts(keys=[s.key for s in PART_SPECS if s.key not in excluded])
+    if overrides:
+        parts.update(overrides)
     return [
         (parts[spec.key], spec.name, spec.color_css)
         for spec in PART_SPECS
@@ -71,10 +75,10 @@ def build_entries(exclude=()):
     ]
 
 
-def assemble_machine(exclude=(), out_subdir="freecad_live"):
+def assemble_machine(exclude=(), out_subdir="freecad_live", overrides=None):
     # Build parts through the assembly registry (thresher_cad/assembly.py),
     # which owns the builder wiring, canonical names, and colours.
-    assembly_parts = build_entries(exclude=exclude)
+    assembly_parts = build_entries(exclude=exclude, overrides=overrides)
 
     # 1. Push the named & colored parts to FreeCAD staging
     project_dir = os.path.dirname(os.path.abspath(__file__))
@@ -98,13 +102,14 @@ def assemble_machine(exclude=(), out_subdir="freecad_live"):
 if __name__ == "__main__":
     import argparse
 
-    from budget_profile import BUDGET_EXCLUDE_PARTS
+    from budget_profile import BUDGET_EXCLUDE_PARTS, frame_overrides
 
     parser = argparse.ArgumentParser(description="Push the main assembly to FreeCAD staging.")
     parser.add_argument("--profile", choices=["premium", "budget"], default="premium",
                         help="premium = full assembly into freecad_live/; budget = PHP 40k subset into freecad_live_budget/")
     args = parser.parse_args()
     if args.profile == "budget":
-        assemble_machine(exclude=BUDGET_EXCLUDE_PARTS, out_subdir="freecad_live_budget")
+        assemble_machine(exclude=BUDGET_EXCLUDE_PARTS, out_subdir="freecad_live_budget",
+                         overrides=frame_overrides())
     else:
         assemble_machine()

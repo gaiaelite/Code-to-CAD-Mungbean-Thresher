@@ -7,7 +7,7 @@ from cq_helpers import angle_beam
 ANGLE_LEG = cfg.ANGLE_LEG
 
 
-def build_frame(include_motor_mount: bool = True) -> cq.Compound:
+def build_frame(include_motor_mount: bool = True, include_blower_supports: bool = True) -> cq.Compound:
     T = ANGLE_LEG
     bars = []
 
@@ -136,20 +136,21 @@ def build_frame(include_motor_mount: bool = True) -> cq.Compound:
 
     # 6. Blower support rails under the blower base plate (Phase 7), welded to
     # the rear Z=1200 crossbar; top leg at Z=1200-1205 carries the base plate.
-    for rail_x in cfg.BLOWER_RAIL_XS:
-        rail = angle_beam(T, rear_post_y - 770.0, T, "Y", ("-", "-")).translate(
-            (rail_x, 770.0 + (rear_post_y - 770.0) / 2.0, 1180.0)
-        )
-        for by in cfg.BLOWER_MOUNT_YS:
-            rail_hole = (
-                cq.Workplane("XY")
-                .workplane(offset=1198.0)
-                .center(rail_x, by)
-                .circle(cfg.COVER_BOLT_HOLE_DIA / 2.0)
-                .extrude(14.0)
+    if include_blower_supports:
+        for rail_x in cfg.BLOWER_RAIL_XS:
+            rail = angle_beam(T, rear_post_y - 770.0, T, "Y", ("-", "-")).translate(
+                (rail_x, 770.0 + (rear_post_y - 770.0) / 2.0, 1180.0)
             )
-            rail = rail.cut(rail_hole)
-        bars.append(rail)
+            for by in cfg.BLOWER_MOUNT_YS:
+                rail_hole = (
+                    cq.Workplane("XY")
+                    .workplane(offset=1198.0)
+                    .center(rail_x, by)
+                    .circle(cfg.COVER_BOLT_HOLE_DIA / 2.0)
+                    .extrude(14.0)
+                )
+                rail = rail.cut(rail_hole)
+            bars.append(rail)
 
     return cq.Compound.makeCompound([b.val() for b in bars])
 

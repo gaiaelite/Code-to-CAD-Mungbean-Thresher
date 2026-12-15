@@ -3,7 +3,6 @@ Fabricated material,Mild steel,kg,340.45,45.00,15320.37
 Bought,RotaryShaftSeals_50x68x8_2x,unit,2,150.00,300.00
 Bought,FlangeBearings_UCF210_2x,unit,2,650.00,1300.00
 Bought,Pulley_300mmOD_Outside,unit,1,1000.00,1000.00
-Bought,SuctionBlower_200mm,unit,1,1800.00,1800.00
 Bought,MotorAndDrivePulley_75mm,unit,1,3950.00,3950.00
 Bought,VBelt_Drive,unit,1,300.00,300.00
 Bought,ControlEnclosureAndDisconnects,unit,1,4500.00,4500.00
@@ -11,7 +10,6 @@ Bought,Keystock 14x9x40 (Ø50 shaft),unit,1,50.00,50.00
 Bought,Keystock 8x7x25 (Ø28 motor shaft),unit,1,30.00,30.00
 Bought,Power cable 3Cx4 mm² + 20 A plug,unit,1,700.00,700.00
 Bought,VFD-to-drum-motor cable 3Cx2.5 mm² shielded + glands,unit,1,280.00,280.00
-Bought,Blower cable 3Cx1.5 mm²,unit,1,120.00,120.00
 Fasteners,M6 hex bolt + nut + washer sets,set,86,6.00,516.00
 Fasteners,M8 hex bolt + nut + washer sets,set,26,9.00,234.00
 Fasteners,M12 hex bolt + nut + washer sets (+spacer sleeves),set,4,20.00,80.00
@@ -21,6 +19,6 @@ Labor,welder,hour,20.00,80.00,1600.00
 Labor,machinist,hour,8.00,80.00,640.00
 Labor,assembly,hour,10.00,60.00,600.00
 Labor,painter,hour,2.00,60.00,120.00
-Subtotal,,,,,35252.41
-Overhead + contingency,10%,,,,3525.24
-TOTAL FABRICATION COST,,,,,38777.65
+Subtotal,,,,,33332.41
+Overhead + contingency,10%,,,,3333.24
+TOTAL FABRICATION COST,,,,,36665.65

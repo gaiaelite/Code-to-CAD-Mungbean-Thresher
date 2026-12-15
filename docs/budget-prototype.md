@@ -33,18 +33,21 @@ The shared scope lives in `thresher_cad/budget_profile.py` (`BUDGET_EXCLUDE_PART
 | `pricing/price_book_budget.csv` | budget prices (surplus/commercial parts) |
 | `pricing/labor_model_budget.csv` | 20 h welder, 8 h machinist, 10 h assembly, 2 h paint |
 | `thresher_cad/freecad_live_budget/` | 20-part assembly staging + manifest |
-| `exports/budget/MungbeanThresher_BudgetAssembly.step` | 20-part assembly STEP (gitignored artifact) |
+| `exports/budget/MungbeanThresher_BudgetAssembly.step` | 19-part assembly STEP (gitignored artifact) |
 
-**Current budget total: PHP 38,777.65** (subtotal 35,252.41 + 10 % overhead),
+**Current budget total: PHP 36,665.65** (subtotal 33,332.41 + 10 % overhead),
 340.5 kg massed.
 
 ## Scope
-Built: frame, 6 mm deck, drum + spiked shaft, end covers + seals, feed funnel and
-throat grate, exit funnel, aspirator hood, winnowing screen, drive (1 HP motor,
-Ø300 pulley, SPZ belt), basic VFD, belt guard, blower.
+Built: frame (without the cyclone/blower support rails), 6 mm deck, drum + spiked
+shaft, end covers + seals, feed funnel and throat grate, exit funnel, aspirator
+hood, winnowing screen, drive (1 HP motor, Ø300 pulley, SPZ belt), basic VFD and
+belt guard.
 Left out of this profile: transport carriage (`carriage_subframe`, wheels, jack
-stands), the cyclone separator, the shaft-end guard, and the Acme jack hardware.
-The machine is stationary and blocks/stands can hold the frame.
+stands), the cyclone separator, the suction blower, the shaft-end guard, the Acme
+jack hardware and the blower cable. The frame override drops the blower rails
+(`build_frame(include_blower_supports=False)`). The machine is stationary and
+blocks/stands can hold the frame.
 
 ## Where the savings come from
 | Item | Premium | Budget |
@@ -52,7 +55,6 @@ The machine is stationary and blocks/stands can hold the frame.
 | Controls (VFD cabinet) | 29,000 | 4,500 |
 | Motor + drive pulley | 12,500 | 3,950 |
 | Carriage + wheels + jacks | 4,250 + Acme 2,400 + steel | not built |
-| Blower | 5,000 | 1,800 |
 | Bearings | 2,000 | 1,300 |
 | Steel rate | 58/kg | 45/kg (surplus/retail mix) |
 | Labor | 30/8/15/4 h | 20/8/10/2 h |
@@ -61,7 +63,7 @@ The machine is stationary and blocks/stands can hold the frame.
 1. **Phase 0** — cut the core flat patterns (drum shell, covers, deck, walls, chute),
    buy the shaft, bearings, pulleys, belt, motor.
 2. **Phase 1** — frame + drum/shaft + feed + exit + screen.
-3. **Phase 2** — drive + basic VFD + blower.
+3. **Phase 2** — drive + basic VFD (blower deferred).
 4. **Phase 3** — test with a mungbean pod sample: shelling efficiency, kernel damage,
    throughput, feed-grate bridging; record drum speed and moisture.
 
@@ -69,4 +71,5 @@ The machine is stationary and blocks/stands can hold the frame.
 - The PHP 40k ceiling assumes mostly own labor; outsourced shaft turning/welding can
   consume PHP 8-10k alone.
 - Prices are estimates, not quotes; no VAT, delivery or paint is included.
-- The blower is a small unit; aspiration performance is the first thing to check.
+- Without the blower/cyclone the first tests are threshing + gravity screening only;
+  aspiration is added after the core works.
