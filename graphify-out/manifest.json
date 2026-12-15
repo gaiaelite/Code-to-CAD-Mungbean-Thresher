@@ -62,11 +62,10 @@
     "ast_empty": true
   },
   "tests/baseline_geometry.json": {
-    "mtime": 1797124582.9773066,
-    "seen": 1797142399.560703,
-    "ast_hash": "2b8ec87a987368fb18e54670130f46ce",
-    "semantic_hash": "2b8ec87a987368fb18e54670130f46ce",
-    "ast_empty": true
+    "mtime": 1797335891.4538066,
+    "seen": 1797335940.0178404,
+    "ast_hash": "e9951d9a6abb2a6df8c8a7ad7171c408",
+    "semantic_hash": ""
   },
   "tests/check_geometry.py": {
     "mtime": 1797315244.7712133,
@@ -351,9 +350,9 @@
     "semantic_hash": ""
   },
   "tests/baseline_geometry.md": {
-    "mtime": 1797124582.9773066,
-    "seen": 1797164470.6160715,
-    "ast_hash": "67915fab77ed0d859787890741457157",
+    "mtime": 1797335924.4613495,
+    "seen": 1797335940.017971,
+    "ast_hash": "cf134c548b7b5ee06150e919acef39fd",
     "semantic_hash": ""
   },
   "GLOSSARY.md": {
