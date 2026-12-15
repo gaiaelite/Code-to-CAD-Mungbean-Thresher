@@ -33,7 +33,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import config as cfg  # noqa: E402
 from assembly import PART_SPECS  # noqa: E402
-from budget_profile import BUDGET_EXCLUDE_BOM  # noqa: E402
+from budget_profile import BUDGET_EXCLUDE_BOM, BUDGET_MOTOR_KW, BUDGET_PART_TEXT  # noqa: E402
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 GOLDEN = REPO_ROOT / "tests" / "golden_geometry.json"
@@ -112,8 +112,12 @@ def _apply_cost(row, book):
         row["line_cost_php"] = row["qty"] * rate
 
 
-def part_rows(golden_by_key, book):
-    """Fabricated/bought rows for the 25 registry parts, in registry order."""
+def part_rows(golden_by_key, book, text_overrides=None):
+    """Fabricated/bought rows for the 25 registry parts, in registry order.
+
+    text_overrides: optional {key: {"stock": ..., "notes": ...}} for profiles
+    whose wording differs from the premium description."""
+    text_overrides = text_overrides or {}
     angle_area = 2 * cfg.ANGLE_LEG * cfg.ANGLE_THICK - cfg.ANGLE_THICK ** 2  # 475 mm2
     frame_vol = golden_by_key["frame"]["volume_mm3"]
     angle_len_m = frame_vol / angle_area / 1000.0
@@ -194,6 +198,9 @@ def part_rows(golden_by_key, book):
     for spec_entry in PART_SPECS:
         key = spec_entry.key
         material, stock, qty, density, finish, notes = spec[key]
+        override = text_overrides.get(key, {})
+        stock = override.get("stock", stock)
+        notes = override.get("notes", notes)
         vol = golden_by_key[key]["volume_mm3"]
         if density is None:
             unit_mass = None
@@ -218,7 +225,7 @@ def part_rows(golden_by_key, book):
     return rows
 
 
-def fastener_rows(book):
+def fastener_rows(book, budget=False):
     def row(key, item, qty, spec, notes):
         r = {"key": key, "section": "Fasteners", "item": item, "qty": qty, "material": "Steel, zinc-plated",
              "stock_or_spec": spec, "unit_mass_kg": None, "total_mass_kg": None,
@@ -227,16 +234,20 @@ def fastener_rows(book):
         return r
 
     flange_holes = 26  # per 1000x750 joint (cq_helpers.rect_flange_bolt_positions)
-    return [
+    rows = [
         row("fastener_m6", "M6 hex bolt + nut + washer sets", flange_holes * 2 + 8 + 8 + 4 + 14,
             "ISO coarse M6", "Walls-exit 26 + walls-deck 26 + funnel-deck 8 + hood-exit 8 + screen 4 + guards/grate/enclosure 14"),
-        row("fastener_m8", "M8 hex bolt + nut + washer sets", 8 * 2 + 6 + 4,
-            "ISO coarse M8 (Ø9 clearance holes modeled)", "End covers 8x2 + vortex flange 6 + blower-to-rails 4"),
-        row("fastener_m12", "M12 hex bolt + nut + washer sets (+spacer sleeves)", 4,
-            "ISO coarse M12 (Ø13 clearance holes modeled)", "Carriage saddle joints rail-to-frame through angle legs"),
+        row("fastener_m8", "M8 hex bolt + nut + washer sets", 8 * 2 + 6 + (0 if budget else 4),
+            "ISO coarse M8 (Ø9 clearance holes modeled)",
+            "End covers 8x2 + vortex flange 6" + ("" if budget else " + blower-to-rails 4")),
         row("fastener_m14", "M14 hex bolt + nut + washer sets", 4 * 2,
             "ISO coarse M14 (Ø16 holes in UCF210 flanges)", "Flange-bearing mounting through wall + reinforcement plate"),
     ]
+    if not budget:
+        rows.insert(2, row("fastener_m12", "M12 hex bolt + nut + washer sets (+spacer sleeves)", 4,
+                           "ISO coarse M12 (Ø13 clearance holes modeled)",
+                           "Carriage saddle joints rail-to-frame through angle legs"))
+    return rows
 
 
 def cost_summary(rows, assumptions, labor):
@@ -291,14 +302,14 @@ def cost_summary(rows, assumptions, labor):
     return lines, totals
 
 
-def hardware_rows(book, include_shaker=False):
+def hardware_rows(book, include_shaker=False, motor_kw=None):
     """Explicit hardware/electrical lines: keys, Acme rods, power cables.
 
     Cable sizes come from the motor rating at 230 V
     (FLC = P / (V x pf x eff)); re-check when the motor is selected.
     include_shaker adds the budget shaker linkage hardware.
     """
-    motor_kw = cfg.MOTOR_POWER_KW  # inverter-duty drum motor
+    motor_kw = cfg.MOTOR_POWER_KW if motor_kw is None else motor_kw
     flc_a = motor_kw * 1000.0 / (230.0 * 0.85 * 0.85)  # single-phase 230 V
 
     def row(key, item, qty, material, spec, notes):
@@ -384,8 +395,9 @@ def main():
     except Exception:
         commit = "unknown"
 
-    rows = [r for r in part_rows(golden_by_key, book) + fastener_rows(book)
-            + hardware_rows(book, include_shaker=budget)
+    rows = [r for r in part_rows(golden_by_key, book, BUDGET_PART_TEXT if budget else None)
+            + fastener_rows(book, budget=budget)
+            + hardware_rows(book, include_shaker=budget, motor_kw=BUDGET_MOTOR_KW if budget else None)
             if r["key"] not in excluded]  # main electric-motor assembly only
     priced = sum(1 for r in rows if r["line_cost_php"] is not None)
     if priced == 0:
@@ -478,7 +490,7 @@ def main():
     lines.append("")
     fabricated = sum(r["total_mass_kg"] for r in rows
                      if r["section"] == "Fabricated" and r["total_mass_kg"] is not None)
-    lines.append(f"- Fabricated + bought massed items total ≈ **{fabricated:.1f} kg** "
+    lines.append(f"- Fabricated massed items total ≈ **{fabricated:.1f} kg** "
                  "(excludes motor/blower bought-unit masses, marked TBD).")
     lines.append("- Frame angle-bar figure is a volume/section estimate — confirm against "
                  "the frame cut list before batch cutting (add cutting allowance + welds).")
@@ -492,7 +504,7 @@ def main():
     print(f"Wrote {csv_path} ({len(rows)} rows)")
     print(f"Wrote {fab_path} ({len(summary)} lines)")
     print(f"Wrote {md_path}")
-    print(f"Fabricated+bought massed total: {fabricated:.1f} kg")
+    print(f"Fabricated massed total: {fabricated:.1f} kg")
     print(f"TOTAL FABRICATION COST: PHP {totals['total']:,.2f} ({priced}/{len(rows)} rows priced)")
 
 

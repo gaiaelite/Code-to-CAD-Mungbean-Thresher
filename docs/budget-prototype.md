@@ -31,7 +31,7 @@ The shared scope lives in `thresher_cad/budget_profile.py` (`BUDGET_EXCLUDE_PART
 `--prices/--labor/--out-dir/--exclude/--title` flags still override the profile.
 | File | Contents |
 |---|---|
-| `docs/budget/bom.md`, `docs/budget/bom.csv` | 28 rows with unit prices and line costs |
+| `docs/budget/bom.md`, `docs/budget/bom.csv` | 27 rows with unit prices and line costs |
 | `docs/budget/fabrication-cost.csv` | cost summary |
 | `pricing/price_book_budget.csv` | budget prices (surplus/commercial parts) |
 | `pricing/labor_model_budget.csv` | 20 h welder, 8 h machinist, 10 h assembly, 2 h paint |
@@ -40,7 +40,7 @@ The shared scope lives in `thresher_cad/budget_profile.py` (`BUDGET_EXCLUDE_PART
 | `exports/budget/views/{front,top,side,iso}.svg` | Individual views; front/top/side carry dimensions |
 | `exports/budget/MungbeanThresher_Budget_4View_Dimensioned.svg` | Combined dimensioned 4-view sheet |
 
-**Current budget total: PHP 35,420.40** (subtotal 32,200.36 + 10 % overhead),
+**Current budget total: PHP 35,292.80** (subtotal 32,084.36 + 10 % overhead),
 311.5 kg massed.
 
 ## Scope

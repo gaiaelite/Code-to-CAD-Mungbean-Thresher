@@ -12,14 +12,13 @@ Bought,Power cable 3Cx4 mm² + 20 A plug,unit,1,700.00,700.00
 Bought,VFD-to-drum-motor cable 3Cx2.5 mm² shielded + glands,unit,1,280.00,280.00
 Bought,Shaker rod ends + return spring,unit,1,300.00,300.00
 Fasteners,M6 hex bolt + nut + washer sets,set,86,6.00,516.00
-Fasteners,M8 hex bolt + nut + washer sets,set,26,9.00,234.00
-Fasteners,M12 hex bolt + nut + washer sets (+spacer sleeves),set,4,20.00,80.00
+Fasteners,M8 hex bolt + nut + washer sets,set,22,9.00,198.00
 Fasteners,M14 hex bolt + nut + washer sets,set,8,35.00,280.00
 Consumables,10% of fabricated material,,,,1401.85
 Labor,welder,hour,20.00,80.00,1600.00
 Labor,machinist,hour,8.00,80.00,640.00
 Labor,assembly,hour,10.00,60.00,600.00
 Labor,painter,hour,2.00,60.00,120.00
-Subtotal,,,,,32200.36
-Overhead + contingency,10%,,,,3220.04
-TOTAL FABRICATION COST,,,,,35420.40
+Subtotal,,,,,32084.36
+Overhead + contingency,10%,,,,3208.44
+TOTAL FABRICATION COST,,,,,35292.80

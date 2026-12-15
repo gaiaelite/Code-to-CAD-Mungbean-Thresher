@@ -21,6 +21,30 @@ BUDGET_EXCLUDE_PARTS = (
 # Extra BOM-only keys left out (hardware belonging to the omitted parts).
 BUDGET_EXCLUDE_BOM = BUDGET_EXCLUDE_PARTS + ("hw_acme_rod", "hw_cable_blower")
 
+# Budget component tier (the geometry is shared with premium).
+BUDGET_MOTOR_KW = 0.75  # 1 HP budget motor
+
+# BOM text for parts whose budget version differs from the premium description.
+BUDGET_PART_TEXT = {
+    "frame": {
+        "notes": "Welded; budget frame - no cyclone/blower rear structure or rails",
+    },
+    "motor_unit": {
+        "stock": f"1 HP ({BUDGET_MOTOR_KW:.2f} kW) motor + Ø{75:.0f} drive pulley",
+        "notes": "Budget tier; VFD 1800 rpm setpoint -> drum 450 rpm, 35 Hz soft start",
+    },
+    "control_enclosure": {
+        "stock": "Basic VFD + enclosure + E-stop (budget control station)",
+        "notes": "Budget switch box (see controls.build_budget_controls); no local motor disconnect",
+    },
+    "aspirator_hood": {
+        "notes": "Budget hood: no blower duct/collar; closed back with pod-discharge chute",
+    },
+    "winnowing_screen": {
+        "notes": "Budget cam-driven oscillating Ø6 tray; pods retained by length and discharged at the back chute",
+    },
+}
+
 
 def frame_overrides():
     """Budget frame: no cyclone/blower rear structure or blower rails."""

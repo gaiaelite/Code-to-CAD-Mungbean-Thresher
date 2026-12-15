@@ -17,7 +17,7 @@ Material,shaft_end_guard,Mild steel cup + ring,kg,58.00,indicative retail,2026-1
 Material,feed_throat_grate,Mild steel bars,kg,58.00,indicative retail,2026-12-15,
 Bought,shaft_seals,Standard shaft seal 50x68x8,unit,317.07,owner quote,2026-12-15,Standard 50x68x8 seal; end-cover pocket Ø68 x 8 (geometry updated)
 Bought,flange_bearings,UCF210 50 mm flange bearing,unit,1000.00,indicative (commercial UCF210 650-1300 ea),2026-12-15,Standard commercial unit - confirm local quote
-Bought,pulley,1A V-belt pulley 250-300 mm cast iron,unit,1150.00,indicative (off-the-shelf B-section Ø300),2026-12-15,Use 300 mm - a 250 mm pulley gives 540 rpm (outside TB17 window)
+Bought,pulley,SPZ/SPA V-belt pulley 300 mm cast iron,unit,1150.00,indicative (off-the-shelf B-section Ø300),2026-12-15,Use 300 mm - a 250 mm pulley gives 540 rpm (outside TB17 window)
 Bought,motor_unit,Electric motor 3HP 4-pole,unit,12000.00,indicative (Meiho/Mitsubishi range),2026-12-15,VFD 1800 rpm -> drum 450 rpm; Ø28 shaft
 Bought,motor_unit,Drive pulley 75 mm,unit,500.00,indicative,2026-12-15,Bore Ø28 for the motor shaft
 Bought,v_belt,V-belt SPZ 1450,unit,345.00,indicative,2026-12-15,SPZ section fits the Ø75 sheave (min ~63 mm); Totaline SPZ reference was 1035

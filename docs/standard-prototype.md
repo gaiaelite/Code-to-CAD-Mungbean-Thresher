@@ -27,7 +27,7 @@ separate staging is needed. The premium BOM (`docs/bom.*`) and the budget BOM
 | Steel | ₱45/kg | **₱50/kg** | ₱58/kg |
 | Motor / VFD | 1 HP + basic VFD | **1.5 kW inverter-duty + ₱10k cabinet** | 2 HP + ₱29k cabinet |
 | Blower | ₱1,800 | **₱3,000** | ₱5,000 |
-| Total | ₱35,420.40 | **~₱66,000** | ₱100,339.79 |
+| Total | ₱35,292.80 | **₱66,136.41** | ₱100,339.79 |
 
 The ceiling margin (~₱4k) is kept as contingency - owner decision - rather than
 spent on a better blower.

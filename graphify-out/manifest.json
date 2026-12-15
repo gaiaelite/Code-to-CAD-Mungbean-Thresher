@@ -140,9 +140,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797339468.4126246,
-    "seen": 1797339642.8304787,
-    "ast_hash": "a7136dc9c1c43a28d8100bcb19441e93",
+    "mtime": 1797339989.8081176,
+    "seen": 1797340128.2131028,
+    "ast_hash": "b90473d6f014f08f57c6539c49d3173d",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -332,9 +332,9 @@
     "semantic_hash": ""
   },
   "docs/bom.md": {
-    "mtime": 1797339533.4972177,
-    "seen": 1797339642.8305287,
-    "ast_hash": "9fc33643d1d838cf240ad93c94dacf15",
+    "mtime": 1797340010.8882377,
+    "seen": 1797340128.2131824,
+    "ast_hash": "1edf57884a60e6ce54e3ac81834a3f95",
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
@@ -434,21 +434,21 @@
     "semantic_hash": ""
   },
   "docs/budget-prototype.md": {
-    "mtime": 1797337695.436725,
-    "seen": 1797337697.620314,
-    "ast_hash": "f67827f725e1c34439c332f90151a841",
+    "mtime": 1797340093.767166,
+    "seen": 1797340128.2131848,
+    "ast_hash": "0914310083648cff549afbb7ee9a58dc",
     "semantic_hash": ""
   },
   "docs/budget/bom.md": {
-    "mtime": 1797339620.1539125,
-    "seen": 1797339642.8305316,
-    "ast_hash": "1b07ca587e1c5857507bb5c029524e12",
+    "mtime": 1797340065.8623877,
+    "seen": 1797340128.213187,
+    "ast_hash": "4cbc6b65cf399130e48211cbf62b805d",
     "semantic_hash": ""
   },
   "thresher_cad/budget_profile.py": {
-    "mtime": 1797335317.4525769,
-    "seen": 1797335634.5108073,
-    "ast_hash": "6d2214bdb367ef7a70c4309771941760",
+    "mtime": 1797339954.475536,
+    "seen": 1797340128.2130911,
+    "ast_hash": "dcc345a635e2647dc4eb9669a00d40ff",
     "semantic_hash": ""
   },
   "thresher_cad/freecad_live_budget/manifest.json": {
@@ -458,15 +458,15 @@
     "semantic_hash": ""
   },
   "docs/standard-prototype.md": {
-    "mtime": 1797339510.9737897,
-    "seen": 1797339642.830535,
-    "ast_hash": "0407006d7bc0667286e7e7f2ba6b433a",
+    "mtime": 1797340093.754669,
+    "seen": 1797340128.2131927,
+    "ast_hash": "c6c82f0543bbe1319ed4a16cc513bfba",
     "semantic_hash": ""
   },
   "docs/standard/bom.md": {
-    "mtime": 1797339536.1429584,
-    "seen": 1797339642.8305368,
-    "ast_hash": "13eaa6d5a9300acb695d034d75f2ceb2",
+    "mtime": 1797340013.711977,
+    "seen": 1797340128.2131958,
+    "ast_hash": "e096fedf9228839cfa921cc538f708d8",
     "semantic_hash": ""
   }
 }
