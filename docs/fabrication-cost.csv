@@ -12,9 +12,8 @@ Bought,Keystock 14x9x40 (Ø50 shaft),unit,1,60.00,60.00
 Bought,Keystock 8x7x25 (Ø28 motor shaft),unit,1,35.00,35.00
 Bought,Ø20 trapezoidal (Tr20x4) Acme rod + nut,unit,4,600.00,2400.00
 Bought,Power cable 3Cx6 mm² + 30 A plug,unit,1,850.00,850.00
-Bought,Drum-motor cable 3Cx4 mm²,unit,1,260.00,260.00
+Bought,VFD-to-drum-motor cable 3Cx4 mm² shielded + glands,unit,1,370.00,370.00
 Bought,Blower cable 3Cx2.5 mm²,unit,1,160.00,160.00
-Bought,VFD-to-drum-motor cable 3Cx4 mm² (shielded),unit,1,250.00,250.00
 Fasteners,M6 hex bolt + nut + washer sets,set,86,8.00,688.00
 Fasteners,M8 hex bolt + nut + washer sets,set,26,12.00,312.00
 Fasteners,M12 hex bolt + nut + washer sets (+spacer sleeves),set,4,25.00,100.00
@@ -24,6 +23,6 @@ Labor,welder,hour,30.00,80.00,2400.00
 Labor,machinist,hour,8.00,80.00,640.00
 Labor,assembly,hour,15.00,60.00,900.00
 Labor,painter,hour,4.00,60.00,240.00
-Subtotal,,,,,101253.15
-Overhead + contingency,10%,,,,10125.32
-TOTAL FABRICATION COST,,,,,111378.47
+Subtotal,,,,,101113.15
+Overhead + contingency,10%,,,,10111.32
+TOTAL FABRICATION COST,,,,,111224.47

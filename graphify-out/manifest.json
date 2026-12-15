@@ -141,9 +141,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797314867.166772,
-    "seen": 1797315540.3837218,
-    "ast_hash": "4aeea7f624941c26557e82ee35fa24f4",
+    "mtime": 1797317094.7936363,
+    "seen": 1797317141.5612702,
+    "ast_hash": "6f4d34b353a9dc9aac5bfb4a1015627d",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -333,9 +333,9 @@
     "semantic_hash": ""
   },
   "docs/bom.md": {
-    "mtime": 1797316809.7658265,
-    "seen": 1797316861.948919,
-    "ast_hash": "0563a4bc810395c4c3b51b89f2973bd7",
+    "mtime": 1797317108.8657792,
+    "seen": 1797317141.5613215,
+    "ast_hash": "109687826661732712b4ebfc6f14a98b",
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {

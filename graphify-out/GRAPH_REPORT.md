@@ -1,7 +1,7 @@
 # Graph Report - Code-to-CAD-Mungbean-Thresher  (2026-12-15)
 
 ## Corpus Check
-- 42 files · ~45,636 words
+- 42 files · ~45,620 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: .csv 6, (none) 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dbba2e7e`
+- Built from commit: `0d752197`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -49,7 +49,7 @@
 7. `main()` - 11 edges
 8. `rect_flange_bolt_positions()` - 11 edges
 9. `angle_beam()` - 10 edges
-10. `build_carriage()` - 8 edges
+10. `build_bearings()` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `main()` --calls--> `build_parts()`  [INFERRED]
@@ -60,8 +60,8 @@
   tests/check_carriage.py → thresher_cad/assembly.py
 - `main()` --calls--> `build_carriage()`  [INFERRED]
   tests/check_carriage.py → thresher_cad/carriage.py
-- `build_carriage()` --calls--> `angle_beam()`  [EXTRACTED]
-  thresher_cad/carriage.py → thresher_cad/cq_helpers.py
+- `build_surface_top()` --calls--> `rect_bolt_positions()`  [EXTRACTED]
+  thresher_cad/surface_top.py → thresher_cad/cq_helpers.py
 
 ## Import Cycles
 - None detected.

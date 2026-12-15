@@ -44,6 +44,10 @@ STEEL = 7.85e-6      # kg per mm3
 CAST_IRON = 7.20e-6
 RUBBER = 1.20e-6
 
+# Bought items keep a modeled mass but are not "Fabricated" in the BOM listing.
+BOUGHT_KEYS = {"shaft_seals", "flange_bearings", "pulley", "v_belt", "blower",
+               "motor_unit", "trailer_wheels", "control_enclosure"}
+
 
 def belt_pitch_length(cy1, cz1, r1, cy2, cz2, r2):
     """Open-belt pitch length between two pulleys (centres in Y/Z)."""
@@ -194,7 +198,7 @@ def part_rows(golden_by_key, book):
             unit_mass = vol / qty * density
         row = {
             "key": key,
-            "section": "Fabricated" if density is not None and key != "flange_bearings" else "Bought",
+            "section": "Bought" if key in BOUGHT_KEYS else "Fabricated",
             "item": spec_entry.name,
             "qty": qty,
             "material": material,
@@ -307,12 +311,10 @@ def hardware_rows(book):
             "Tr20x4, 400 mm rod + nut per jack", "For the 4 fabricated jack stands"),
         row("hw_cable_input", "Power cable 3Cx6 mm² + 30 A plug", 1, "Flexible copper cable",
             "3C x 6 mm², 5 m + plug", "Control-enclosure supply (both motors + VFD)"),
-        row("hw_cable_drum", "Drum-motor cable 3Cx4 mm²", 1, "Flexible copper cable",
-            "3C x 4 mm², 3 m + glands", f"Drum motor feed, FLC ~{flc_a:.1f} A at 3 HP/230 V"),
+        row("hw_cable_vfd", "VFD-to-drum-motor cable 3Cx4 mm² shielded + glands", 1, "Shielded copper cable",
+            "3C x 4 mm², 3 m + 2 glands", f"Single drum-motor feed from the VFD output, FLC ~{flc_a:.1f} A at 3 HP/230 V"),
         row("hw_cable_blower", "Blower cable 3Cx2.5 mm²", 1, "Flexible copper cable",
             "3C x 2.5 mm², 3 m + glands", "Blower motor feed (1 HP)"),
-        row("hw_cable_vfd", "VFD-to-drum-motor cable 3Cx4 mm² (shielded)", 1, "Shielded copper cable",
-            "3C x 4 mm², 2 m", "Shielded for VFD output"),
     ]
 
 

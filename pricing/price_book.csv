@@ -35,6 +35,5 @@ Hardware,hw_key_drum,Keystock 14x9x40,unit,60.00,indicative,2026-12-15,
 Hardware,hw_key_motor,Keystock 8x7x25,unit,35.00,indicative,2026-12-15,
 Hardware,hw_acme_rod,Tr20x4 Acme rod 400 mm + nut,unit,600.00,indicative,2026-12-15,
 Hardware,hw_cable_input,Power cable 3Cx6 mm2 + plug,unit,850.00,indicative,2026-12-15,
-Hardware,hw_cable_drum,Drum-motor cable 3Cx4 mm2,unit,260.00,indicative,2026-12-15,
 Hardware,hw_cable_blower,Blower cable 3Cx2.5 mm2,unit,160.00,indicative,2026-12-15,
-Hardware,hw_cable_vfd,VFD-to-motor shielded cable 3Cx4 mm2,unit,250.00,indicative,2026-12-15,
+Hardware,hw_cable_vfd,VFD-to-motor shielded cable 3Cx4 mm2 + 2 glands,unit,370.00,indicative,2026-12-15,Glands at enclosure and motor terminal box
