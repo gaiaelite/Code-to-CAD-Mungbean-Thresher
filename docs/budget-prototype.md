@@ -1,4 +1,4 @@
-# Budget prototype (PHP 40k) — build space
+﻿# Budget prototype (PHP 40k) — build space
 
 A low-cost test mule that validates threshing and winnowing before money goes into
 the premium build. The premium prototype is preserved untouched (see below).
@@ -31,7 +31,7 @@ The shared scope lives in `thresher_cad/budget_profile.py` (`BUDGET_EXCLUDE_PART
 `--prices/--labor/--out-dir/--exclude/--title` flags still override the profile.
 | File | Contents |
 |---|---|
-| `docs/budget/bom.md`, `docs/budget/bom.csv` | 27 rows with unit prices and line costs |
+| `docs/budget/bom.md`, `docs/budget/bom.csv` | 29 rows with unit prices and line costs |
 | `docs/budget/fabrication-cost.csv` | cost summary |
 | `pricing/price_book_budget.csv` | budget prices (surplus/commercial parts) |
 | `pricing/labor_model_budget.csv` | 20 h welder, 8 h machinist, 10 h assembly, 2 h paint |
@@ -40,8 +40,8 @@ The shared scope lives in `thresher_cad/budget_profile.py` (`BUDGET_EXCLUDE_PART
 | `exports/budget/views/{front,top,side,iso}.svg` | Individual views; front/top/side carry dimensions |
 | `exports/budget/MungbeanThresher_Budget_4View_Dimensioned.svg` | Combined dimensioned 4-view sheet |
 
-**Current budget total: PHP 35,292.80** (subtotal 32,084.36 + 10 % overhead),
-311.5 kg massed.
+**Current budget total: PHP 35,408.74** (subtotal 32,189.76 + 10 % overhead),
+312.6 kg massed.
 
 ## Scope
 Built: frame (without the cyclone/blower rear structure or blower rails), 6 mm
@@ -61,8 +61,11 @@ machine is stationary and blocks/stands can hold the frame.
 Without the blower/cyclone there is no air separation, so the screen is agitated
 mechanically:
 - **Cam-driven oscillating tray:** a Ø60 cam with an 8 mm eccentric on the left
-  drum-shaft stub drives a push-rod linkage; the Ø6 tray slides 16 mm in slots on
-  the hood rails at 7.5 strokes/s at 450 rpm (slower at the 35 Hz soft start).
+  drum-shaft stub drives a vertical rod into a **rocker arm on a Ø20 shaft in two
+  flanged bushings**, then a push rod to the tray. **Rod ends** at the four joints
+  and a **return spring** keep the follower on the cam. The Ø6 tray slides 16 mm
+  in slots on the hood rails at 7.5 strokes/s at 450 rpm (slower at the 35 Hz soft
+  start).
 - **Pod retention:** the Ø6 deck retains pods by length (pods are 76-90 mm long,
   though only 4.5-5.8 mm across) while beans and chaff fall through. A 12 mm
   grizzly would not retain pods - their cross-section passes - so none is fitted.
@@ -95,5 +98,5 @@ mechanically:
 - Prices are estimates, not quotes; no VAT, delivery or paint is included.
 - Without the blower/cyclone the first tests are threshing + shaken screening only;
   aspiration is added after the core works.
-- The push-rod linkage must be aligned with the cam and tray slot at assembly; the
-  budget CAD is an envelope, not a tolerance drawing.
+- The rocker and push-rod linkage must be aligned with the cam and tray slot at
+  assembly; the budget CAD is an envelope, not a tolerance drawing.

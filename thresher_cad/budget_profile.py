@@ -41,7 +41,7 @@ BUDGET_PART_TEXT = {
         "notes": "Budget hood: no blower duct/collar; closed back with pod-discharge chute",
     },
     "winnowing_screen": {
-        "notes": "Budget cam-driven oscillating Ø6 tray; pods retained by length and discharged at the back chute",
+        "notes": "Budget cam-driven oscillating Ø6 tray (rocker linkage + spring); pods retained by length and discharged at the back chute; Ø6 aperture - confirm with sample before batch cutting",
     },
 }
 

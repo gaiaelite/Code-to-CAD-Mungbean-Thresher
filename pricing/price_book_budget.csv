@@ -26,4 +26,6 @@ Hardware,hw_key_drum,Keystock 14x9x40,unit,50.00,budget estimate,2026-12-15,
 Hardware,hw_key_motor,Keystock 8x7x25,unit,30.00,budget estimate,2026-12-15,
 Hardware,hw_cable_input,Power cable 3Cx4 mm2 + plug,unit,700.00,budget estimate,2026-12-15,
 Hardware,hw_cable_vfd,VFD-to-motor cable 3Cx2.5 mm2 + glands,unit,280.00,budget estimate,2026-12-15,
-Hardware,hw_shaker,Shaker rod ends + return spring,unit,300.00,budget estimate,2026-12-15,2x M10 rod ends + spring for the oscillating screen
+Hardware,hw_rod_ends,M10 rod ends,unit,60.00,budget estimate,2026-12-15,
+Hardware,hw_cam_bearing,Cam-follower bearing Ø22,unit,80.00,budget estimate,2026-12-15,
+Hardware,hw_return_spring,Return spring,unit,30.00,budget estimate,2026-12-15,

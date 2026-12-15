@@ -153,7 +153,7 @@ _Canonical part_: `AspiratorHood_Z450_to_600`
 _Public wording_: The chamber where airflow blows the husks off the falling beans.
 
 **Winnowing Screen**:
-The static inclined framed panel inside the **Aspirator Hood** that beans land on while **Pneumatic Husk Separation** airflow carries husks away.
+The inclined framed Ø6 panel inside the **Aspirator Hood** that beans and pods land on. The main build keeps it static while **Pneumatic Husk Separation** airflow carries husks away; the budget build (no blower) rides it on an oscillating tray driven by a cam from the **Spiked Shaft**, with a rocker linkage and return spring.
 _Canonical part_: `WinnowingScreen_500x200`
 _Public wording_: The screen the beans land on while the husks are blown away.
 _Avoid_: Screen mesh, mesh sheet (those name only its infill)

@@ -334,8 +334,12 @@ def hardware_rows(book, include_shaker=False, motor_kw=None):
             "3C x 1.5 mm², 3 m + glands", "Blower motor feed (1 HP)"),
     ]
     if include_shaker:
-        rows.append(row("hw_shaker", "Shaker rod ends + return spring", 1, "Steel rod ends",
-                        "2x M10 rod ends + spring", "Cam-driven oscillating screen linkage (budget)"))
+        rows.append(row("hw_rod_ends", "M10 rod ends", 4, "Steel rod ends",
+                        "M10, 4 pcs", "Rocker and push-rod joints (budget shaker)"))
+        rows.append(row("hw_cam_bearing", "Cam-follower bearing", 1, "Sealed roller bearing",
+                        "Ø22 roller", "Cam pin follower (budget shaker)"))
+        rows.append(row("hw_return_spring", "Return spring", 1, "Spring steel",
+                        "Ø20 OD compression spring", "Holds the follower against the cam (budget shaker)"))
     return rows
 
 

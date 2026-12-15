@@ -1,5 +1,5 @@
 category,item,basis,qty,unit_price_php,amount_php
-Fabricated material,Mild steel,kg,311.52,45.00,14018.51
+Fabricated material,Mild steel,kg,312.64,45.00,14068.87
 Bought,RotaryShaftSeals_50x68x8_2x,unit,2,150.00,300.00
 Bought,FlangeBearings_UCF210_2x,unit,2,650.00,1300.00
 Bought,Pulley_300mmOD_Outside,unit,1,1000.00,1000.00
@@ -10,15 +10,17 @@ Bought,Keystock 14x9x40 (Ø50 shaft),unit,1,50.00,50.00
 Bought,Keystock 8x7x25 (Ø28 motor shaft),unit,1,30.00,30.00
 Bought,Power cable 3Cx4 mm² + 20 A plug,unit,1,700.00,700.00
 Bought,VFD-to-drum-motor cable 3Cx2.5 mm² shielded + glands,unit,1,280.00,280.00
-Bought,Shaker rod ends + return spring,unit,1,300.00,300.00
+Bought,M10 rod ends,unit,4,60.00,240.00
+Bought,Cam-follower bearing,unit,1,80.00,80.00
+Bought,Return spring,unit,1,30.00,30.00
 Fasteners,M6 hex bolt + nut + washer sets,set,86,6.00,516.00
 Fasteners,M8 hex bolt + nut + washer sets,set,22,9.00,198.00
 Fasteners,M14 hex bolt + nut + washer sets,set,8,35.00,280.00
-Consumables,10% of fabricated material,,,,1401.85
+Consumables,10% of fabricated material,,,,1406.89
 Labor,welder,hour,20.00,80.00,1600.00
 Labor,machinist,hour,8.00,80.00,640.00
 Labor,assembly,hour,10.00,60.00,600.00
 Labor,painter,hour,2.00,60.00,120.00
-Subtotal,,,,,32084.36
-Overhead + contingency,10%,,,,3208.44
-TOTAL FABRICATION COST,,,,,35292.80
+Subtotal,,,,,32189.76
+Overhead + contingency,10%,,,,3218.98
+TOTAL FABRICATION COST,,,,,35408.74

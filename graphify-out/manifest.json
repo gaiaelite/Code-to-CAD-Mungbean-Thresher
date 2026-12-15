@@ -140,9 +140,9 @@
     "semantic_hash": "66ffebd75b41feaf33c74f0300c967f8"
   },
   "thresher_cad/export_bom.py": {
-    "mtime": 1797339989.8081176,
-    "seen": 1797340128.2131028,
-    "ast_hash": "b90473d6f014f08f57c6539c49d3173d",
+    "mtime": 1797340665.496133,
+    "seen": 1797340954.6614764,
+    "ast_hash": "2c2402bf6c498c058a6e348f7dfe4866",
     "semantic_hash": ""
   },
   "thresher_cad/export_cutaway_3d.py": {
@@ -218,9 +218,9 @@
     "semantic_hash": "221114d63e063ee145f605673e2821e8"
   },
   "thresher_cad/winnowing_screen.py": {
-    "mtime": 1797335258.160677,
-    "seen": 1797335634.5108616,
-    "ast_hash": "27381597b48a41c7bdfb1270b522852a",
+    "mtime": 1797340630.3013334,
+    "seen": 1797340954.6614983,
+    "ast_hash": "b3fc551827b2c7fb4f8ef657bf2e5722",
     "semantic_hash": ""
   },
   ".agents/skills/codebase-design/DEEPENING.md": {
@@ -356,9 +356,9 @@
     "semantic_hash": ""
   },
   "GLOSSARY.md": {
-    "mtime": 1797326669.064366,
-    "seen": 1797326696.7309408,
-    "ast_hash": "35fdc1de0b148a447469d8ff4d84fb48",
+    "mtime": 1797340665.5126271,
+    "seen": 1797340954.6615222,
+    "ast_hash": "e6ab677877a3e7c2cc1a1517b6ccaf91",
     "semantic_hash": ""
   },
   "tests/check_carriage.py": {
@@ -434,33 +434,33 @@
     "semantic_hash": ""
   },
   "docs/budget-prototype.md": {
-    "mtime": 1797340093.767166,
-    "seen": 1797340128.2131848,
-    "ast_hash": "0914310083648cff549afbb7ee9a58dc",
+    "mtime": 1797340929.9090288,
+    "seen": 1797340954.661529,
+    "ast_hash": "25c63d640eb3f9b18be6fde5a67140b5",
     "semantic_hash": ""
   },
   "docs/budget/bom.md": {
-    "mtime": 1797340065.8623877,
-    "seen": 1797340128.213187,
-    "ast_hash": "4cbc6b65cf399130e48211cbf62b805d",
+    "mtime": 1797340896.5120387,
+    "seen": 1797340954.6615303,
+    "ast_hash": "57e6fa0d9abbbd0427332d05c8f387ab",
     "semantic_hash": ""
   },
   "thresher_cad/budget_profile.py": {
-    "mtime": 1797339954.475536,
-    "seen": 1797340128.2130911,
-    "ast_hash": "dcc345a635e2647dc4eb9669a00d40ff",
+    "mtime": 1797340665.4971337,
+    "seen": 1797340954.6614647,
+    "ast_hash": "8bf16982896e4521e56cbfe20e1d78d9",
     "semantic_hash": ""
   },
   "thresher_cad/freecad_live_budget/manifest.json": {
-    "mtime": 1797335514.2380605,
-    "seen": 1797335634.5108426,
+    "mtime": 1797340763.7149732,
+    "seen": 1797340954.6614869,
     "ast_hash": "fa3e9eff86d6998e97125ae26d7b3eed",
     "semantic_hash": ""
   },
   "docs/standard-prototype.md": {
-    "mtime": 1797340093.754669,
-    "seen": 1797340128.2131927,
-    "ast_hash": "c6c82f0543bbe1319ed4a16cc513bfba",
+    "mtime": 1797340929.912534,
+    "seen": 1797340954.661533,
+    "ast_hash": "bfe4c0bd7bb611bc6cb74ba3d00ab58b",
     "semantic_hash": ""
   },
   "docs/standard/bom.md": {

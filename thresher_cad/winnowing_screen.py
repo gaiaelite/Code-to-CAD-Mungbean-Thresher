@@ -135,28 +135,52 @@ def build_budget_winnowing_screen() -> cq.Shape:
         (cfg.L / 2.0, cfg.W / 2.0, center_z)
     )
 
-    # Cam-driven push rod: cam on the left shaft stub -> vertical rod -> elbow
-    # -> horizontal rod to the tray's left tab.
+    # --- Linkage: cam -> follower -> vertical rod -> rocker -> push rod -> tray
+    solids = [tray.val()]
     cam_x = -90.0
     shaft_y, shaft_z = cfg.W / 2.0, cfg.CYL_CENTER_Z
     pin_y = shaft_y + 8.0
-    elbow_z = 560.0
-    rod_x = cam_x + 15.0
+    arm_x = -75.0
+    rocker_z = 560.0
+    arm_top, arm_bot = 620.0, 500.0
     tab_x = cfg.L / 2.0 - (panel_w / 2.0 - frame_w / 2.0)
+    tab_r = cfg.L / 2.0 + (panel_w / 2.0 - frame_w / 2.0)
 
-    solids = [tray.val()]
-    # Cam disc (Ø60 x 10) + eccentric pin (Ø16)
+    # Cam disc (Ø60 x 10) + eccentric pin (Ø16) + follower roller (Ø22 x 12)
     solids.append(cq.Workplane("YZ").circle(30.0).extrude(10.0).translate((cam_x - 5.0, shaft_y, shaft_z)).val())
     solids.append(_rod((cam_x + 5.0, pin_y, shaft_z), (cam_x + 25.0, pin_y, shaft_z), 8.0))
-    # Vertical rod down to the elbow, then horizontal push rod to the tray
-    solids.append(_rod((rod_x, pin_y, shaft_z - 10.0), (rod_x, pin_y, elbow_z), 5.0))
-    solids.append(_rod((rod_x, pin_y, elbow_z), (tab_x, cfg.W / 2.0, center_z), 5.0))
-    # Guide block tied to the left frame post, with a clearance hole for the rod
-    guide = cq.Workplane("XY").box(75.0, 30.0, 30.0).translate((-37.5, pin_y, elbow_z))
-    guide = guide.cut(
-        cq.Workplane("YZ").circle(7.0).extrude(78.0).translate((-76.0, pin_y, elbow_z))
+    solids.append(_rod((cam_x + 18.0, pin_y, shaft_z), (cam_x + 30.0, pin_y, shaft_z), 11.0))
+    # Vertical rod (cam follower to rocker top) and push rod (rocker bottom to tray)
+    solids.append(_rod((arm_x, pin_y, shaft_z - 20.0), (arm_x, pin_y, arm_top), 5.0))
+    solids.append(_rod((arm_x, pin_y, arm_bot), (tab_x, cfg.W / 2.0, center_z), 5.0))
+    # Rocker arm plate pivoting at Z=rocker_z
+    solids.append(
+        cq.Workplane("XY")
+        .box(10.0, 25.0, arm_top - arm_bot)
+        .translate((arm_x, pin_y, (arm_top + arm_bot) / 2.0))
+        .val()
     )
-    solids.append(guide.val())
+    # Rocker shaft Ø20 x 80 in a bracket with two flanged bushings
+    solids.append(_rod((-80.0, pin_y, rocker_z), (0.0, pin_y, rocker_z), 10.0))
+    bracket = cq.Workplane("XY").box(80.0, 40.0, 40.0).translate((-30.0, pin_y, rocker_z))
+    for bx in (-60.0, -10.0):
+        bracket = bracket.cut(
+            cq.Workplane("YZ").circle(15.5).extrude(20.0).translate((bx, pin_y, rocker_z))
+        )
+    solids.append(bracket.val())
+    for bx in (-60.0, -10.0):
+        solids.append(_rod((bx, pin_y, rocker_z), (bx + 16.0, pin_y, rocker_z), 15.0))
+    # Rod ends at the four joints
+    for px in ((cam_x + 24.0, pin_y, shaft_z), (arm_x, pin_y, arm_top),
+               (arm_x, pin_y, arm_bot), (tab_x, cfg.W / 2.0, center_z)):
+        solids.append(cq.Workplane("XY").sphere(11.0).translate(px).val())
+    # Return spring holding the follower against the cam (helix)
+    helix = cq.Wire.makeHelix(pitch=8.0, height=44.0, radius=9.0)
+    spring = (
+        cq.Workplane("XZ").center(9.0, 0.0).circle(1.2)
+        .sweep(cq.Workplane(obj=helix))
+    )
+    solids.append(spring.translate((tab_r, cfg.W / 2.0, 500.0)).val())
 
     return cq.Compound.makeCompound(solids)
 
