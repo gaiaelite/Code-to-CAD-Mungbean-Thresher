@@ -67,6 +67,33 @@ def build_controls():
     return cq.Compound.makeCompound(solids)
 
 
+def build_budget_controls():
+    """Simplified budget control station: small switch box, rotary switch,
+    E-stop, one gland - no separate local motor disconnect."""
+    solids = []
+    cx, cy, cz = cfg.CONTROL_ENC_CX, cfg.CONTROL_ENC_CY, cfg.CONTROL_ENC_CZ
+    w, d, h = 250.0, 150.0, 300.0
+    hw, hd, hh = w / 2.0, d / 2.0, h / 2.0
+    x0, x1, yb, yf, z0, z1 = cx - hw, cx + hw, cy - hd, cy + hd, cz - hh, cz + hh
+
+    # Mounting straps from the enclosure back to the front frame face Y=0
+    for sx in (cx - 90.0, cx + 90.0):
+        solids.append(_box(sx - 15.0, sx + 15.0, yf, 0.0, cz - 90.0, cz - 60.0))
+    # Body + proud door (front, -Y)
+    solids.append(_box(x0, x1, yb, yf, z0, z1))
+    solids.append(_box(x0 - 5.0, x1 + 5.0, yb - 8.0, yb, z0 - 5.0, z1 + 5.0))
+    # One rotary switch (boss + handle) on the door
+    solids.append(_cyl_y(22.5, yb - 33.0, yb - 8.0, cx + 50.0, cz))
+    solids.append(_box(cx + 20.0, cx + 80.0, yb - 45.0, yb - 33.0, cz - 10.0, cz + 10.0))
+    # E-stop (stem + mushroom)
+    solids.append(_cyl_y(17.0, yb - 26.0, yb - 8.0, cx - 60.0, cz + 60.0))
+    solids.append(_cyl_y(27.0, yb - 36.0, yb - 26.0, cx - 60.0, cz + 60.0))
+    # Single cable gland out the bottom
+    solids.append(_cyl_z(11.0, z0 - 30.0, z0, cx, cy))
+
+    return cq.Compound.makeCompound(solids)
+
+
 if __name__ == "__main__":
     from ocp_vscode import show, Camera
 

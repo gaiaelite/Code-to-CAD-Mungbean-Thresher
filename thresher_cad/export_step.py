@@ -38,7 +38,7 @@ def export_all_step():
 
 def export_budget_step():
     """Budget-profile assembly STEP only (no per-part files, no premium overwrite)."""
-    from budget_profile import BUDGET_EXCLUDE_PARTS, frame_overrides
+    from budget_profile import BUDGET_EXCLUDE_PARTS, control_overrides, frame_overrides
     from main_assembly import _to_rgb_float, build_entries
 
     start_time = time.time()
@@ -47,7 +47,8 @@ def export_budget_step():
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     print("Building budget assembly (PHP 40k profile)...")
-    entries = build_entries(exclude=BUDGET_EXCLUDE_PARTS, overrides=frame_overrides())
+    entries = build_entries(exclude=BUDGET_EXCLUDE_PARTS,
+                            overrides={**frame_overrides(), **control_overrides()})
     assy = cq.Assembly(name="MungbeanThresher_BudgetAssembly")
     for shape, name, color in entries:
         assy.add(shape, name=name, color=cq.Color(*_to_rgb_float(color)))

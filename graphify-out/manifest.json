@@ -165,9 +165,9 @@
     "semantic_hash": "1148ff66e7a44aa6adcedcf29fa62b61"
   },
   "thresher_cad/export_step.py": {
-    "mtime": 1797333372.3264606,
-    "seen": 1797333569.2956445,
-    "ast_hash": "083e0e1bb013ed3f804509e0f2805fdd",
+    "mtime": 1797334354.3590333,
+    "seen": 1797334488.560519,
+    "ast_hash": "8eb1b3f683150ff396cb4fdce6e6bd83",
     "semantic_hash": ""
   },
   "thresher_cad/external_walls.py": {
@@ -189,9 +189,9 @@
     "semantic_hash": "020c1f20f29025c41ca249e443932e23"
   },
   "thresher_cad/main_assembly.py": {
-    "mtime": 1797333372.291602,
-    "seen": 1797333569.2956562,
-    "ast_hash": "993d2d8555d8ce7886d7c868c57e6e3f",
+    "mtime": 1797334354.3365574,
+    "seen": 1797334488.560528,
+    "ast_hash": "8b7e2662fe54b78a9f6a994198794fdc",
     "semantic_hash": ""
   },
   "thresher_cad/motor_mount.py": {
@@ -369,9 +369,9 @@
     "semantic_hash": ""
   },
   "thresher_cad/controls.py": {
-    "mtime": 1797299290.5151322,
-    "seen": 1797301066.7250278,
-    "ast_hash": "5bce9a8924a58105cf096d38b47a38ea",
+    "mtime": 1797334354.3355587,
+    "seen": 1797334488.5605052,
+    "ast_hash": "9a3ae09e3436131444540fb5277f5192",
     "semantic_hash": ""
   },
   "thresher_cad/guards.py": {
@@ -435,9 +435,9 @@
     "semantic_hash": ""
   },
   "docs/budget-prototype.md": {
-    "mtime": 1797334071.3860474,
-    "seen": 1797334073.314886,
-    "ast_hash": "d75989c89b4da77053a7c57f3b4ee43b",
+    "mtime": 1797334486.3685713,
+    "seen": 1797334488.5605652,
+    "ast_hash": "2bda088b897c8eb9570bba0a8e8b9b24",
     "semantic_hash": ""
   },
   "docs/budget/bom.md": {
@@ -447,14 +447,14 @@
     "semantic_hash": ""
   },
   "thresher_cad/budget_profile.py": {
-    "mtime": 1797333947.2783897,
-    "seen": 1797334073.3148203,
-    "ast_hash": "aceb207b31d51068157325db9eb35439",
+    "mtime": 1797334354.3355587,
+    "seen": 1797334488.560498,
+    "ast_hash": "6b27eec95e71ba32d7c8e40555571148",
     "semantic_hash": ""
   },
   "thresher_cad/freecad_live_budget/manifest.json": {
-    "mtime": 1797333995.6421697,
-    "seen": 1797334073.3148434,
+    "mtime": 1797334408.2294164,
+    "seen": 1797334488.5605237,
     "ast_hash": "fa3e9eff86d6998e97125ae26d7b3eed",
     "semantic_hash": ""
   }

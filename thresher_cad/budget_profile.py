@@ -35,3 +35,11 @@ def budget_volume_overrides():
     from frame import build_frame
 
     return {"frame": build_frame(include_blower_supports=False, include_rear_supports=False).Volume()}
+
+
+def control_overrides():
+    """Budget control station: small switch box + rotary switch + E-stop, no
+    local motor disconnect (see controls.build_budget_controls)."""
+    from controls import build_budget_controls
+
+    return {"control_enclosure": build_budget_controls()}

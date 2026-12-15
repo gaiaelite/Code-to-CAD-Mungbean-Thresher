@@ -42,7 +42,8 @@ The shared scope lives in `thresher_cad/budget_profile.py` (`BUDGET_EXCLUDE_PART
 Built: frame (without the cyclone/blower rear structure), 6 mm deck, drum + spiked
 shaft, end covers + seals, feed funnel and throat grate, exit funnel, aspirator
 hood, winnowing screen, drive (1 HP motor, Ø300 pulley, SPZ belt), basic VFD and
-belt guard.
+belt guard. The budget control station is a small switch box with one rotary
+switch, an E-stop and a single gland - no separate local motor disconnect.
 Left out of this profile: transport carriage (`carriage_subframe`, wheels, jack
 stands), the cyclone separator, the suction blower, the shaft-end guard, the Acme
 jack hardware and the blower cable. The frame override drops the blower rails
