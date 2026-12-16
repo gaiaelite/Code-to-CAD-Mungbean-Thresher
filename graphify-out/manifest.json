@@ -314,9 +314,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797344454.6561,
-    "seen": 1797344471.8335726,
-    "ast_hash": "dfbe8d0eb98ad8cf0550d9942a4ae7ef",
+    "mtime": 1797465236.0392723,
+    "seen": 1797465254.1441128,
+    "ast_hash": "00a85b8a78d4b865f03838453c52b0a6",
     "semantic_hash": ""
   },
   "docs/archive/README.md": {
@@ -473,6 +473,12 @@
     "mtime": 1797344987.483651,
     "seen": 1797344989.3801143,
     "ast_hash": "2b2ff0525deafb444d22a63e73122013",
+    "semantic_hash": ""
+  },
+  "thresher_cad/registration.py": {
+    "mtime": 1797465198.4022293,
+    "seen": 1797465254.1439407,
+    "ast_hash": "ae44c8c15f055c88b680fdb61a767026",
     "semantic_hash": ""
   }
 }

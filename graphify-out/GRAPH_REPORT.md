@@ -1,17 +1,17 @@
-# Graph Report - Code-to-CAD-Mungbean-Thresher  (2026-12-15)
+# Graph Report - Code-to-CAD-Mungbean-Thresher  (2026-12-17)
 
 ## Corpus Check
-- 44 files · ~54,348 words
+- 45 files · ~56,567 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 17 file(s) not represented in the graph (top: .csv 14, (none) 3)
+- Unclassified: 18 file(s) not represented in the graph (top: .csv 14, (none) 3, .jsonl 1)
 
 ## Summary
-- 319 nodes · 724 edges · 19 communities (17 shown, 2 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.74)
+- 339 nodes · 763 edges · 19 communities (17 shown, 2 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.74)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `14dbc445`
+- Built from commit: `92b64844`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -78,12 +78,12 @@ Cohesion: 0.09
 Nodes (22): name, on, pull_request, push, workflow_dispatch, permissions, contents, branches (+14 more)
 
 ### Community 3 - "export_dxf.py"
-Cohesion: 0.14
-Nodes (26): exit_chute_offsets(), rect_bolt_positions(), rect_flange_bolt_positions(), screen_mesh_holes(), to_shape(), to_shapes(), build_exit_funnel(), _circle() (+18 more)
+Cohesion: 0.25
+Nodes (19): screen_mesh_holes(), _circle(), export_all_dxf(), export_baffle_dxf(), export_chute_panels_dxf(), export_cover_dxf(), export_deck_dxf(), export_drum_shell_dxf() (+11 more)
 
 ### Community 4 - "check_geometry.py"
-Cohesion: 0.13
-Nodes (12): approx(), git_head(), interface_checks(), main(), r3(), shape_record(), static_config_checks(), git_head() (+4 more)
+Cohesion: 0.08
+Nodes (20): approx(), git_head(), interface_checks(), main(), r3(), shape_record(), static_config_checks(), git_head() (+12 more)
 
 ### Community 5 - "with"
 Cohesion: 0.11
@@ -126,8 +126,8 @@ Cohesion: 0.50
 Nodes (3): interface, display_name, short_description
 
 ### Community 15 - "assembly.py"
-Cohesion: 0.08
-Nodes (20): build_aspirator_hood(), build_budget_aspirator_hood(), PartSpec, _annulus_x(), build_bearings(), _cylinder_x(), angle_beam(), build_cyclone_blower() (+12 more)
+Cohesion: 0.06
+Nodes (27): build_aspirator_hood(), build_budget_aspirator_hood(), PartSpec, _annulus_x(), build_bearings(), _cylinder_x(), angle_beam(), exit_chute_offsets() (+19 more)
 
 ### Community 18 - "render_views.py"
 Cohesion: 0.16
@@ -140,16 +140,14 @@ Nodes (9): _annotate(), _calibrate(), _dim(), _dimensions(), add(), generate_pre
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `jobs` connect `with` to `cadquery`?**
-  _High betweenness centrality (0.090) - this node is a cross-community bridge._
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **Should `export_bom.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.06901960784313725 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07358156028368794 - nodes in this community are weakly interconnected._
 - **Should `cadquery` be split into smaller, more focused modules?**
   _Cohesion score 0.09206349206349207 - nodes in this community are weakly interconnected._
-- **Should `export_dxf.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.13588850174216027 - nodes in this community are weakly interconnected._
 - **Should `check_geometry.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.13105413105413105 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07535460992907801 - nodes in this community are weakly interconnected._
 - **Should `with` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Should `assembly.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.07832080200501253 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06456140350877193 - nodes in this community are weakly interconnected._
