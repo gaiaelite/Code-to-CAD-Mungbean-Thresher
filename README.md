@@ -25,6 +25,69 @@ The same machine is developed in three build levels so field findings drive the 
 > It depends on trust and relationship building that cannot be coded - the numbers in
 > this repository only prepare that human-to-human conversation.
 
+## Machine Build Registration
+Record each deployed machine with its owner / operator configuration so that
+willingness-to-pay (WTP) data can be linked to specific build profiles
+(budget / standard / premium).  The registry is a JSONL file
+(`docs/registrations.jsonl`) — one line per build, easy to append, stream, or
+back up.
+
+**CLI registration** (project venv):
+
+```powershell
+# Standard-profile example
+.venv\Scripts\python.exe -m thresher_cad.registration ^
+    --profile standard ^
+    --serial THR-2026-001 ^
+    --operator "Juan dela Cruz" ^
+    --purchase-date "2026-06-15" ^
+    --requested-by "Ramon Mercado" ^
+    --farm-location "Brgy. Sto. Nino, Nueva Ecija" ^
+    --ha-planted 2.5 ^
+    --pods-requested 500 ^
+    --output-weight-kg 425 ^
+    --payment-type cash
+```
+
+**Python API**:
+
+```python
+from thresher_cad.registration import register_build, list_registrations
+
+register_build(
+    build_profile="standard",
+    serial_number="THR-2026-001",
+    purchase_date="2026-06-15",
+    operator_name="Juan dela Cruz",
+    requested_by="Ramon Mercado",
+    farm_location="Brgy. Sto. Nino, Nueva Ecija",
+    ha_planted=2.5,
+    pods_requested=500,
+    output_weight_kg=425,
+    payment_type="cash",
+)
+
+for r in list_registrations(build_profile="standard"):
+    print(r)
+```
+
+**Collected data per record**
+
+| Field | Description |
+|---|---|
+| `build_profile` | ``budget`` / ``standard`` / ``premium`` |
+| `serial_number` | Machine serial number |
+| `purchase_date` | ISO date ``YYYY-MM-DD`` |
+| `operator_name` | Name of the operator who uses the machine |
+| `requested_by` | Who asked for the operator to use the machine |
+| `farm_location` | Free‑text farm / location (e.g. ``Brgy. XXX, Province YY``) |
+| `ha_planted` | Hectares of mung bean planted |
+| `pods_requested` | Estimated mungbean pods to thresh in the batch |
+| `output_weight_kg` | Expected cleaned mungbean output weight (kg) |
+| `payment_type` | ``cash`` or ``percentage`` |
+
+**Generated file**: `docs/registrations.jsonl` (JSON lines, one record per build).
+
 ## Project Structure
 ```text
 Code-to-CAD-Mungbean-Thresher/
