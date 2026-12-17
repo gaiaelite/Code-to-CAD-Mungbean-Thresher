@@ -1,7 +1,7 @@
 # Graph Report - Code-to-CAD-Mungbean-Thresher  (2026-12-17)
 
 ## Corpus Check
-- 45 files · ~56,567 words
+- 45 files · ~57,210 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: .csv 14, (none) 3, .jsonl 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `92b64844`
+- Built from commit: `b1bfe61b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,8 +40,8 @@
 1. `main()` - 15 edges
 2. `_new_doc()` - 15 edges
 3. `export_all_dxf()` - 14 edges
-4. `build_parts()` - 13 edges
-5. `rect_bolt_positions()` - 13 edges
+4. `rect_bolt_positions()` - 13 edges
+5. `build_parts()` - 13 edges
 6. `main()` - 13 edges
 7. `assembly_entries()` - 12 edges
 8. `assembly_overrides()` - 11 edges

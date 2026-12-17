@@ -64,7 +64,7 @@ DEFAULT_REGISTRATION: Dict[str, Any] = {
     "farm_location": "",  # free-text location
     "ha_planted": 0.0,
     "pods_requested": 0,  # number of mungbean pods
-    "output_weight_kg": 0.0,
+    "output_weight_kg": 0.0,  # Actual weight of cleaned mungbean output from threshing process (kg)
     "payment_type": "cash",  # cash | percentage
     "payment_amount_php": None,  # cash payment amount (PHP); None if percentage
     "payment_percentage": None,  # % of output bean harvest; None if cash
@@ -154,7 +154,7 @@ def register_build(
     pods_requested:
         Estimated number of mungbean pods to be threshed in the batch.
     output_weight_kg:
-        Expected weight of cleaned mungbean output from this batch (kg).
+        Actual weight of cleaned mungbean output from the threshing process (kg); the real by-product of the threshing flow, not a planning estimate.
     payment_type:
         ``"cash"`` or ``"percentage"`` — how the farmer pays for the threshing service.
     payment_percentage:

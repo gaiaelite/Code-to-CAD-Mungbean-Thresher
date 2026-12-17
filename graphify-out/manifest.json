@@ -314,9 +314,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797465236.0392723,
-    "seen": 1797465254.1441128,
-    "ast_hash": "00a85b8a78d4b865f03838453c52b0a6",
+    "mtime": 1797469635.4793985,
+    "seen": 1797469695.0917864,
+    "ast_hash": "6758639637bc3a0d29ff2a204d87344c",
     "semantic_hash": ""
   },
   "docs/archive/README.md": {
@@ -356,9 +356,9 @@
     "semantic_hash": ""
   },
   "GLOSSARY.md": {
-    "mtime": 1797344454.6354923,
-    "seen": 1797344471.8335705,
-    "ast_hash": "542d28bc3a363fb385ae1fe07b4f80f0",
+    "mtime": 1797469617.096417,
+    "seen": 1797469695.0917838,
+    "ast_hash": "e1cc9e4abcbaf9f4502403de4c7ed37e",
     "semantic_hash": ""
   },
   "tests/check_carriage.py": {
@@ -476,9 +476,9 @@
     "semantic_hash": ""
   },
   "thresher_cad/registration.py": {
-    "mtime": 1797465198.4022293,
-    "seen": 1797465254.1439407,
-    "ast_hash": "ae44c8c15f055c88b680fdb61a767026",
+    "mtime": 1797469559.7433102,
+    "seen": 1797469695.0917144,
+    "ast_hash": "49d766aeacdf9f75be9b38bc3b245d51",
     "semantic_hash": ""
   }
 }
