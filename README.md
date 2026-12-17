@@ -85,6 +85,12 @@ for r in list_registrations(build_profile="standard"):
 | `pods_requested` | Estimated mungbean pods to thresh in the batch |
 | `output_weight_kg` | Expected cleaned mungbean output weight (kg) |
 | `payment_type` | ``cash`` or ``percentage`` |
+| `payment_amount_php` | Cash payment amount in PHP (computed or provided); ``null`` if percentage |
+| `payment_percentage` | Percentage of output beans the farmer pays (``null`` if cash) |
+| `paid_output_kg` | Weight of cleaned beans the farmer pays with (computed: ``output_weight_kg × percentage / 100``) |
+| `paid_pods` | Number of pods the farmer pays with (computed: ``floor(pods_requested × percentage / 100)``) |
+
+**Payment computation**: When ``payment_type="percentage"``, the system computes ``paid_output_kg = output_weight_kg × percentage / 100`` (e.g. 50 kg × 5% = 2.5 kg). The cash equivalent is ``paid_output_kg × price_per_kg_php`` (e.g. 2.5 kg × ₱60 = ₱150). Both ``DEFAULT_PAYMENT_PERCENTAGE`` (5%) and ``PRICE_PER_KG_PHP`` (₱60) are developer-configurable constants in ``thresher_cad/registration.py``. When ``payment_type="cash"``, ``payment_amount_php`` is the amount the farmer pays (computed from weight × default percentage × price, or provided explicitly), and ``payment_percentage``, ``paid_output_kg``, and ``paid_pods`` are ``null``.
 
 **Generated file**: `docs/registrations.jsonl` (JSON lines, one record per build).
 

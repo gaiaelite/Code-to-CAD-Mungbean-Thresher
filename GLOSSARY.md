@@ -278,6 +278,23 @@ _Public wording_: What a buyer is really willing to spend.
 A lease-to-own arrangement paid as a share of the harvest (10-12 %) instead of cash, or institutional credit through Landbank / ACEF.
 _Public wording_: Paying for the machine out of the crop it helps harvest.
 
+### Payment Configuration
+
+**Default Payment Percentage**:
+The fixed percentage (currently 5%) used to compute payments when the farmer chooses ``payment_type="percentage"``. Configured in ``thresher_cad/registration.py`` via the ``DEFAULT_PAYMENT_PERCENTAGE`` constant (change to 8, 10, etc. to adjust the default for all new registrations).
+
+**Price per Kilogram (PHP)**:
+The reference price (currently ₱60) per kilogram of cleaned mungbean used to compute cash payments from output weight and percentage. Configured via the ``PRICE_PER_KG_PHP`` constant in ``thresher_cad/registration.py``.
+
+**Paid Output (kg)**:
+The weight of cleaned mungbean the farmer pays with, computed as ``output_weight_kg × payment_percentage / 100`` (e.g. 50 kg × 5% = 2.5 kg). Stored in registrations as ``paid_output_kg``.
+
+**Cash Payment (PHP)**:
+The fixed amount the farmer pays in Philippine pesos, computed as ``paid_output_kg × price_per_kg_php`` (e.g. 2.5 kg × ₱60 = ₱150). Stored in registrations as ``payment_amount_php``.
+
+**Paid Pods**:
+The number of mungbean pods the farmer pays with, computed as ``floor(pods_requested × payment_percentage / 100)`` (e.g. 500 pods × 5% = 25 pods). Stored in registrations as ``paid_pods``.
+
 ### Fabrication and verification
 
 **Fabrication Package**:

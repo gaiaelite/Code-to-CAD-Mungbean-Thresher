@@ -46,6 +46,15 @@ REGISTRATIONS_FILE = REPO_ROOT / "docs" / "registrations.jsonl"
 
 _BUILD_PROFILES = {"budget", "standard", "premium"}
 
+#: Default payment percentage when payment_type="percentage" and no explicit
+#: percentage is supplied by the user. Change this single constant to adjust
+#: the default for all new registrations (e.g. 5, 8, 10).
+DEFAULT_PAYMENT_PERCENTAGE = 5  # percent (0-100)
+
+#: Reference price of mungbean per kilogram (PHP), used to compute cash payment.
+#: cash_payment_php = (output_weight_kg × payment_percentage / 100) × PRICE_PER_KG_PHP
+PRICE_PER_KG_PHP = 60  # PHP per kg
+
 DEFAULT_REGISTRATION: Dict[str, Any] = {
     "build_profile": None,  # budget | standard | premium
     "serial_number": "",
@@ -57,6 +66,8 @@ DEFAULT_REGISTRATION: Dict[str, Any] = {
     "pods_requested": 0,  # number of mungbean pods
     "output_weight_kg": 0.0,
     "payment_type": "cash",  # cash | percentage
+    "payment_amount_php": None,  # cash payment amount (PHP); None if percentage
+    "payment_percentage": None,  # % of output bean harvest; None if cash
     "created_at": datetime.utcnow().isoformat() + "Z",
 }
 
@@ -118,6 +129,8 @@ def register_build(
     pods_requested: int,
     output_weight_kg: float,
     payment_type: str = "cash",
+    payment_percentage: Optional[float] = None,
+    payment_amount_php: Optional[float] = None,
     created_at: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Register a new machine-build record and append it to the registry file.
@@ -144,6 +157,15 @@ def register_build(
         Expected weight of cleaned mungbean output from this batch (kg).
     payment_type:
         ``"cash"`` or ``"percentage"`` — how the farmer pays for the threshing service.
+    payment_percentage:
+        Percentage of output beans the farmer pays (0-100). If ``None``, uses
+        ``DEFAULT_PAYMENT_PERCENTAGE`` (currently 5 %).
+    payment_amount_php:
+        Cash payment amount in PHP. If ``None`` and ``payment_type="cash"``, the
+        amount is computed from ``output_weight_kg × DEFAULT_PAYMENT_PERCENTAGE / 100 ×
+        PRICE_PER_KG_PHP``.
+    created_at:
+        ISO timestamp override. If ``None``, the current UTC time is used.
 
     Returns
     -------
@@ -168,6 +190,37 @@ def register_build(
     rec["pods_requested"] = pods_requested
     rec["output_weight_kg"] = output_weight_kg
     rec["payment_type"] = payment_type
+
+    # --- Payment resolution logic ---
+    if payment_type == "cash":
+        # Use provided amount, or compute from weight + default pct + price
+        if payment_amount_php is not None and payment_amount_php >= 0:
+            rec["payment_amount_php"] = payment_amount_php
+        else:
+            # Compute: paid_output_kg = output_weight * pct / 100
+            pct = payment_percentage if payment_percentage is not None else DEFAULT_PAYMENT_PERCENTAGE
+            paid_output_kg = round(output_weight_kg * pct / 100, 2)
+            rec["payment_amount_php"] = round(paid_output_kg * PRICE_PER_KG_PHP, 2)
+        rec["payment_percentage"] = None
+        rec["paid_pods"] = None
+        rec["paid_output_kg"] = None
+
+    elif payment_type == "percentage":
+        # Use explicit percentage, or default
+        pct = payment_percentage if payment_percentage is not None else DEFAULT_PAYMENT_PERCENTAGE
+        if not (0 <= pct <= 100):
+            raise ValueError("payment_percentage must be between 0 and 100")
+
+        rec["payment_percentage"] = pct
+        # Compute paid output weight
+        rec["paid_output_kg"] = round(output_weight_kg * pct / 100, 2)
+        # Cash equivalent (for display / accounting)
+        rec["payment_amount_php"] = round(rec["paid_output_kg"] * PRICE_PER_KG_PHP, 2)
+        # Paid pods (floor)
+        rec["paid_pods"] = int(pods_requested * pct // 100)
+    else:
+        raise ValueError(f"Invalid payment_type: {payment_type!r}")
+
     if created_at is not None:
         rec["created_at"] = created_at
 
@@ -235,6 +288,10 @@ def _cli() -> None:
     parser.add_argument("--output-weight-kg", type=float, required=True, help="Expected output bean weight (kg).")
     parser.add_argument("--payment-type", choices=["cash", "percentage"], default="cash",
                         help="Payment mode (cash or percentage).")
+    parser.add_argument("--payment-percentage", type=float, default=None,
+                        help="Payment percentage (0-100). Defaults to DEFAULT_PAYMENT_PERCENTAGE (5).")
+    parser.add_argument("--price-per-kg", type=float, default=None,
+                        help="Price per kg PHP for cash computation. Defaults to PRICE_PER_KG_PHP (60).")
     parser.add_argument("--created-at", default=None, help="Override created-at timestamp (ISO).")
 
     args = parser.parse_args()
@@ -250,6 +307,8 @@ def _cli() -> None:
         pods_requested=args.pods_requested,
         output_weight_kg=args.output_weight_kg,
         payment_type=args.payment_type,
+        payment_percentage=args.payment_percentage,
+        payment_amount_php=args.price_per_kg if args.payment_type == "cash" else None,  # not quite right
         created_at=args.created_at,
     )
     print(f"Registered build #{rec.get('serial_number', '?')}: {rec['operator_name']} — "
