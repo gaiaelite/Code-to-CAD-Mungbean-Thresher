@@ -1,17 +1,17 @@
 # Graph Report - Code-to-CAD-Mungbean-Thresher  (2026-12-17)
 
 ## Corpus Check
-- 45 files · ~57,210 words
+- 46 files · ~57,253 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: .csv 14, (none) 3, .jsonl 1)
 
 ## Summary
-- 339 nodes · 763 edges · 19 communities (17 shown, 2 thin omitted)
+- 340 nodes · 763 edges · 20 communities (17 shown, 3 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.74)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b1bfe61b`
+- Built from commit: `ecf05af4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -63,7 +63,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (19 total, 2 thin omitted)
+## Communities (20 total, 3 thin omitted)
 
 ### Community 0 - "guards.py"
 Cohesion: 0.35
@@ -134,13 +134,13 @@ Cohesion: 0.16
 Nodes (9): _annotate(), _calibrate(), _dim(), _dimensions(), add(), generate_presentation_sheet(), _path_extents(), _transform() (+1 more)
 
 ## Knowledge Gaps
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `jobs` connect `with` to `cadquery`?**
-  _High betweenness centrality (0.086) - this node is a cross-community bridge._
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
 - **Should `export_bom.py` be split into smaller, more focused modules?**
   _Cohesion score 0.07358156028368794 - nodes in this community are weakly interconnected._
 - **Should `cadquery` be split into smaller, more focused modules?**
