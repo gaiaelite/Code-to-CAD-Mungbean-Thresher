@@ -385,7 +385,7 @@ POST /api/operations  (input_weight_kg, output_weight_kg, payment_method, notes)
 Backend validates & saves
         │
         ▼
-Compute: computed_payment_php = output_weight_kg × payment_percentage / 100
+Compute: computed_payment_php = output_weight_kg × (payment_percentage / 100) × 60 PHP  # Cash: 5% × ₱60/kg default; Percentage: user-specified % × ₱60/kg
         │
         ▼
 Trigger: Bluetooth print receipt job
