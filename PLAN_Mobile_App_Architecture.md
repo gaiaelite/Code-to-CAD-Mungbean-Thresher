@@ -326,8 +326,8 @@ Input Weight: 500.0 kg
 Output Weight: 425.0 kg
 Efficiency: 85.0%
 
-Payment Method: Cash
-(or) Payment: 5% of output = ₱21.25
+Payment Method: Cash = 5% x 425.0kg x 60 = ₱1275
+(or) Payment: 5% of output = 21.25 kg of clean mungbeans
 
 GAIA Contact: +63 917 968 9104
 Thanks for your business!

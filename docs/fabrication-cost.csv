@@ -1,5 +1,5 @@
 category,item,basis,qty,unit_price_php,amount_php
-Fabricated material,Mild steel,kg,420.44,58.00,24385.32
+Fabricated material,Mild steel,kg,680.90,58.00,39492.10
 Bought,RotaryShaftSeals_50x68x8_2x,unit,2,317.07,634.14
 Bought,FlangeBearings_UCF210_2x,unit,2,1000.00,2000.00
 Bought,Pulley_300mmOD_Outside,unit,1,1150.00,1150.00
@@ -18,11 +18,11 @@ Fasteners,M6 hex bolt + nut + washer sets,set,86,8.00,688.00
 Fasteners,M8 hex bolt + nut + washer sets,set,26,12.00,312.00
 Fasteners,M12 hex bolt + nut + washer sets (+spacer sleeves),set,4,25.00,100.00
 Fasteners,M14 hex bolt + nut + washer sets,set,8,45.00,360.00
-Consumables,10% of fabricated material,,,,2438.53
+Consumables,10% of fabricated material,,,,3949.21
 Labor,welder,hour,30.00,80.00,2400.00
 Labor,machinist,hour,8.00,80.00,640.00
 Labor,assembly,hour,15.00,60.00,900.00
 Labor,painter,hour,4.00,60.00,240.00
-Subtotal,,,,,91217.99
-Overhead + contingency,10%,,,,9121.80
-TOTAL FABRICATION COST,,,,,100339.79
+Subtotal,,,,,107835.45
+Overhead + contingency,10%,,,,10783.55
+TOTAL FABRICATION COST,,,,,118619.00

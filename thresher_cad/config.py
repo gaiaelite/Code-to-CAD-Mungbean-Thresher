@@ -9,7 +9,7 @@ H = 1500.0             # Frame Height (Z) = 1.5 m
 T = 10.0               # Small member width / placement offset = 10 mm
 ANGLE_LEG = 50.0       # Angle bar leg width (frame/motor members)
 ANGLE_THICK = 5.0      # Angle bar leg thickness = 5 mm
-TOP_THICK = 6.0        # Surface top thickness = 6 mm plate (down-gauged from 20 mm)
+TOP_THICK = 70.0       # Surface top thickness = 6 mm plate (down-gauged from 20 mm)
 CUTOUT_SIZE = 500.0    # Center square cutout = 500 x 500 mm
 
 # Top Chute & Funnel
@@ -24,7 +24,7 @@ FUNNEL_THICK = 3.0
 CYL_DIA = 500.0
 CYL_WALL = 2.0
 CYL_LEN = 750.0
-CYL_CENTER_Z = 1250.0
+CYL_CENTER_Z = 1180.0       # Reduced to give 50mm gap between deck bottom and drum top
 COVER_THICK = 6.0       # End-cover plate (down-gauged from 20 mm; boss carries the seal)
 COVER_BOSS_OD = 110.0   # Welded shaft/seal boss outside diameter
 COVER_BOSS_LEN = 20.0   # Boss length, flush with the cover outer face
@@ -198,7 +198,7 @@ GUARD_SHAFT_OPEN_X = -62.0
 GUARD_SHAFT_OD = 120.0       # Cup outside diameter (shaft stub Ø50 + clearance)
 FEED_GRATE_GAP = 6.0         # G3: clear gap between grate bars (pods pass, hands/tools blocked)
 FEED_GRATE_BAR_W = 6.0       # Grate bar width (Y); pitch = gap + bar width
-FEED_GRATE_Z = 1545.0        # Grate underside Z (inside funnel, above deck top Z=1520)
+FEED_GRATE_Z = 1609.0        # Grate underside Z (inside funnel, above deck top Z=1570)
 
 # Electrical Controls (envelope model: front-left enclosure + motor disconnect)
 CONTROL_ENC_W = 400.0        # Main enclosure size (X x Y-depth x Z-height)
