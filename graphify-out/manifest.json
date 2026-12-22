@@ -80,9 +80,9 @@
     "semantic_hash": "760c9d7c1c5ad061e621ee5472327b1e"
   },
   "tests/golden_geometry.json": {
-    "mtime": 1797329067.1936586,
-    "seen": 1797329218.3559425,
-    "ast_hash": "e1a7e567ae71ac2c35d240f4773cce29",
+    "mtime": 1797904177.5875022,
+    "seen": 1797922232.0807447,
+    "ast_hash": "55d583e0d0ba6b332846401010a0dd9c",
     "semantic_hash": ""
   },
   "thresher_cad/aspirator_hood.py": {
@@ -110,9 +110,9 @@
     "semantic_hash": ""
   },
   "thresher_cad/config.py": {
-    "mtime": 1797329010.4621155,
-    "seen": 1797329218.3559499,
-    "ast_hash": "2aef5cb328c63f75e66a63be64f55ad8",
+    "mtime": 1797904071.454223,
+    "seen": 1797922232.0807538,
+    "ast_hash": "cbbc0cc1155153277c74a60f94c7a3b3",
     "semantic_hash": ""
   },
   "thresher_cad/cq_helpers.py": {
@@ -332,9 +332,9 @@
     "semantic_hash": ""
   },
   "docs/bom.md": {
-    "mtime": 1797340010.8882377,
-    "seen": 1797340128.2131824,
-    "ast_hash": "1edf57884a60e6ce54e3ac81834a3f95",
+    "mtime": 1797918949.7785382,
+    "seen": 1797922232.0808191,
+    "ast_hash": "85d085c4ee92b44c0324ac9f8f1efae3",
     "semantic_hash": ""
   },
   "docs/specs/phase7-fabrication-pilot.md": {
@@ -488,9 +488,9 @@
     "semantic_hash": ""
   },
   "PLAN_Mobile_App_Architecture.md": {
-    "mtime": 1797746674.4490886,
-    "seen": 1797746749.7480013,
-    "ast_hash": "c261e00d9e34013908b623b4a2fdaded",
+    "mtime": 1797922225.2617865,
+    "seen": 1797922232.080814,
+    "ast_hash": "4e786604e9d64bdc83befd9182274c7d",
     "semantic_hash": ""
   },
   "test_write.txt": {
