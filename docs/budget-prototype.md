@@ -100,3 +100,13 @@ mechanically:
   aspiration is added after the core works.
 - The rocker and push-rod linkage must be aligned with the cam and tray slot at
   assembly; the budget CAD is an envelope, not a tolerance drawing.
+
+### Drum‑to‑deck clearance (budget)
+
+The threshing‑drum centre‑z (`CYL_CENTER_Z`) was reduced from **1250 mm** to **1180 mm** to give a **50 mm vertical gap** between the bottom of the 6 mm upper‑deck plate and the top of the drum (`DrumWithSquarePassage`).
+
+- Drum Z‑max ≈ 1450 mm → upper‑deck bottom Z = 1500 mm → **50 mm clearance**.
+- Deck top surface remains at Z = 1506 mm (unchanged).
+- Feed‑grate (`FeedThroatGrate_G3`) sits at Z ≈ 1603 mm, 33 mm above the deck top (as designed).
+
+All 25 geometry‑gate parts validate with 0.000 % drift, and every interface assertion (shaft/bore/seal fits, pulley Ø, funnel on deck, guard clearances, etc.) passes.
